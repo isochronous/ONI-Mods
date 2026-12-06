@@ -8,7 +8,7 @@ This is a spiritual successor to Rubacava's Sweep Zones, which crashes on curren
 [*]Zones go on open cells directly above solid ground. Cells in a drag that do not qualify are skipped, so a drag over uneven terrain paints just the floors.
 [*]Zones are re-checked each time you open the tool or switch modes. Cells that no longer qualify because the floor was dug out or the cell was built over are dropped.
 [*]Zones remember the priority selected while painting, yellow alert included. Number keys work like they do for other tools.
-[*]With ONI:RetroEdition enabled, two more modes paint and erase pump zones. Pump zones go on any open cell, so one can cover a whole pool, and the errands need a Duplicant with the plumbing skill. Where a mop zone and a pump zone overlap, a puddle that can be mopped is mopped.
+[*]With ONI:RetroEdition enabled, two more modes get added for its Pump tool. Pump zones go on any open cell, so one can cover a whole pool, and the errands need a Duplicant with the plumbing skill. Where a mop zone and a pump zone overlap, a puddle that can be mopped is mopped.
 [*]Debris marked for sweeping get their priority once, when first marked. If you re-prioritize something by hand the mod leaves it alone.
 [*]With the tool active, zones are tinted and each area shows its priority. The display follows the selected mode.
 [*]Zones are saved with your game. Erasing a zone keeps errands that already exist.
