@@ -63,16 +63,16 @@ namespace SweepZones.Tests
 			Zones.Floor(t, r, 0, 9);
 			yield return t.WaitGameSeconds(1);
 			yield return Zones.Open(t);
-			foreach (var key in new[] { (Action.Plan3, Zones.Basic(3)), (Action.Plan10, Zones.YellowAlert) })
+			foreach (var key in new[] { (Action.Priority3, Zones.Basic(3)), (Action.Priority10, Zones.YellowAlert) })
 			{
 				Zones.Tool.OnKeyDown(new KButtonEvent(null, InputEventType.KeyDown, key.Item1));
 				yield return t.WaitRealSeconds(0.2);
 				Zones.Same(t, key.Item2, ToolMenu.Instance.PriorityScreen.GetLastSelectedPriority(), "the " + key.Item1 + " key selects it");
 			}
-			Zones.Tool.OnKeyDown(new KButtonEvent(null, InputEventType.KeyDown, Action.Plan3));
+			Zones.Tool.OnKeyDown(new KButtonEvent(null, InputEventType.KeyDown, Action.Priority3));
 			yield return t.WaitRealSeconds(0.2);
 			yield return Zones.Drag(t, r.Cell(1, 1), r.Cell(6, 1));
-			Zones.Tool.OnKeyDown(new KButtonEvent(null, InputEventType.KeyDown, Action.Plan10));
+			Zones.Tool.OnKeyDown(new KButtonEvent(null, InputEventType.KeyDown, Action.Priority10));
 			yield return t.WaitRealSeconds(0.2);
 			yield return Zones.Drag(t, r.Cell(4, 1), r.Cell(8, 1));
 

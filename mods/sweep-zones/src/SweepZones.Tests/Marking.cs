@@ -209,7 +209,7 @@ namespace SweepZones.Tests
 			t.Assert.Eq(1, placers, "one mop errand in the world");
 		}
 
-		[OniTest("Sweep Zones: the zones are written into the save and read back", Timeout = 30), Layer(0)]
+		[OniTest("Sweep Zones: the zones, pump zones included, are written into the save and read back", Timeout = 30), Layer(0)]
 		public static IEnumerator ZonesSerialize(TestContext t)
 		{
 			ZoneStore store = Zones.Fresh(t);
@@ -219,8 +219,12 @@ namespace SweepZones.Tests
 			store.SetSweep(r.Cell(1, 1), Zones.Basic(3));
 			store.SetSweep(r.Cell(2, 1), Zones.YellowAlert);
 			store.SetMop(r.Cell(5, 1), Zones.Basic(8));
+			store.SetPump(r.Cell(6, 2), Zones.Basic(2));
 
-			byte[] bytes;
+			// The store, then the type directory, as a save writes them: loading reads a type's fields
+			// from the directory in the file, and the one the fixture save was loaded with predates
+			// pump zones.
+			byte[] bytes, directory;
 			using (var stream = new System.IO.MemoryStream())
 			using (var writer = new System.IO.BinaryWriter(stream))
 			{
@@ -228,18 +232,29 @@ namespace SweepZones.Tests
 				writer.Flush();
 				bytes = stream.ToArray();
 			}
+			using (var stream = new System.IO.MemoryStream())
+			using (var writer = new System.IO.BinaryWriter(stream))
+			{
+				KSerialization.Manager.SerializeDirectory(writer);
+				writer.Flush();
+				directory = stream.ToArray();
+			}
 			t.Log("serialized " + bytes.Length + " bytes");
 			store.RemoveSweep(r.Cell(1, 1));
 			store.RemoveSweep(r.Cell(2, 1));
 			store.RemoveMop(r.Cell(5, 1));
-			t.Assert.Eq(0, store.SweepCells.Count + store.MopCells.Count, "the store is empty before loading");
+			store.RemovePump(r.Cell(6, 2));
+			t.Assert.Eq(0, store.SweepCells.Count + store.MopCells.Count + store.PumpCells.Count, "the store is empty before loading");
 
+			KSerialization.Manager.DeserializeDirectory(new FastReader(directory));
 			KSerialization.Deserializer.DeserializeTypeless(store, new FastReader(bytes));
 			t.Assert.Eq(2, store.SweepCells.Count, "two sweep cells come back");
 			t.Assert.Eq(1, store.MopCells.Count, "and one mop cell");
 			Zones.Same(t, Zones.Basic(3), store.SweepCells[r.Cell(1, 1)], "with their priorities");
 			Zones.Same(t, Zones.YellowAlert, store.SweepCells[r.Cell(2, 1)], "yellow alert included");
 			Zones.Same(t, Zones.Basic(8), store.MopCells[r.Cell(5, 1)], "and the mop cell's");
+			t.Assert.Eq(1, store.PumpCells.Count, "and one pump cell, kept with or without ONI:RetroEdition");
+			Zones.Same(t, Zones.Basic(2), store.PumpCells[r.Cell(6, 2)], "and the pump cell's");
 		}
 	}
 }

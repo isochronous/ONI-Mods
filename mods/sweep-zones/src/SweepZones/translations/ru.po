@@ -81,3 +81,33 @@ msgstr "Команда \"Зоны подметания\""
 msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.TOOLTIP"
 msgid "Paint zones where debris is automatically marked for sweeping and puddles for mopping"
 msgstr "Рисует зоны, в которых обломки автоматически помечаются для подметания, а лужи — для вытирания"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.NAME
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.NAME"
+msgid "Pump zone"
+msgstr "Зона откачки"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.TOOLTIP
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.TOOLTIP"
+msgid "Liquid inside the zone continuously receives pump errands at the selected priority\nRequires a Duplicant with the plumbing skill"
+msgstr "Жидкость внутри зоны постоянно получает поручения на откачку с выбранным приоритетом\nТребуется дупликант с навыком сантехники"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.NAME
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.NAME"
+msgid "Erase pump zone"
+msgstr "Стереть зону откачки"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.TOOLTIP
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.TOOLTIP"
+msgid "Remove pump zone cells (existing pump errands are kept)"
+msgstr "Удалить клетки зоны откачки (уже созданные поручения на откачку сохраняются)"
+
+#. STRINGS.UI.TOOLS.SWEEPZONES.ACTION_PAINT_PUMP
+msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.ACTION_PAINT_PUMP"
+msgid "PAINT PUMP ZONE"
+msgstr "НАРИСОВАТЬ ЗОНУ ОТКАЧКИ"
+
+#. STRINGS.UI.TOOLS.SWEEPZONES.ACTION_ERASE_PUMP
+msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.ACTION_ERASE_PUMP"
+msgid "ERASE PUMP ZONE"
+msgstr "СТЕРЕТЬ ЗОНУ ОТКАЧКИ"

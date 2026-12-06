@@ -15,6 +15,9 @@ namespace SweepZones
 		public const string FilterClearSweep = "SWEEPZONES_SWEEP_CLEAR";
 		public const string FilterMop = "SWEEPZONES_MOP";
 		public const string FilterClearMop = "SWEEPZONES_MOP_CLEAR";
+		// Shown only with ONI:RetroEdition, whose Pumping Tool errand the pump zones place.
+		public const string FilterPump = "SWEEPZONES_PUMP";
+		public const string FilterClearPump = "SWEEPZONES_PUMP_CLEAR";
 
 		public static class UI
 		{
@@ -31,6 +34,8 @@ namespace SweepZones
 					public static LocString ACTION_ERASE_SWEEP = "ERASE SWEEP ZONE";
 					public static LocString ACTION_PAINT_MOP = "PAINT MOP ZONE";
 					public static LocString ACTION_ERASE_MOP = "ERASE MOP ZONE";
+					public static LocString ACTION_PAINT_PUMP = "PAINT PUMP ZONE";
+					public static LocString ACTION_ERASE_PUMP = "ERASE PUMP ZONE";
 				}
 
 				public static class FILTERLAYERS
@@ -57,6 +62,18 @@ namespace SweepZones
 					{
 						public static LocString NAME = "Erase mop zone";
 						public static LocString TOOLTIP = "Remove mop zone cells (existing mop errands are kept)";
+					}
+
+					public static class SWEEPZONES_PUMP
+					{
+						public static LocString NAME = "Pump zone";
+						public static LocString TOOLTIP = "Liquid inside the zone continuously receives pump errands at the selected priority\nRequires a Duplicant with the plumbing skill";
+					}
+
+					public static class SWEEPZONES_PUMP_CLEAR
+					{
+						public static LocString NAME = "Erase pump zone";
+						public static LocString TOOLTIP = "Remove pump zone cells (existing pump errands are kept)";
 					}
 				}
 			}

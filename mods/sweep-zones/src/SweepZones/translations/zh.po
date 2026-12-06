@@ -81,3 +81,33 @@ msgstr "清扫区域工具"
 msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.TOOLTIP"
 msgid "Paint zones where debris is automatically marked for sweeping and puddles for mopping"
 msgstr "绘制区域，区域内的碎片会自动标记为清扫，积液会自动标记为擦拭"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.NAME
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.NAME"
+msgid "Pump zone"
+msgstr "抽取区域"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.TOOLTIP
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.TOOLTIP"
+msgid "Liquid inside the zone continuously receives pump errands at the selected priority\nRequires a Duplicant with the plumbing skill"
+msgstr "区域内的液体会以选定的优先级持续获得抽取任务\n需要具备管道技能的复制人"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.NAME
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.NAME"
+msgid "Erase pump zone"
+msgstr "擦除抽取区域"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.TOOLTIP
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.TOOLTIP"
+msgid "Remove pump zone cells (existing pump errands are kept)"
+msgstr "移除抽取区域格子（已有的抽取任务保留）"
+
+#. STRINGS.UI.TOOLS.SWEEPZONES.ACTION_PAINT_PUMP
+msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.ACTION_PAINT_PUMP"
+msgid "PAINT PUMP ZONE"
+msgstr "绘制抽取区域"
+
+#. STRINGS.UI.TOOLS.SWEEPZONES.ACTION_ERASE_PUMP
+msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.ACTION_ERASE_PUMP"
+msgid "ERASE PUMP ZONE"
+msgstr "擦除抽取区域"

@@ -13,10 +13,13 @@ namespace SweepZones
 		ClearSweep,
 		Mop,
 		ClearMop,
+		Pump,
+		ClearPump,
 	}
 
 	/// <summary>
-	/// Box-drag tool that paints/erases sweep and mop zones. Zones are shown while the
+	/// Box-drag tool that paints/erases sweep and mop zones, and pump zones when
+	/// ONI:RetroEdition is enabled. Zones are shown while the
 	/// tool is active through <see cref="GetOverlayColorData"/> — the same per-tool
 	/// cell-coloring hook the vanilla Prioritize tool uses — so the overlay system is
 	/// never touched and other overlay mods are unaffected.
@@ -99,13 +102,22 @@ namespace SweepZones
 		protected override void OnActivateTool()
 		{
 			base.OnActivateTool();
-			filters = new[]
+			bool pumps = ZoneStore.PumpPlacerPrefab != null;
+			if (!pumps && InPumpMode)
+				mode = ZoneMode.Sweep;
+			var toggles = new List<ToolParameterMenu.ToggleData>
 			{
 				new ToolParameterMenu.ToggleData(ModStrings.FilterSweep, StateFor(ZoneMode.Sweep)),
 				new ToolParameterMenu.ToggleData(ModStrings.FilterClearSweep, StateFor(ZoneMode.ClearSweep)),
 				new ToolParameterMenu.ToggleData(ModStrings.FilterMop, StateFor(ZoneMode.Mop)),
 				new ToolParameterMenu.ToggleData(ModStrings.FilterClearMop, StateFor(ZoneMode.ClearMop)),
 			};
+			if (pumps)
+			{
+				toggles.Add(new ToolParameterMenu.ToggleData(ModStrings.FilterPump, StateFor(ZoneMode.Pump)));
+				toggles.Add(new ToolParameterMenu.ToggleData(ModStrings.FilterClearPump, StateFor(ZoneMode.ClearPump)));
+			}
+			filters = toggles.ToArray();
 			ToolParameterMenu menu = ToolMenu.Instance.toolParameterMenu;
 			menu.PopulateMenu(filters);
 			menu.onParametersChanged += OnParametersChanged;
@@ -143,6 +155,10 @@ namespace SweepZones
 					mode = ZoneMode.Mop;
 				else if (toggle.name == ModStrings.FilterClearMop)
 					mode = ZoneMode.ClearMop;
+				else if (toggle.name == ModStrings.FilterPump)
+					mode = ZoneMode.Pump;
+				else if (toggle.name == ModStrings.FilterClearPump)
+					mode = ZoneMode.ClearPump;
 				break;
 			}
 			RefreshModePresentation();
@@ -150,22 +166,29 @@ namespace SweepZones
 
 		private bool InMopMode => mode == ZoneMode.Mop || mode == ZoneMode.ClearMop;
 
+		private bool InPumpMode => mode == ZoneMode.Pump || mode == ZoneMode.ClearPump;
+
 		private IReadOnlyDictionary<int, PrioritySetting> ActiveCells(ZoneStore store)
 		{
-			return InMopMode ? store.MopCells : store.SweepCells;
+			return InPumpMode ? store.PumpCells : InMopMode ? store.MopCells : store.SweepCells;
+		}
+
+		private Color ZoneColor(PrioritySetting priority)
+		{
+			return InPumpMode ? PumpColor(priority) : InMopMode ? MopColor(priority) : SweepColor(priority);
 		}
 
 		private void RefreshModePresentation()
 		{
 			// Zone visibility follows the mode selector: sweep modes show sweep zones,
-			// mop modes show mop zones — never both at once. Whenever the display comes
+			// mop modes mop zones, pump modes pump zones — one kind at a time. Whenever the display comes
 			// up (tool activated or mode switched), zones whose terrain changed since
 			// they were painted are dropped first, so what is shown is what is valid.
 			if (ZoneStore.Instance != null)
 				ZoneStore.Instance.PruneInvalidCells();
 			colorsValid = false;
 			labeledVersion = -1;
-			bool painting = mode == ZoneMode.Sweep || mode == ZoneMode.Mop;
+			bool painting = mode == ZoneMode.Sweep || mode == ZoneMode.Mop || mode == ZoneMode.Pump;
 			ToolMenu.Instance.PriorityScreen.Show(painting);
 			if (hoverCard != null)
 			{
@@ -182,6 +205,12 @@ namespace SweepZones
 					break;
 				case ZoneMode.ClearMop:
 					hoverCard.ActionName = TOOL.ACTION_ERASE_MOP;
+					break;
+				case ZoneMode.Pump:
+					hoverCard.ActionName = TOOL.ACTION_PAINT_PUMP;
+					break;
+				case ZoneMode.ClearPump:
+					hoverCard.ActionName = TOOL.ACTION_ERASE_PUMP;
 					break;
 				}
 			}
@@ -210,6 +239,13 @@ namespace SweepZones
 			case ZoneMode.ClearMop:
 				store.RemoveMop(cell);
 				break;
+			case ZoneMode.Pump:
+				if (ZoneStore.IsValidPumpZoneCell(cell))
+					store.SetPump(cell, ToolMenu.Instance.PriorityScreen.GetLastSelectedPriority());
+				break;
+			case ZoneMode.ClearPump:
+				store.RemovePump(cell);
+				break;
 			}
 		}
 
@@ -228,9 +264,8 @@ namespace SweepZones
 			coloredVersion = store.Version;
 			colorsValid = true;
 			cellColors.Clear();
-			bool mop = InMopMode;
 			foreach (KeyValuePair<int, PrioritySetting> kvp in ActiveCells(store))
-				cellColors.Add(new ToolMenu.CellColorData(kvp.Key, mop ? MopColor(kvp.Value) : SweepColor(kvp.Value)));
+				cellColors.Add(new ToolMenu.CellColorData(kvp.Key, ZoneColor(kvp.Value)));
 		}
 
 		public override void LateUpdate()
@@ -260,7 +295,7 @@ namespace SweepZones
 				? AreaVisualizerTextPrefabField.GetValue(this) as GameObject : null;
 			if (textPrefab == null)
 				return;
-			AddRegionLabels(ActiveCells(store), textPrefab, isMop: InMopMode);
+			AddRegionLabels(ActiveCells(store), textPrefab);
 		}
 
 		private void ClearPriorityLabels()
@@ -355,7 +390,7 @@ namespace SweepZones
 			outlineTriangles.Add(baseIndex + 3);
 		}
 
-		private void AddRegionLabels(IReadOnlyDictionary<int, PrioritySetting> zone, GameObject textPrefab, bool isMop)
+		private void AddRegionLabels(IReadOnlyDictionary<int, PrioritySetting> zone, GameObject textPrefab)
 		{
 			NameDisplayScreen screen = NameDisplayScreen.Instance;
 			foreach ((PrioritySetting priority, List<int> cells) in FindRegions(zone))
@@ -366,7 +401,7 @@ namespace SweepZones
 				{
 					LocText text = label.GetComponentInChildren<LocText>();
 					if (text != null)
-						text.color = LabelColor(priority, isMop);
+						text.color = LabelColor(priority);
 					label.transform.SetPosition(LabelPosition(cells));
 				}
 				priorityLabels.Add(guid);
@@ -454,15 +489,18 @@ namespace SweepZones
 				? "!!" : priority.priority_value.ToString();
 		}
 
-		private static Color LabelColor(PrioritySetting priority, bool isMop)
+		private Color LabelColor(PrioritySetting priority)
 		{
 			if (priority.priority_class >= PriorityScreen.PriorityClass.topPriority)
 				return new Color(1f, 1f, 0.4f);
-			return isMop ? new Color(0.65f, 0.85f, 1f) : new Color(1f, 0.92f, 0.75f);
+			if (InPumpMode)
+				return new Color(0.88f, 0.78f, 1f);
+			return InMopMode ? new Color(0.65f, 0.85f, 1f) : new Color(1f, 0.92f, 0.75f);
 		}
 
 		// Sweep zones use a warm gradient (low priority amber -> high priority red),
-		// mop zones a cool one; yellow-alert priorities get their own bright colors.
+		// mop zones a blue one, pump zones a violet one; yellow-alert priorities get
+		// their own bright colors.
 		private static Color SweepColor(PrioritySetting priority)
 		{
 			if (priority.priority_class >= PriorityScreen.PriorityClass.topPriority)
@@ -479,6 +517,16 @@ namespace SweepZones
 				return new Color(0.45f, 1f, 1f, 0.55f);
 			float t = Mathf.Clamp01((priority.priority_value - 1) / 8f);
 			Color color = Color.Lerp(new Color(0.35f, 0.75f, 1f), new Color(0.1f, 0.2f, 1f), t);
+			color.a = 0.55f;
+			return color;
+		}
+
+		private static Color PumpColor(PrioritySetting priority)
+		{
+			if (priority.priority_class >= PriorityScreen.PriorityClass.topPriority)
+				return new Color(1f, 0.7f, 1f, 0.55f);
+			float t = Mathf.Clamp01((priority.priority_value - 1) / 8f);
+			Color color = Color.Lerp(new Color(0.8f, 0.6f, 1f), new Color(0.5f, 0.1f, 0.9f), t);
 			color.a = 0.55f;
 			return color;
 		}
