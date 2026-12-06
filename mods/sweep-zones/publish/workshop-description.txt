@@ -4,7 +4,7 @@ This is a spiritual successor to Rubacava's Sweep Zones, which crashes on curren
 
 [h2]How it works[/h2]
 [list]
-[*]The tool has four modes: paint sweep zone, erase sweep zone, paint mop zone, erase mop zone.
+[*]The base tool has four modes: paint sweep zone, erase sweep zone, paint mop zone, erase mop zone.
 [*]Zones go on open cells directly above solid ground. Cells in a drag that do not qualify are skipped, so a drag over uneven terrain paints just the floors.
 [*]Zones are re-checked each time you open the tool or switch modes. Cells that no longer qualify because the floor was dug out or the cell was built over are dropped.
 [*]Zones remember the priority selected while painting, yellow alert included. Number keys work like they do for other tools.
