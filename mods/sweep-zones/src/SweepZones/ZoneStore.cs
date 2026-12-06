@@ -7,12 +7,22 @@ namespace SweepZones
 	/// <summary>
 	/// Holds the painted zones (attached to the SaveGame object so they serialize into
 	/// the save file) and periodically applies them: debris in sweep zones is marked
-	/// for clearing, moppable puddles in mop zones receive mop errand placers.
+	/// for clearing, moppable puddles in mop zones receive mop errand placers, and liquid
+	/// in pump zones receives ONI:RetroEdition's pump errand placers when that mod is enabled.
 	/// </summary>
 	[SerializationConfig(MemberSerialization.OptIn)]
 	public sealed class ZoneStore : KMonoBehaviour, ISim1000ms
 	{
 		private static readonly Tag MopPlacerTag = new Tag("MopPlacer");
+
+		/// <summary>ONI:RetroEdition's Pumping Tool placer (SlurpPlacerConfig.ID).</summary>
+		private static readonly Tag PumpPlacerTag = new Tag("SlurpPlacer");
+
+		/// <summary>
+		/// ONI:RetroEdition's pump errand placer, or null when that mod is not enabled. Pump
+		/// zones are offered only when it is there.
+		/// </summary>
+		public static GameObject PumpPlacerPrefab => Assets.TryGetPrefab(PumpPlacerTag);
 
 		/// <summary>
 		/// Set on debris in a sweep zone whose sweep the player cancelled (Cancel tool or the
@@ -30,12 +40,18 @@ namespace SweepZones
 		[Serialize]
 		private Dictionary<int, PrioritySetting> mopCells = new Dictionary<int, PrioritySetting>();
 
+		/// <summary>Kept, but not applied, while ONI:RetroEdition is not enabled.</summary>
+		[Serialize]
+		private Dictionary<int, PrioritySetting> pumpCells = new Dictionary<int, PrioritySetting>();
+
 		/// <summary>Bumped on every mutation so renderers can cache.</summary>
 		public int Version { get; private set; }
 
 		public IReadOnlyDictionary<int, PrioritySetting> SweepCells => sweepCells;
 
 		public IReadOnlyDictionary<int, PrioritySetting> MopCells => mopCells;
+
+		public IReadOnlyDictionary<int, PrioritySetting> PumpCells => pumpCells;
 
 		protected override void OnPrefabInit()
 		{
@@ -91,6 +107,27 @@ namespace SweepZones
 				Version++;
 		}
 
+		public void SetPump(int cell, PrioritySetting priority)
+		{
+			pumpCells[cell] = priority;
+			Version++;
+		}
+
+		public void RemovePump(int cell)
+		{
+			if (pumpCells.Remove(cell))
+				Version++;
+		}
+
+		/// <summary>
+		/// Pump zones go on any open cell: the pump errand takes liquid from a cell with no
+		/// floor and of any mass, so a zone can fill a whole pool.
+		/// </summary>
+		public static bool IsValidPumpZoneCell(int cell)
+		{
+			return Grid.IsValidCell(cell) && !Grid.Solid[cell];
+		}
+
 		/// <summary>
 		/// Zones live on open cells directly above solid ground: air, liquid, or
 		/// plant-occupied cells over a floor. Grid.Solid is the sim's material
@@ -112,16 +149,16 @@ namespace SweepZones
 		/// </summary>
 		public void PruneInvalidCells()
 		{
-			if (Prune(sweepCells) | Prune(mopCells))
+			if (Prune(sweepCells, IsValidZoneCell) | Prune(mopCells, IsValidZoneCell) | Prune(pumpCells, IsValidPumpZoneCell))
 				Version++;
 		}
 
-		private static bool Prune(Dictionary<int, PrioritySetting> cells)
+		private static bool Prune(Dictionary<int, PrioritySetting> cells, System.Func<int, bool> isValid)
 		{
 			List<int> invalid = null;
 			foreach (int cell in cells.Keys)
 			{
-				if (IsValidZoneCell(cell))
+				if (isValid(cell))
 					continue;
 				if (invalid == null)
 					invalid = new List<int>();
@@ -137,7 +174,9 @@ namespace SweepZones
 		public void Sim1000ms(float dt)
 		{
 			MarkSweepZones();
+			// Mop first: a cell in both zones is mopped when it can be, pumped otherwise.
 			PlaceMopErrands();
+			PlacePumpErrands();
 		}
 
 		private void MarkSweepZones()
@@ -201,17 +240,42 @@ namespace SweepZones
 					continue;
 				if (Grid.Mass[cell] > MopTool.maxMopAmt)
 					continue;
-				GameObject placer = Util.KInstantiate(placerPrefab);
-				Grid.Objects[cell, (int)ObjectLayer.MopPlacer] = placer;
-				Grid.SceneLayer layer = MopTool.Instance != null ? MopTool.Instance.visualizerLayer : Grid.SceneLayer.Move;
-				Vector3 position = Grid.CellToPosCBC(cell, layer);
-				position.z -= 0.15f;
-				placer.transform.SetPosition(position);
-				placer.SetActive(value: true);
-				Prioritizable prioritizable = placer.GetComponent<Prioritizable>();
-				if (prioritizable != null)
-					prioritizable.SetMasterPriority(kvp.Value);
+				PlacePlacer(placerPrefab, cell, kvp.Value);
 			}
+		}
+
+		/// <summary>The conditions of ONI:RetroEdition's own pump tool: open cell, liquid, no mop or pump errand yet.</summary>
+		private void PlacePumpErrands()
+		{
+			if (pumpCells.Count == 0)
+				return;
+			GameObject placerPrefab = PumpPlacerPrefab;
+			if (placerPrefab == null)
+				return;
+			foreach (KeyValuePair<int, PrioritySetting> kvp in pumpCells)
+			{
+				int cell = kvp.Key;
+				if (!IsValidPumpZoneCell(cell) || !Grid.Element[cell].IsLiquid)
+					continue;
+				if (Grid.Objects[cell, (int)ObjectLayer.MopPlacer] != null)
+					continue;
+				PlacePlacer(placerPrefab, cell, kvp.Value);
+			}
+		}
+
+		/// <summary>A mop or pump errand on the cell, placed the way the game's mop tool places one.</summary>
+		private static void PlacePlacer(GameObject placerPrefab, int cell, PrioritySetting priority)
+		{
+			GameObject placer = Util.KInstantiate(placerPrefab);
+			Grid.Objects[cell, (int)ObjectLayer.MopPlacer] = placer;
+			Grid.SceneLayer layer = MopTool.Instance != null ? MopTool.Instance.visualizerLayer : Grid.SceneLayer.Move;
+			Vector3 position = Grid.CellToPosCBC(cell, layer);
+			position.z -= 0.15f;
+			placer.transform.SetPosition(position);
+			placer.SetActive(value: true);
+			Prioritizable prioritizable = placer.GetComponent<Prioritizable>();
+			if (prioritizable != null)
+				prioritizable.SetMasterPriority(priority);
 		}
 	}
 }

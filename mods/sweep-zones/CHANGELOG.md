@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Pump zones when ONI:RetroEdition is enabled: liquid in them gets that mod's pump errand at the zone's priority. Pump zones go on any open cell, so one can cover a whole pool.
+
 ## 1.6.1 - 2026-10-29
 
 - Debris in a sweep zone whose sweep you cancel stays cancelled until a Duplicant picks it up, you mark it again, debris of the same material merges into the pile, or you paint the zone over it again.

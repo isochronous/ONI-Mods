@@ -45,6 +45,8 @@ namespace SweepZones.Tests
 				store.RemoveSweep(cell);
 			foreach (int cell in store.MopCells.Keys.ToList())
 				store.RemoveMop(cell);
+			foreach (int cell in store.PumpCells.Keys.ToList())
+				store.RemovePump(cell);
 		}
 
 		/// <summary>Tiles along the bottom row of the rectangle from x0 to x1; the cells above them are zone ground.</summary>

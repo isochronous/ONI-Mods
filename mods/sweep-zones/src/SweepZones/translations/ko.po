@@ -81,3 +81,33 @@ msgstr "치우기 구역 도구"
 msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.TOOLTIP"
 msgid "Paint zones where debris is automatically marked for sweeping and puddles for mopping"
 msgstr "잔해는 자동으로 치우기 대상으로, 웅덩이는 걸레질 대상으로 표시되는 구역을 그립니다"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.NAME
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.NAME"
+msgid "Pump zone"
+msgstr "펌프 구역"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.TOOLTIP
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP.TOOLTIP"
+msgid "Liquid inside the zone continuously receives pump errands at the selected priority\nRequires a Duplicant with the plumbing skill"
+msgstr "구역 안의 액체에 선택한 우선순위로 펌프 용무가 계속 부여됩니다\n배관 기술을 가진 복제인간이 필요합니다"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.NAME
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.NAME"
+msgid "Erase pump zone"
+msgstr "펌프 구역 지우기"
+
+#. STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.TOOLTIP
+msgctxt "STRINGS.UI.TOOLS.FILTERLAYERS.SWEEPZONES_PUMP_CLEAR.TOOLTIP"
+msgid "Remove pump zone cells (existing pump errands are kept)"
+msgstr "펌프 구역 칸을 제거합니다 (기존 펌프 용무는 유지됩니다)"
+
+#. STRINGS.UI.TOOLS.SWEEPZONES.ACTION_PAINT_PUMP
+msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.ACTION_PAINT_PUMP"
+msgid "PAINT PUMP ZONE"
+msgstr "펌프 구역 그리기"
+
+#. STRINGS.UI.TOOLS.SWEEPZONES.ACTION_ERASE_PUMP
+msgctxt "STRINGS.UI.TOOLS.SWEEPZONES.ACTION_ERASE_PUMP"
+msgid "ERASE PUMP ZONE"
+msgstr "펌프 구역 지우기"
