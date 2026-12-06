@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Pump zones when ONI:RetroEdition is enabled: liquid in them gets that mod's pump errand at the zone's priority. Pump zones go on any open cell, so one can cover a whole pool.
+- Add support for ONI:RetroEdition's pump tool.
 
 ## 1.6.1 - 2026-10-29
 
