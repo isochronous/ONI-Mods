@@ -9,14 +9,15 @@ An [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) mod: a 
 | Mechanical Airlock, open | drops through | lands on top | drops through |
 | Pneumatic Door, open or closed | drops through | lands on top | drops through |
 | Mechanical Airlock, closed | lands on top | lands on top | lands on top |
+| Mechanical Airlock, open and horizontal, lying on tiles | lands on top | lands on top | lands on top |
 
-Dead Slicksters drop through the same doors, as dead Hatches do. Where Slicksters float and stand is unchanged: the mod changes only where a fall ends. Gantries, launch pads, Liquid Pumping Stations and other buildings that act as floor keep catching Slicksters.
+Dead Slicksters drop through the same doors, as dead Hatches do. Duplicants are not affected. Where Slicksters float and stand is unchanged: the mod changes only where a fall ends. Gantries, launch pads, Liquid Pumping Stations and other buildings that act as floor keep catching Slicksters.
 
 ## How it works
 
-Doors mark their top row as floor for critters, open or closed. While a critter falls, the game asks `GravityComponents.IsLandableFakeFloor` whether such a cell catches it. The answer is yes when the cell is valid floor for the critter (how walkers land) or when the cell above it is valid hover (how Slicksters land, the only critter that hovers). The hover check counts any floor below as support, so an open airlock or a pneumatic door catches a Slickster where a Hatch drops through.
+Doors mark their top row as floor for critters, open or closed. While a critter falls, the game asks `GravityComponents.IsLandableFakeFloor` whether such a cell catches it. The answer is yes when the cell is valid floor for the critter (how walkers land) or when the cell above it is valid hover. Slicksters, the only critter that hovers, land through the hover check; Duplicants reach it too, through the hover layer their navigation has for jet suits. The hover check counts any floor below as support, so an open airlock or a pneumatic door catches a Slickster where a Hatch drops through.
 
-A Harmony postfix on that method turns the answer to no when only the hover check said yes and the cell belongs to a door and is not solid. Closed airlocks are solid, so the game never asks. If a game update removes the method, the mod logs a warning and leaves the game unchanged.
+A Harmony postfix on that method acts for Slicksters only. When the cell belongs to a door and is not solid, it replaces the answer with the walker's floor test for that cell, so a Slickster lands on a door cell exactly where a Hatch would. Closed airlocks are solid, so the game never asks. If a game update removes the method, the mod logs a warning and leaves the game unchanged.
 
 Tested with Sgt_Imalas's [Critters fall through open doors](https://steamcommunity.com/sharedfiles/filedetails/?id=3816086407): falling Slicksters drop through the same doors with it installed.
 

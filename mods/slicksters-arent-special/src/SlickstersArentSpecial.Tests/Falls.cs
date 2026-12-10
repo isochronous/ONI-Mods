@@ -38,20 +38,39 @@ namespace SlickstersArentSpecial.Tests
 		private static IEnumerator Landed(TestContext t, GameObject critter)
 		{
 			var fall = critter.GetComponent<StateMachineController>().GetSMI<CreatureFallMonitor.Instance>();
-			int lastCell = Grid.PosToCell(critter);
+			yield return Settled(t, critter, fall.ShouldFall, "the critter to land");
+		}
+
+		/// <summary>
+		/// Waits until the Duplicant has stopped falling: its fall monitor is out of the falling state and
+		/// its cell has not changed for a game second. A freshly spawned Duplicant's monitor starts a few
+		/// frames after it, so it is looked up on each poll.
+		/// </summary>
+		private static IEnumerator DupeLanded(TestContext t, GameObject dupe)
+		{
+			yield return Settled(t, dupe, () =>
+			{
+				var fall = dupe.GetSMI<FallMonitor.Instance>();
+				return fall == null || fall.sm.isFalling.Get(fall) || fall.IsInsideState(fall.sm.falling);
+			}, "the Duplicant to land");
+		}
+
+		private static IEnumerator Settled(TestContext t, GameObject go, System.Func<bool> falling, string what)
+		{
+			int lastCell = Grid.PosToCell(go);
 			float since = GameClock.Instance.GetTime();
 			yield return t.WaitUntil(() =>
 			{
-				int cell = Grid.PosToCell(critter);
+				int cell = Grid.PosToCell(go);
 				float now = GameClock.Instance.GetTime();
-				if (cell != lastCell || fall.ShouldFall())
+				if (cell != lastCell || falling())
 				{
 					lastCell = cell;
 					since = now;
 					return false;
 				}
 				return now - since >= 1f;
-			}, 30, "the critter to land");
+			}, 30, what);
 		}
 
 		/// <summary>A shaft with a door of <paramref name="doorId"/> in it, set to <paramref name="state"/> unless null.</summary>
@@ -122,7 +141,11 @@ namespace SlickstersArentSpecial.Tests
 			t.Assert.Eq(inside.Cell(ShaftX, 0), Grid.PosToCell(slickster), "the Slickster dropped through to the floor (it is in " + Row(inside, slickster) + ")");
 		}
 
-		[OniTest("SAS: a Slickster falling onto a closed mechanical airlock lands on top of it", Timeout = 90), Layer(0)]
+		/// <summary>
+		/// A guard on "closed airlocks still catch it", not a test of the patch: a closed airlock's top
+		/// cell is solid, so the game lands everything on it without asking the patched method.
+		/// </summary>
+		[OniTest("SAS: guard: a Slickster falling onto a closed mechanical airlock lands on top of it (solid; the patch is not asked)", Timeout = 90), Layer(0)]
 		public static IEnumerator ClosedAirlock(TestContext t)
 		{
 			t.Speed(3);
@@ -136,6 +159,54 @@ namespace SlickstersArentSpecial.Tests
 			GameObject slickster = Critter(t, "Oilfloater", inside.Cell(ShaftX, StartY));
 			yield return Landed(t, slickster);
 			t.Assert.Eq(inside.Cell(ShaftX, DoorY + 2), Grid.PosToCell(slickster), "the Slickster landed on the closed airlock (it is in " + Row(inside, slickster) + ")");
+		}
+
+		/// <summary>
+		/// A Duplicant reaches the same landing check through the hover layer of its navigation, and the
+		/// game lands it on top of an open airlock (row 4). The mod leaves Duplicants alone.
+		/// </summary>
+		[OniTest("SAS: a Duplicant falling onto an open mechanical airlock lands on top of it, as in the unmodded game", Timeout = 90), Layer(0)]
+		public static IEnumerator DupeOpenAirlock(TestContext t)
+		{
+			t.Speed(3);
+			CellRect inside = t.Dupes.Box();
+			yield return t.WaitGameSeconds(1);
+			var door = new GameObject[1];
+			yield return ShaftWithDoor(t, inside, "PressureDoor", Door.ControlState.Opened, door);
+			int top = inside.Cell(ShaftX, DoorY + 1);
+			yield return t.WaitUntil(() => !Grid.Solid[top], 15, "the airlock to open");
+
+			GameObject dupe = t.Dupes.Spawn(1, inside.Cell(ShaftX, StartY))[0].gameObject;
+			yield return DupeLanded(t, dupe);
+			t.Assert.Eq(inside.Cell(ShaftX, DoorY + 2), Grid.PosToCell(dupe), "the Duplicant landed on the open airlock (it is in " + Row(inside, dupe) + ")");
+		}
+
+		/// <summary>
+		/// An open airlock rotated to lie flat on the floor of a two-cell shaft (row 0, both cells fake
+		/// floor and open to critters, tiles under them). A Hatch lands on top of it, in row 1, and so
+		/// does a Slickster: it does not sink into the door's cell, where it would hold the airlock open.
+		/// </summary>
+		[OniTest("SAS: a Slickster falling onto an open horizontal airlock lying on tiles lands on top of it, as a Hatch does", Timeout = 90), Layer(0)]
+		public static IEnumerator HorizontalAirlockOnGround(TestContext t)
+		{
+			t.Speed(3);
+			CellRect inside = t.Dupes.Box();
+			yield return t.WaitGameSeconds(1);
+			Shaft(t, inside, ShaftX, 2);
+			// Rotated a quarter turn, the 1x2 airlock reaches one cell right of its origin.
+			GameObject door = t.World.Build("PressureDoor", inside.Cell(ShaftX, 0), Orientation.R90);
+			yield return t.WaitGameSeconds(1);
+			door.GetComponent<Door>().QueueStateChange(Door.ControlState.Opened);
+			yield return t.WaitGameSeconds(2);
+			int cell = inside.Cell(ShaftX, 0);
+			yield return t.WaitUntil(() => !Grid.Solid[cell], 15, "the airlock to open");
+			t.Assert.True(Grid.FakeFloor[cell] && Grid.HasDoor[cell] && !Grid.CritterImpassable[cell], "the open horizontal airlock's cell is fake floor, a door, and open to critters");
+
+			GameObject slickster = Critter(t, "Oilfloater", inside.Cell(ShaftX, StartY));
+			yield return Landed(t, slickster);
+			Grid.CellToXY(Grid.PosToCell(slickster), out _, out int y);
+			Grid.CellToXY(inside.Cell(0, 0), out _, out int y0);
+			t.Assert.Eq(1, y - y0, "the Slickster landed on top of the airlock, row 1 (it is in " + Row(inside, slickster) + ")");
 		}
 
 		/// <summary>
