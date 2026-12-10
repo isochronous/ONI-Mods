@@ -5,9 +5,9 @@
 
 ## Phase State
 - **Phase plan**: investigation → implementation → testing → completion
-- **Completed**: (none)
-- **Current**: investigation   (status: in-progress)
-- **Next**: implementation
+- **Completed**: investigation, implementation, testing, completion
+- **Current**: completion   (status: done)
+- **Next**: (none)
 - **Loaded skill**: task-plan-phase-investigation
 - **Branch**: OM-021-slicksters-arent-special
 - **Attempts (current phase)**: 1
@@ -26,8 +26,14 @@
 - [x] Investigate — units/01-explore-report.md: not the navmesh. `GravityComponents.IsLandableFakeFloor` returns the Floor NavTable check, else `IsValid(CellAbove(cell), NavType.Hover)`; doors keep `Grid.FakeFloor` on their top row while open, `HoverValidator` counts a fake floor as support, and Slicksters (FloaterNavGrid, tag Hoverer) have no Floor nav type, so they always take the Hover branch. Fix: one postfix on `IsLandableFakeFloor` returning false when only the Hover branch made a non-solid door cell landable. Template: mods/just-fall-already (Doors.cs tests).
 - [x] Update this plan with findings and next steps
 - [x] Jeremy: pneumatic doors — "Like Hatches": Slicksters fall through every door cell a walker falls through (open Mechanical Airlocks, Pneumatic Doors open or closed)
-- [ ] Scaffold the mod from mods/just-fall-already, implement the patch, write and run in-game tests (unit 02) ← IN PROGRESS
-- [ ] Review, retro, PR
+- [x] Scaffold the mod from mods/just-fall-already, implement the patch, write and run in-game tests (unit 02) — 5/5, ea10850
+- [x] Review (unit 03) — 2 important (Duplicants affected; Slickster inside a horizontal open airlock), 3 nits
+- [x] Fix all findings (unit 04) — Hoverer gate, Hatch floor test, 2 new tests; 7/7 green, red-then-green shown; a868a90
+- [x] Workshop text: "Duplicants and other critters are not affected."
+- [x] Compatibility re-run with Critters Fall Through Open Doors (-Steam 3816086407): 7/7 (run-20261210-155213)
+- [x] Retro (retrospectives/icon.md) and friction entry
+- [ ] PR; release when Jeremy chooses (preview image is his)
+- Follow-up after merge (Jeremy): collapse `.context` to one node (or mods + common). No per-mod node for this mod.
 
 ## Open Questions / Blockers
 - (none yet)

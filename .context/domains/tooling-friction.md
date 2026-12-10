@@ -166,3 +166,8 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 - What it did: "human sources merged ... 1 path(s) left conflicted", then `refused  generated conflict stages cleared  0 cleared, 1 left to a person` and "refused: 1 conflicted path(s) are not this workflow's to resolve: common. Resolve them, then run `ks merge-generated` and commit". The merge was left open, uncommitted.
 - Expected: the refusal to say how a gitlink conflict is resolved (pick a commit containing both sides), since every task that changes `common/` meets it after the common PR lands.
 - Instead: checked out common's `main` in `common/`, `git add common`, `ks merge-generated`, `git commit --no-edit`; recorded in `workflows/branching.md` (Task Work).
+
+## 2026-12-10 OM-021: handoff briefs spent their budget on per-mod standards copies
+**Id:** blk-23e1d87f18aa
+
+`ks handoff --scope mods common/tools/TestRunner ...` and `--scope mods/just-fall-already common/tools/TestRunner ...` filled the 8 KB brief with near-identical per-mod error-handling and code-style blocks (17 near-identical try/catch blocks in one) and left out the in-game testing docs every unit needed. Expected: one pointer per duplicated body, so the testing docs fit. Done instead: units ran `ks brief --tag in-game-testing`, which found them among 48 mostly ci-cd results. `ks tags --store C:/dev/ONI-Mods/common` returned no terms. Same failure as the OM-012, OM-015 and OM-020 entries; Jeremy's planned collapse to one node removes the per-mod copies.
