@@ -171,3 +171,7 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 **Id:** blk-4799dc4849db
 
 `ks handoff --task .context/tasks/OM-020-revive-no-magic-fridges --scope mods/no-magic-fridges --spec <spec> --checkpoints 0 --decisions` built a brief of 33 of 40 candidates whose pointer list was mostly near-identical "Game Components" and "Missing member" blocks copied across sibling mod nodes, and it left out the TestRunner testing docs the explore unit needed. Expected: duplicated bodies collapse to one pointer, so the budget reaches the scope's own testing and domain records. Done instead: the unit found the test command by reading the TestRunner script. Third occurrence after the OM-012 and OM-015 entries.
+## 2026-12-10 OM-021: handoff briefs spent their budget on per-mod standards copies
+**Id:** blk-23e1d87f18aa
+
+`ks handoff --scope mods common/tools/TestRunner ...` and `--scope mods/just-fall-already common/tools/TestRunner ...` filled the 8 KB brief with near-identical per-mod error-handling and code-style blocks (17 near-identical try/catch blocks in one) and left out the in-game testing docs every unit needed. Expected: one pointer per duplicated body, so the testing docs fit. Done instead: units ran `ks brief --tag in-game-testing`, which found them among 48 mostly ci-cd results. `ks tags --store C:/dev/ONI-Mods/common` returned no terms. Same failure as the OM-012, OM-015 and OM-020 entries; Jeremy's planned collapse to one node removes the per-mod copies.

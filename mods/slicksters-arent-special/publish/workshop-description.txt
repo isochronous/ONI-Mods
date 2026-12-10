@@ -1,0 +1,16 @@
+Falling Slicksters drop through doors the same way Hatches and every other land critter do, instead of landing on top of open Mechanical Airlocks.
+
+[list]
+[*]Open Mechanical Airlocks: a falling Slickster drops through.
+[*]Pneumatic Doors, open or closed: a falling Slickster drops through.
+[*]Closed Mechanical Airlocks still catch it.
+[/list]
+
+How Slicksters float around, and where they land on gantries, launch pads and other floors, is unchanged. Duplicants and other critters are not affected.
+
+[b]Compatibility[/b]
+Build 764025 (U60) or newer. Tested with Sgt_Imalas's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3816086407]Critters fall through open doors[/url]: falling Slicksters drop through the same doors with it installed.
+
+Developed by a professional software developer with assistance from Claude Fable. Comes with a no slop guarantee.
+
+Source and issues: https://github.com/isochronous/ONI-Mods

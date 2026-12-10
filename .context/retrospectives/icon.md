@@ -10,6 +10,12 @@ path — `learned:` on the change-set that produced the lesson, never a closing 
 - **Avoid**: Treating a testing-branch fix as final: the store marked No Magic Fridges retired from the U60 testing build (762230), and the live release (766861) shipped without `CoolingOnly`. Also asked Jeremy for Workshop wording he had already sent in a message queued mid-turn; read queued messages before asking.
 - **Repeat**: Retiring a mod only in the store, not deleting its code, made the revival a build-and-test check: one explore unit confirmed the revert in decompiled code and every patch target, and the 8 in-game tests passed unchanged (`Invoke-OniTests.ps1 -Mods NoMagicFridges`, 68 s).
 - **Updated**: domains/game-updates.md (U60 section): the Fridges bullet now says the live release dropped the fix, the mod is back in service, and to check it again on each update.
+### OM-021: Slicksters Aren't Special
+**Id:** blk-02c274641a71
+
+- **Avoid**: The first patch on `GravityComponents.IsLandableFakeFloor` gated on door cells only, and the review found falling Duplicants reach the same hover branch (MinionNavGrid's jet-suit hover layer), so they dropped through doors too; and a Slickster on a horizontal open airlock over ground ended inside the door cell. A patch on a method shared by every faller needs a test for each kind of faller it can see, Duplicants included. Separately, the manager ran `ks integrate --at .` because a unit report said the new mod had no node; a report's remark is not Jeremy's instruction.
+- **Repeat**: Red-then-green on the tests: units disabled the patch and showed each behaviour test fail before the final green run (7/7, also 7/7 with Critters Fall Through Open Doors loaded). Answering a 'like Hatches' scope with the Hatch's own `FloorValidator.IsWalkableCell` instead of a blanket false.
+- **Updated**: Nothing promoted: Jeremy plans to collapse the store to one node after this merges, which will rehome per-mod notes.
 
 
 ### OM-017 / OM-018: Smart Storage thresholds after load; Save Runner on Moono

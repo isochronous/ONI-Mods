@@ -1,0 +1,22 @@
+{
+  "task": "OM-021",
+  "why": "OM-021 retrospective and handoff-brief friction entry",
+  "ops": [
+    {
+      "row": "retro",
+      "mode": "append",
+      "log": "icon",
+      "title": "Slicksters Aren't Special",
+      "avoid": "The first patch on `GravityComponents.IsLandableFakeFloor` gated on door cells only, and the review found falling Duplicants reach the same hover branch (MinionNavGrid's jet-suit hover layer), so they dropped through doors too; and a Slickster on a horizontal open airlock over ground ended inside the door cell. A patch on a method shared by every faller needs a test for each kind of faller it can see, Duplicants included. Separately, the manager ran `ks integrate --at .` because a unit report said the new mod had no node; a report's remark is not Jeremy's instruction.",
+      "repeat": "Red-then-green on the tests: units disabled the patch and showed each behaviour test fail before the final green run (7/7, also 7/7 with Critters Fall Through Open Doors loaded). Answering a 'like Hatches' scope with the Hatch's own `FloorValidator.IsWalkableCell` instead of a blanket false.",
+      "updated": "Nothing promoted: Jeremy plans to collapse the store to one node after this merges, which will rehome per-mod notes."
+    },
+    {
+      "mode": "section",
+      "target": "domains/tooling-friction.md",
+      "section": "2026-12-10 OM-021: handoff briefs spent their budget on per-mod standards copies",
+      "create_section": true,
+      "body": "`ks handoff --scope mods common/tools/TestRunner ...` and `--scope mods/just-fall-already common/tools/TestRunner ...` filled the 8 KB brief with near-identical per-mod error-handling and code-style blocks (17 near-identical try/catch blocks in one) and left out the in-game testing docs every unit needed. Expected: one pointer per duplicated body, so the testing docs fit. Done instead: units ran `ks brief --tag in-game-testing`, which found them among 48 mostly ci-cd results. `ks tags --store C:/dev/ONI-Mods/common` returned no terms. Same failure as the OM-012, OM-015 and OM-020 entries; Jeremy's planned collapse to one node removes the per-mod copies."
+    }
+  ]
+}
