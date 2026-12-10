@@ -1,0 +1,15 @@
+{
+  "task": "OM-020",
+  "why": "OM-020 retrospective",
+  "ops": [
+    {
+      "row": "retro",
+      "mode": "append",
+      "log": "icon",
+      "title": "No Magic Fridges back in service on live U60",
+      "avoid": "Treating a testing-branch fix as final: the store marked No Magic Fridges retired from the U60 testing build (762230), and the live release (766861) shipped without `CoolingOnly`. Also asked Jeremy for Workshop wording he had already sent in a message queued mid-turn; read queued messages before asking.",
+      "repeat": "Retiring a mod only in the store, not deleting its code, made the revival a build-and-test check: one explore unit confirmed the revert in decompiled code and every patch target, and the 8 in-game tests passed unchanged (`Invoke-OniTests.ps1 -Mods NoMagicFridges`, 68 s).",
+      "updated": "domains/game-updates.md (U60 section): the Fridges bullet now says the live release dropped the fix, the mod is back in service, and to check it again on each update."
+    }
+  ]
+}

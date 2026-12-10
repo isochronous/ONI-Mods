@@ -4,6 +4,12 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-020: No Magic Fridges back in service on live U60
+**Id:** blk-56c8d371727c
+
+- **Avoid**: Treating a testing-branch fix as final: the store marked No Magic Fridges retired from the U60 testing build (762230), and the live release (766861) shipped without `CoolingOnly`. Also asked Jeremy for Workshop wording he had already sent in a message queued mid-turn; read queued messages before asking.
+- **Repeat**: Retiring a mod only in the store, not deleting its code, made the revival a build-and-test check: one explore unit confirmed the revert in decompiled code and every patch target, and the 8 in-game tests passed unchanged (`Invoke-OniTests.ps1 -Mods NoMagicFridges`, 68 s).
+- **Updated**: domains/game-updates.md (U60 section): the Fridges bullet now says the live release dropped the fix, the mod is back in service, and to check it again on each update.
 ### OM-021: Slicksters Aren't Special
 **Id:** blk-02c274641a71
 

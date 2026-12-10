@@ -167,6 +167,10 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 - Expected: the refusal to say how a gitlink conflict is resolved (pick a commit containing both sides), since every task that changes `common/` meets it after the common PR lands.
 - Instead: checked out common's `main` in `common/`, `git add common`, `ks merge-generated`, `git commit --no-edit`; recorded in `workflows/branching.md` (Task Work).
 
+## 2026-12-10 OM-020: handoff brief for one mod filled with sibling mods' duplicated blocks
+**Id:** blk-4799dc4849db
+
+`ks handoff --task .context/tasks/OM-020-revive-no-magic-fridges --scope mods/no-magic-fridges --spec <spec> --checkpoints 0 --decisions` built a brief of 33 of 40 candidates whose pointer list was mostly near-identical "Game Components" and "Missing member" blocks copied across sibling mod nodes, and it left out the TestRunner testing docs the explore unit needed. Expected: duplicated bodies collapse to one pointer, so the budget reaches the scope's own testing and domain records. Done instead: the unit found the test command by reading the TestRunner script. Third occurrence after the OM-012 and OM-015 entries.
 ## 2026-12-10 OM-021: handoff briefs spent their budget on per-mod standards copies
 **Id:** blk-23e1d87f18aa
 

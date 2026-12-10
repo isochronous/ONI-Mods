@@ -49,5 +49,5 @@ Decided by Jeremy for U60 (2026-11-07, OM-012):
 - Events: `Subscribe`/`Unsubscribe` with `IntraObjectHandler` are obsolete; `Subscribe(int, Action<object,object>, object)` and `Unsubscribe(ref int)` exist on U59 too. The context-object `GameScenePartitioner.Add` overload is U60-only.
 - Timelapse and preview images are written through a new private `Timelapser.CapturePng`, bypassing `WriteToPng`.
 - Worldgen progress is reported from a worker thread, where `Time.realtimeSinceStartup` throws.
-- Fridges: `temperatureAdjuster.CoolingOnly` is set and items at or below the fridge's temperature get no warming reservoir, which fixes what No Magic Fridges was made for; it is retired.
+- Fridges: the testing build set `temperatureAdjuster.CoolingOnly` so items at or below the fridge's temperature got no warming reservoir, and No Magic Fridges was retired for it. The live release (766861) dropped the fix again: `CoolingOnly` is in neither Assembly-CSharp nor SimDLL, and every item in an active fridge gets a two-way `ModifyElementChunkTemperatureAdjuster` again. No Magic Fridges is back in service (OM-020, 2026-12-10); check this again on each update.
 - PLib 4.25.0: `EquipmentTemplates.CreateEquipmentDef` gained an overload, so PLib's building manager logs an ambiguity; no mod here uses it.
