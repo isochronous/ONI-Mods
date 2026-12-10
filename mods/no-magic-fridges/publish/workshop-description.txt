@@ -1,3 +1,5 @@
+This mod was previously deprecated due to klei including a similar fix in the base game, but the latest updated reverted it. Can be removed once Klei releases an updated fix.
+
 No more magic fridges. This mod changes what a fridge does to the temperature of its contents [b]while it is powered[/b]. An unpowered fridge is untouched.
 
 [h2]The problem[/h2]
