@@ -23,10 +23,11 @@
 ## Phase Handoff Log
 
 ## Progress
-- [ ] Investigate: current game build; confirm the fridge code reverted to warming cold items; check every patch target of the mod still resolves and the build is clean ← IN PROGRESS
-- [ ] Update this plan with findings and next steps
-- [ ] Fix whatever the current build breaks (if anything)
-- [ ] Run the mod's in-game tests
+- [x] Investigate — units/01-explore-report.md: live U60 build 766861 (public branch); no `CoolingOnly` in the release Assembly-CSharp or SimDLL, every item in an active fridge gets a two-way temperature adjuster again; all patch targets and fail-safes resolve; build 0 errors, 2 CS0618 warnings (obsolete IntraObjectHandler Subscribe, still works)
+- [x] Update this plan with findings and next steps
+- [x] Fix whatever the current build breaks — nothing to fix
+- [ ] Correct the store's "retired" note (blk-d1c23a566ac6) ← IN PROGRESS
+- [ ] Run the mod's in-game tests: `pwsh common/tools/TestRunner/Invoke-OniTests.ps1 -Mods NoMagicFridges` (8 tests in Fridges.cs) — needs Jeremy's go
 - [ ] Correct the store's "retired" note
 - [ ] Release (changelog, Workshop) — Jeremy decides
 
