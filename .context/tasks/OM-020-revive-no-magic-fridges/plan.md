@@ -5,9 +5,9 @@
 
 ## Phase State
 - **Phase plan**: investigation → implementation → testing → completion
-- **Completed**: (none)
-- **Current**: investigation   (status: in-progress)
-- **Next**: implementation
+- **Completed**: investigation, implementation, testing, completion
+- **Current**: completion   (status: done)
+- **Next**: (none)
 - **Loaded skill**: task-plan-phase-investigation
 - **Branch**: OM-020-revive-no-magic-fridges
 - **Attempts (current phase)**: 1
@@ -28,7 +28,10 @@
 - [x] Fix whatever the current build breaks — nothing to fix
 - [x] Correct the store's "retired" note (blk-d1c23a566ac6) — changesets/01-fridges-not-retired.json, applied
 - [x] Workshop description: Jeremy's note added verbatim as the first paragraph
-- [ ] Run the mod's in-game tests: `pwsh common/tools/TestRunner/Invoke-OniTests.ps1 -Mods NoMagicFridges` (8 tests in Fridges.cs) — Jeremy said "Later"; wait for his go
+- [x] Run the mod's in-game tests — 8 passed, 0 failed (run-20261210-151706, live U60, Spaced Out, 68 s)
+- [x] Review — diff is Workshop text and store records only; no code changed
+- [x] Retrospective — retrospectives/icon.md
+- [ ] Release v0.2.3 (changelog + Workshop text) — via /release-mods when Jeremy chooses
 - [ ] Correct the store's "retired" note
 - [ ] Release (changelog, Workshop) — Jeremy decides
 
