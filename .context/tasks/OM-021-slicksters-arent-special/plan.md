@@ -14,6 +14,8 @@
 
 ## Decisions
 - Mod folder name: mods/slicksters-arent-special (repo layout: mods/<name>, tags <name>-v<ver>).
+- Door scope (Jeremy, 2026-12-10): Slicksters match Hatches on every door — no landing on a non-solid door cell (open airlock, any pneumatic door); closed airlocks stay solid and landable.
+- Patch point: postfix on `GravityComponents.IsLandableFakeFloor` (units/01-explore-report.md); navmesh untouched.
 
 ## Key Files
 - (to be found by the investigation)
@@ -21,10 +23,10 @@
 ## Phase Handoff Log
 
 ## Progress
-- [ ] Investigate: why a falling Slickster can land on an open mechanical airlock door when other land critters cannot (its nav grid / fall logic vs. theirs), and the smallest patch that removes the special case ← IN PROGRESS
-- [ ] Update this plan with findings and next steps
-- [ ] Scaffold the mod from the repo's existing mod pattern and implement the patch
-- [ ] In-game tests (one per behaviour)
+- [x] Investigate — units/01-explore-report.md: not the navmesh. `GravityComponents.IsLandableFakeFloor` returns the Floor NavTable check, else `IsValid(CellAbove(cell), NavType.Hover)`; doors keep `Grid.FakeFloor` on their top row while open, `HoverValidator` counts a fake floor as support, and Slicksters (FloaterNavGrid, tag Hoverer) have no Floor nav type, so they always take the Hover branch. Fix: one postfix on `IsLandableFakeFloor` returning false when only the Hover branch made a non-solid door cell landable. Template: mods/just-fall-already (Doors.cs tests).
+- [x] Update this plan with findings and next steps
+- [x] Jeremy: pneumatic doors — "Like Hatches": Slicksters fall through every door cell a walker falls through (open Mechanical Airlocks, Pneumatic Doors open or closed)
+- [ ] Scaffold the mod from mods/just-fall-already, implement the patch, write and run in-game tests (unit 02) ← IN PROGRESS
 - [ ] Review, retro, PR
 
 ## Open Questions / Blockers
