@@ -21,11 +21,15 @@
 ## Phase Handoff Log
 
 ## Progress
-- [ ] Investigate: how Better Automation Overlay moves wires above gates, and why the fan-out gate escapes it (Bitshifter's other gates — do they behave?) ← IN PROGRESS
-- [ ] Update this plan with findings and next steps from investigation
+- [x] Investigate — units/01-explore-report.md: Bitshifter's fault, BAO cleared (touches no depth/layers). Vanilla `OverlayModes.Logic.OnVisibleOtherTargetAdded` puts `OverlayBehindConduits` buildings 0.2 behind the wire layer and `OverlayInFrontOfConduits` 0.2 in front; vanilla gates use Behind. `FanoutGateConfig.cs:52` adds InFrontOf (copied from the Ribbon Writer). Fix: swap to `OverlayBehindConduits` + fix class summary (lines 12-13). Diagnostic Panel also InFrontOf, as intended (display). Side finding: BAO's bit label on the gate shows lowest picked bit + 1, not the mask.
+- [x] Update this plan with findings and next steps
+- [ ] Jeremy: Diagnostic Panel stays in front? Gate's BAO label in scope? Go for in-game tests? ← IN PROGRESS
+- [ ] Implement the one-line fix + Layer(0)/Layer(1) in-game tests (FanoutGate.cs)
+- [ ] Review, retro, PR
 
 ## Open Questions / Blockers
-- Do Bitshifter's other gates draw correctly under the wires, or only the fan-out gate is wrong?
+- Ribbon Diagnostic Panel: keep it in front of wires (readable digits, like vanilla displays)?
+- BAO overlay label on the Fan-out Gate shows `GetBitSelection() + 1` (lowest picked bit, "0" when none) — fix in this task or separately?
 
 ## Constraints
 - Jeremy's own setup defaults to Moono; Better Automation Overlay is a Workshop mod (test with -Steam <id> when its patches matter).
