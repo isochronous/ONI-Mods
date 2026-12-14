@@ -10,8 +10,8 @@ namespace Bitshifter
 	/// Building definition: a 2x2 panel with its own kanim (anim/assets/diagnostic_panel, drawn by
 	/// 3GuB), a ribbon input at the top left and a ribbon output at the bottom left. The other
 	/// values are the vanilla Ribbon Writer's (LogicRibbonWriterConfig), including its LogicGate
-	/// layer, so the panel can sit in front of other buildings. It does not rotate: the digits
-	/// on its face would turn with it.
+	/// layer. In the automation overlay it draws behind the logic wires, as every vanilla gate does
+	/// (LogicGateBaseConfig). It does not rotate: the digits on its face would turn with it.
 	/// </summary>
 	public sealed class RibbonDiagnosticPanelConfig : IBuildingConfig
 	{
@@ -50,7 +50,7 @@ namespace Bitshifter
 		public override void DoPostConfigureComplete(GameObject go)
 		{
 			go.AddOrGet<RibbonDiagnosticPanel>();
-			go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayInFrontOfConduits);
+			go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayBehindConduits);
 		}
 	}
 }

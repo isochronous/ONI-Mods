@@ -10,7 +10,8 @@ namespace Bitshifter
 	/// Building definition: a 2x1 gate with its own kanim (anim/assets/fanout_gate, drawn by 3GuB),
 	/// a 1-bit input on the left cell and a ribbon output on the right one, as the vanilla Ribbon
 	/// Writer has them. The other values are the Ribbon Writer's (LogicRibbonWriterConfig),
-	/// rotation included: nothing on the gate's face reads one way up.
+	/// rotation included: nothing on the gate's face reads one way up. In the automation overlay it
+	/// draws behind the logic wires, as every vanilla gate does (LogicGateBaseConfig).
 	/// </summary>
 	public sealed class FanoutGateConfig : IBuildingConfig
 	{
@@ -49,7 +50,7 @@ namespace Bitshifter
 		public override void DoPostConfigureComplete(GameObject go)
 		{
 			go.AddOrGet<FanoutGate>();
-			go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayInFrontOfConduits);
+			go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayBehindConduits);
 		}
 	}
 }
