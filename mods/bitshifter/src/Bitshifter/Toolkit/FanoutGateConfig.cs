@@ -11,7 +11,7 @@ namespace Bitshifter
 	/// a 1-bit input on the left cell and a ribbon output on the right one, as the vanilla Ribbon
 	/// Writer has them. The other values are the Ribbon Writer's (LogicRibbonWriterConfig),
 	/// rotation included: nothing on the gate's face reads one way up. In the automation overlay it
-	/// draws behind the logic wires, as every vanilla gate does (LogicGateBaseConfig).
+	/// draws behind the logic wires, as the vanilla logic gates do (LogicGateBaseConfig).
 	/// </summary>
 	public sealed class FanoutGateConfig : IBuildingConfig
 	{
