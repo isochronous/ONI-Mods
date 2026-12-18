@@ -22,11 +22,13 @@
 ## Phase Handoff Log
 
 ## Progress
-- [ ] Investigate: when vanilla raises the rail capacity-exceeded status/notification, and which mod in Jeremy's loadout (ours or others') can put more than 20 kg in one rail packet or merge packets ← IN PROGRESS
-- [ ] Update this plan with findings and next steps from investigation
+- [x] Investigate — units/01-explore-report.md: the notification is not vanilla. Ronivan's Legacy (Workshop 3557584850, v1.21.4) raises `HPA_SOLIDCONDUITITEMDROPPED` from `HighPressureConduitRegistration.DumpItem`, called by a transpiler on `SolidConduitFlow.UpdateConduit` each time a packet moves: MassPerUnit == 1, packet's source cell not a high-pressure rail, mass > 20.0001 kg (10 kg at a logistic bridge). The status lands on the rail cell where the drop happens, not on the inserting building. Vanilla loader takes ≤ 20 kg, only when its output cell is empty; rotation irrelevant; packets can't merge (Stored tag). Ranked: (1) oversized packets from a high-pressure source passing through this loader's output cell — also explains "one every few seconds" (loader waits for an empty output cell); (2) building is actually HPA_InBox (unlikely); (3) a non-splittable item > 20 kg; (4) leftover logistic bridge (logistics off in his config). Jeremy's mods: Documents\Klei\OxygenNotIncluded → symlink to OxygenNotIncluded.live (166 enabled). Save: OxygenNotIncluded.live\save_files\The Aftermath\The Aftermath v011.sav.
+- [x] Update this plan with findings and next steps
+- [ ] Jeremy: tooltip numbers of the notification ("{0} kg … {1} kg") + conveyor overlay around the loader ← IN PROGRESS
+- [ ] If still unclear: read-only probe of v011 under Moono (report lists what to capture)
 
 ## Open Questions / Blockers
-- Which save / colony shows it (not given yet — the unit looks for his most recent save).
+- (answered 2026-12-18) Colony "Aftermath", latest save v011, under Moono. The overloaded building is a vanilla Conveyor Loader rotated HORIZONTAL (vanilla allows the rotation) right of the power station (screenshot: scratchpad aftermath-loader.png). It emits one packet every few seconds with no automation, as if batching like a blocked gas pump; nothing blocks its output. Ruled out (Jeremy): rotation — his other horizontal loaders are fine; a bugged instance — rebuilt it several times, still happens. Cause is specific to this loader's surroundings, feed or contents. Jeremy invited loading v011 under Moono to look at it (read-only; never save over it).
 
 ## Constraints
 - No game launches without asking Jeremy; in-game runs take his desktop.
