@@ -175,3 +175,11 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 **Id:** blk-23e1d87f18aa
 
 `ks handoff --scope mods common/tools/TestRunner ...` and `--scope mods/just-fall-already common/tools/TestRunner ...` filled the 8 KB brief with near-identical per-mod error-handling and code-style blocks (17 near-identical try/catch blocks in one) and left out the in-game testing docs every unit needed. Expected: one pointer per duplicated body, so the testing docs fit. Done instead: units ran `ks brief --tag in-game-testing`, which found them among 48 mostly ci-cd results. `ks tags --store C:/dev/ONI-Mods/common` returned no terms. Same failure as the OM-012, OM-015 and OM-020 entries; Jeremy's planned collapse to one node removes the per-mod copies.
+
+## 2026-12-20 OM-024: handoff briefs carried only unrelated retrospective lessons
+**Id:** blk-e51ab1ba261c
+
+- **Invocation**: `ks handoff --task .context/tasks/OM-024-rail-capacity-exceeded --scope .context/tasks/OM-024-rail-capacity-exceeded --spec <unit spec> --checkpoints 0 [--decisions]`, for five units (explore, probe, analyse, explore, test).
+- **What it did**: every packet's brief held about 11 pointers, all retrospective lessons from unrelated tasks, matched by node rather than by target; units 01-03 also reported 17 near-identical generic try/catch sections. `ks read` worked for all of them; none applied.
+- **Expected**: what governed the work: the game's storage, fetch and save invariants, and how to run a save on the player's own colony (the `.live` symlink, the Moono launcher taking over a launch).
+- **What I did instead**: put that knowledge in each unit spec by hand, and at close wrote it to `mods:domains/game-storage.md` and `common/tools/SaveRunner:domains/entities.md#runs-on-a-player-s-own-colony`. A scope of the task folder alone gives the brief nothing to match; a unit investigating a player's colony has no repo path to name.
