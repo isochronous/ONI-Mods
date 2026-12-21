@@ -4,12 +4,22 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-024: rail capacity exceeded on a vanilla rail: Visual Fixes and Tweaks' refinery storage
+**Id:** blk-cf8ee802e81e
+
+- **Avoid**: Theorising before reproducing: unit 01 ranked an upstream high-pressure source first, which Jeremy ruled out in one sentence (a 10-tile rail fed by one loader). I also told Jeremy another mod patched Storage.Store when the _Patch1 frames were our own probe's; check whose patch a frame is before naming a culprit. And at the end I ran green, red, then a third green for a stopgap carrying a fix already proven in two colony runs: Jeremy stopped it as overkill.
+- **Repeat**: A probe mod that logs object ids at Storage.Store, Pickupable.TryAbsorb and the rail's add/remove, run on the player's own save with -With/-Without, found a cause no code reading would have (one object with two holders). Before proposing a change to another author's code, an explore unit established why each argument was there (history, the author's other call sites, the game's own idiom) and the side effects; it turned up the save-duplication and Piped Everything cases. Swapping in a patched Workshop mod through a new mods\local folder plus -Without left the Steam folder untouched.
+- **Updated**: Created mods:domains/game-storage.md (one holder per object; block_events on a fresh object; the symptoms). Added common/tools/SaveRunner:domains/entities.md section 'Runs on a player's own colony' (.live symlink, Moono launcher takeover, patched-build swap, the game logs nothing for a double-held item). Tooling-friction entry for the unrelated briefs.
+
+
 ### OM-020: No Magic Fridges back in service on live U60
 **Id:** blk-56c8d371727c
 
 - **Avoid**: Treating a testing-branch fix as final: the store marked No Magic Fridges retired from the U60 testing build (762230), and the live release (766861) shipped without `CoolingOnly`. Also asked Jeremy for Workshop wording he had already sent in a message queued mid-turn; read queued messages before asking.
 - **Repeat**: Retiring a mod only in the store, not deleting its code, made the revival a build-and-test check: one explore unit confirmed the revert in decompiled code and every patch target, and the 8 in-game tests passed unchanged (`Invoke-OniTests.ps1 -Mods NoMagicFridges`, 68 s).
 - **Updated**: domains/game-updates.md (U60 section): the Fridges bullet now says the live release dropped the fix, the mod is back in service, and to check it again on each update.
+
+
 ### OM-021: Slicksters Aren't Special
 **Id:** blk-02c274641a71
 
@@ -72,19 +82,3 @@ path — `learned:` on the change-set that produced the lesson, never a closing 
 - **Avoid**: Three of the four outside claims were only partly right and one described a different symptom (Salty Surf adds a tag, not an element; the missing string is in the Properties line), so checking each claim against the code first saved building the wrong fix. Two explore units never wrote their report files and an implement spec then pointed at one; a spec should name the report file and the manager should check it exists before citing it. A test that needs another Workshop mod (`ByHand.CancelledRebuild`) failed instead of skipping; every test that turns on All buildings must call `BuildingSettings.RequireBlueprints(t)`.
 - **Repeat**: One explore unit per mod in parallel, then implement units that build only their own projects and never commit, with the manager committing once; no index or build-lock collisions across five mods. A review per change found real behaviour gaps (Sweep Zones cancel tagging every cancel, merges) that the user then decided in two questions. Running the Blueprints Expanded tests with `-Steam 3468585385` and a ';'-separated `-Filter` confirmed the skipped paths.
 - **Updated**: entities.md in mods/upgrade-planner (highlight cache key), mods/vent-freeze-fix (watcher on every vent), mods/just-fall-already (log gate, critter lookup), mods/sweep-zones (player-cancel rule, six patches) and mods/salty-surf (hidden tag); root domains/tooling-friction.md.
-
-
-### OM-009: reopen: shared ends, heavi-watt art, fixture clear
-**Id:** blk-2d96fd4e2f71
-
-- **Avoid**: A new test (`JointPlates.WireBridgeOnPlateEnd`) left a wire bridge on no object layer, and `FixtureArea.Clear` only cleared what `Grid.Objects` names, so the bridge leaked into `Power.LampOntoBridgeEnd` and failed it (circuit 21 vs 22). A test that changes which object holds a cell's layer slot can outlive the clear; the harness now sweeps buildings by placement cells and warns on survivors. One full run was also killed by Claude Code under system memory pressure (Discord and VS Code held ~14 GB); check free memory before a long in-game run.
-- **Repeat**: On an unexplained failure in an untouched test, a read-only debug unit traced it from the run's Player.log (object counts per clear, missing cleanup lines) to the harness before any mod code changed; the fix went into the harness, not the test, and the rerun was 25/25 with a Duplicant-box suite included to cover the harness change.
-- **Updated**: common `tools/TestRunner` `domains/entities.md` FixtureArea now states the placement-cell sweep, the kept previews and life support, and the survivor warning; mods/jumper-bridges `domains/entities.md` (BridgeEndNode art rule, Harmony patches, Business Rules) and `domains/glossary.md` (Joint plate) state shared ends and heavi-watt art.
-
-
-### OM-009: Jumper Bridges heavy-watt joint plates
-**Id:** blk-2c58c8c2a081
-
-- **Avoid**: The task was framed as a long-span bridge with a solid middle; Jumper Bridges never changes a bridge's span, so the plate keeps its one vanilla solid cell and the real work was at the end cells. Read the mod's overview record (`blk-2d2edc3c3db1`) before writing an explore spec's questions, so the spec does not carry a wrong premise. Implement units also widened scope (tooltip rewording, self-written zh/ko/ru lines, an extra crash guard); a spec should say whether player-visible strings may change.
-- **Repeat**: Explore and review units decompiled the vanilla methods (`ilspycmd -t <Type>` against the game's Assembly-CSharp.dll) and checked each patch against them; that caught the `BuildingDef.MarkArea` prefix that would have stripped the plate's footprint marks, a real pre-existing NullReferenceException in `IsValidTileLocation` on bridge end node cells, and a tooltip that overclaimed what may share a cell. Running the whole mod suite after a change to shared code (20/20 in one 40 s session) confirmed the wire bridges were untouched.
-- **Updated**: mods/jumper-bridges `domains/entities.md` (BridgeKind, Harmony patches, Business Rules, Key Code Paths), `domains/glossary.md` (Joint plate), `overview.md` (What this is) now describe the plates as Power-kind jumper bridges with a solid centre; root `domains/tooling-friction.md` records the brief crowding by other mods' code-style sections.
