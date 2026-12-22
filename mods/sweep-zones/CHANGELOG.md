@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add support for Forbid Items: sweep zones leave forbidden items alone and sweep them again once reclaimed.
+
 ## 1.7.0 - 2026-12-06
 
 - Add support for ONI:RetroEdition's pump tool.
