@@ -11,6 +11,6 @@ How Slicksters float around, and where they land on gantries, launch pads and ot
 [b]Compatibility[/b]
 Build 764025 (U60) or newer. Tested with Sgt_Imalas's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3816086407]Critters fall through open doors[/url]: falling Slicksters drop through the same doors with it installed.
 
-Developed by a professional software developer with assistance from Claude Fable. Comes with a no slop guarantee.
+Made by a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.
 
-Source and issues: https://github.com/isochronous/ONI-Mods
+Source and issue tracker: https://github.com/isochronous/ONI-Mods

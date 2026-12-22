@@ -4,4 +4,4 @@ If removed from a save, ceiling Ovagro and their vines simply vanish; no seed is
 
 Made by a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.
 
-Source and issues: https://github.com/isochronous/ONI-Mods
+Source and issue tracker: https://github.com/isochronous/ONI-Mods

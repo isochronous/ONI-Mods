@@ -4,6 +4,14 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-025: Sweep Zones supports Forbid Items
+**Id:** blk-63fe9d954fee
+
+- **Avoid**: Rewriting files with a Python io.open(..., newline='') round trip turned the CRLF working copies of CHANGELOG.md, README.md and workshop-description.txt into LF (git normalised it, but the files churned); read with newline='' too, or use the Edit tool. The review also found that the Workshop writing style and changelog style the spec told it to check against are not in the store, only in the manager's own memory, so a unit cannot reach them.
+- **Repeat**: Decompiling the other mod before proposing anything found the exact loop (Forbid Items cancels a sweep only when its tag goes on, so the zone re-marked the item every pass) and turned "add support" into a three-line change Jeremy could approve in one reply. In the tests, pressing the other mod's own Forbid and Reclaim through reflection on its component exercised its real tag and CancelClearing; a with-mod and a without-mod test, each skipping in the other loadout, copied the Pumping.cs pattern and needed one filter for both runs.
+- **Updated**: mods/sweep-zones:domains/entities.md (Overview, ZoneStore, SweepZoneTool, Business Rules, Key Code Paths: Forbid Items, plus the pump zones the record had missed since 1.7.0); domains/tooling-friction.md (brief budget spent on per-node copies)
+
+
 ### OM-024: rail capacity exceeded on a vanilla rail: Visual Fixes and Tweaks' refinery storage
 **Id:** blk-cf8ee802e81e
 
@@ -74,11 +82,3 @@ path — `learned:` on the change-set that produced the lesson, never a closing 
 - **Avoid**: Starting an in-game run without checking how the game is launched: Steam's launch options now go through oni-moono, which made the first approved run test nothing. Also giving Jeremy a guess as the cause twice (the food filter, then a fresh colony per test) before the code was read; both were wrong. The real cause, items stored by a test are never discovered and are dropped on load, came from reading TreeFilterable. Recurring friction, already in domains/tooling-friction.md: handoff briefs for a mod path repeat each sibling mod's copy of the shared standards sections.
 - **Repeat**: Settling 'mod or environment?' by reading both mods' code before any run: the Freezer slider was a gap between two Workshop mods, not oni-moono. A vanilla Refrigerator next to the modded one as a control in the same test. Reading other mods' types only by reflection, bound in OnAllModsLoaded, with no foreign type in any patch signature, so the mod loads with any target missing.
 - **Updated**: testing/integration-testing.md gains 'Launching with oni-moono' (the harness cannot start the game through Moono; Jeremy clears the launch options for a run) and 'Save round trips and undiscovered items' (discover a test's items before a reload, or filtered storage drops them).
-
-
-### OM-010: Workshop review fixes in five mods
-**Id:** blk-e0ae710e477a
-
-- **Avoid**: Three of the four outside claims were only partly right and one described a different symptom (Salty Surf adds a tag, not an element; the missing string is in the Properties line), so checking each claim against the code first saved building the wrong fix. Two explore units never wrote their report files and an implement spec then pointed at one; a spec should name the report file and the manager should check it exists before citing it. A test that needs another Workshop mod (`ByHand.CancelledRebuild`) failed instead of skipping; every test that turns on All buildings must call `BuildingSettings.RequireBlueprints(t)`.
-- **Repeat**: One explore unit per mod in parallel, then implement units that build only their own projects and never commit, with the manager committing once; no index or build-lock collisions across five mods. A review per change found real behaviour gaps (Sweep Zones cancel tagging every cancel, merges) that the user then decided in two questions. Running the Blueprints Expanded tests with `-Steam 3468585385` and a ';'-separated `-Filter` confirmed the skipped paths.
-- **Updated**: entities.md in mods/upgrade-planner (highlight cache key), mods/vent-freeze-fix (watcher on every vent), mods/just-fall-already (log gate, critter lookup), mods/sweep-zones (player-cancel rule, six patches) and mods/salty-surf (hidden tag); root domains/tooling-friction.md.
