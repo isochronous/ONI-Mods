@@ -52,7 +52,7 @@
 **Reviewer findings**: 2 minor, both fixed (test file only; rebuilt, not re-run in game: a rename and a null assert).
 **Verification evidence**: `dotnet build mods/sweep-zones/src/SweepZones.Tests/SweepZones.Tests.csproj -c Release -p:ModDeployFolder=none` after the fixes: "Build succeeded."; `ks check --store .`: exit 0, 0 block, 15 advise (existing unlinked-document advisories); mods.json after both runs: 166 of 189 enabled, Forbid Items and Sweep Zones on, TestRunner off; no game process left.
 **Decisions delta**: none.
-**Key files delta**: mods/sweep-zones/.context/domains/entities.md (Forbid Items + pump zones); .context/domains/tooling-friction.md; .context/retrospectives/icon.md (+ archive rotation).
+**Key files delta**: mods/.context/standards/player-facing-text.md (new, after close at Jeremy's request); mods/sweep-zones/.context/domains/entities.md (Forbid Items + pump zones); .context/domains/tooling-friction.md; .context/retrospectives/icon.md (+ archive rotation).
 **What the next phase needs**: none; task complete. Release is Jeremy's call (Unreleased changelog entry is in place).
 **Retro Stage-1 draft**: landed as written in changesets/03-retro.json (Avoid: CRLF churn from a Python rewrite; style guides only in the manager's memory. Repeat: decompile the other mod first; press its real buttons in tests; with/without test pair).
 
@@ -61,11 +61,12 @@
 - [x] Show Jeremy the options — chose A + B, reclaim re-marks (2026-12-22)
 - [x] Implement: skip + unmark in the zone pass, Forbid Items detection; docs (changelog, README, Workshop text)
 - [x] Tests: with Forbid Items (-Steam 2834936494) and without; stock runtime — 1 pass + 1 skip each way
-- [x] Close: review (2 minor, fixed), store updates (sweep-zones entities.md incl. pump zones), retro, PR
+- [x] Close: review (2 minor, fixed), store updates (sweep-zones entities.md incl. pump zones), retro, PR #35
+- [x] Store the player-facing text rules (Workshop descriptions, changelog, previews, no hedging) at mods/.context/standards/player-facing-text.md, covering */CHANGELOG.md, */README.md, */publish/**; a brief on sweep-zones' CHANGELOG.md and workshop-description.txt returns it
 
 ## Open Questions / Blockers
 - Resolved: mods/sweep-zones:domains/entities.md now covers pump zones as well as Forbid Items.
-- Follow-up (not this task): the Workshop writing style and changelog style live only in the manager's memory, not in the store, so units cannot check against them. Ask Jeremy whether to add them to the store.
+- Resolved (Jeremy, 2026-12-22: "add the style rules to the store"): mods/.context/standards/player-facing-text.md (changesets/04). Footer wording still varies across mods' Workshop texts; left as is.
 - Outside this repo: Forbid Items' own patches look not to block the sweep errand on a forbidden item marked by the vanilla Sweep tool (inferred from its code, not seen in game); Peter Han's to fix if real.
 
 ## Constraints
