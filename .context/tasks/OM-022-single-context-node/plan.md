@@ -47,7 +47,10 @@
 - [x] Merged origin/main (876c63f, ks merge clean); corner-build-anything publish WIP stashed and restored unchanged (not ours)
 - [x] Record unit 03's ICON friction — unit 04 landed 5 entries
 - [x] Jeremy: design's 4 open questions settled (see ## Decisions)
-- [ ] Migrate root store (R1–R24, G1, ADR-002, V1) — unit 05 ← CURRENT
+- [x] Migrate root store (R1–R24, G1, ADR-002, V1) — unit 05: 0a0c3f5 (311 files). G1 298 files; 57 tags; ADR-001 retagged and covered, ADR-002 filed; 23 mods (injury-report came with main) → 23 project rows; `ks check --strict` 0 new block, sweep 0 drift / 0 empty selectors, 11 promote-candidate advisories (expected); map 1 node / 908 records / 2 decisions; ZoneStore brief matches design §12.5; cited ids blk-279f9dc39e51, blk-2d2edc3c3db1 survive. Deviations: mod overviews link entities/glossary/standards instead of the removed `.context/` bullet; new doc_ids; old witness drift history reset. Root `integrate` still proposes 25 nodes (documented limit, ADR-002).
+- [x] git rm mods/injury-report/.gitattributes (same class as the approved strays; arrived with main) — 8caab43
+- [ ] Unit 07: 6 friction entries (units 05/06) + common META `scope: aggregator` fix ← CURRENT
+- [ ] Unit 08: review both migrations
 - [x] Migrate common store on its own branch (C1–C6, G2, V2) — unit 06: oni-mods-common branch OM-022-single-context-node @ eb29ec6 (from origin/main 619dc5c), not pushed. G2 97 files; 174 standards block ids kept; `ks check --strict` 0 new block; `ks map` 1 node / 6 lessons / 438 records; 51 tags; TestRunner brief 16 candidates, no other tool's docs. Deviations: tool overviews drop the removed-file lines; C6 also wrote `conformance_version: "2.0"` (disclosed in plan); new doc_ids (none cited outside tasks/). Leftover: META.md still says `scope: aggregator` (baseline advisory, stale) → fix in this task. 3 friction entries to record.
 - [ ] Verify: icon-audit clean, briefs for a mod path return its records and the testing docs
 - [ ] common/ submodule: remove its .context in its own repo (its own branch/PR), bump the pointer here
