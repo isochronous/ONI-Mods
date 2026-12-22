@@ -280,3 +280,8 @@ The witness digest is derived and never supplied, so a migrated record's drift h
 **Id:** blk-22b4c10660ab
 
 `ks write schema --row meta`: the `scope` property text says a declared scope is changed through `fields`, while the `fields` description says a different value is refused (read from the schema, not run). Expected: a documented route to change a declared scope. Done instead: a protected `repair` (kind `correction`) on the META, which replaces the whole file; evidence in `units/07-implement-followups-report.md`.
+
+## 2026-12-22 OM-022 unit 09: an existing decision cannot be given coverage
+**Id:** blk-5710239a2e42
+
+Giving ADR-002 `applies_to: .context/**` after it was filed: the `adr` row has no mode that sets `applies_to` or `witness` on an existing decision, and a `witness` op on it was refused because the decision declares no claim. Expected: a coverage mode on `adr` (the adr-discipline operation table lists `witness` as if it were reachable). Done instead: a protected `repair` (kind `correction`) that replaced the whole file to add one frontmatter line; evidence in `units/09-implement-review-fixes-report.md`.

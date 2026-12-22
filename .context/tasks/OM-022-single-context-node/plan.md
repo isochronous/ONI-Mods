@@ -5,8 +5,8 @@
 
 ## Phase State
 - **Phase plan**: investigation → architecture → implementation → testing → completion
-- **Completed**: investigation, architecture, implementation, testing
-- **Current**: completion   (status: in-progress)
+- **Completed**: investigation, architecture, implementation, testing, completion
+- **Current**: completion   (status: done)
 - **Next**: none
 - **Loaded skill**: task-plan-phase-completion
 - **Branch**: OM-022-single-context-node (ONI-Mods); OM-022-single-context-node from origin/main (oni-mods-common)
@@ -20,7 +20,9 @@
 - 2026-12-22 (Jeremy): standards land as one body per standard plus one `### <Mod> specifics` section per mod with `**Applies to:** mods/<mod>/**`; entities/glossary go to `domains/<mod>/{entities,glossary}.md` covered by `mods/<mod>/**` (coverage narrowed by the design decision above). Same shape inside common/ for the tools.
 
 ## Key Files
-- .context/ (root node), mods/.context/, common/.context/ (inside the oni-mods-common submodule), mods/*/.context/ (18 mods)
+- ONI-Mods: .context/ (now the only node: standards/, domains/<mod>/, decisions/001-002, overview.md, projects.md, tags.md, domains/tooling-friction.md, retrospectives/icon.md); removed mods/.context, 18 mods/*/.context, 24 .gitattributes (incl. 5 stray: fast-wireless-automation-fix, fridge-thresholds-extended, slicksters-arent-special, smooth-borders, injury-report; u60-mod-fixes' untracked one deleted).
+- oni-mods-common (branch OM-022-single-context-node): .context/ (one node: tags.md, standards/, domains/<Tool>/, overview.md, projects.md, iconrc.json excludes, META.md scope root); removed tools/.context, 6 tool .context, 7 .gitattributes.
+- Jeremy's memory note player-facing-text-in-store.md + MEMORY.md line repointed to .context/standards/player-facing-text.md.
 
 ## Phase Handoff Log
 
@@ -48,6 +50,12 @@
 - No source code changed, so no unit or in-game tests apply (testing-discipline: nothing behavioural to assert). Verification is structural: see the Progress "Verify" line (check/generated verify/map on both stores) and the brief assertions in units 05/06/08 (each mod/tool brief returns its own records only, plus the testing docs).
 - What the next phase needs: retro + friction (adr coverage) through the write path; push common, PR in oni-mods-common (merge commit), pointer bump after merge; ONI-Mods PR.
 
+### Handoff: completion
+- Review: unit 08 (fix first) → unit 09 fixed M1/m1/m3; m2 fixed by the manager; m4 no change. Review Checkpoint above covers the final changed-file set.
+- Final verification: `ks check --strict --json` exit 0 on both stores (0 block); `ks generated verify` matches on both; `ks map` 1 node each; retro change-set applied ("complete"), re-check exit 0.
+- Retro draft (landed as written): Avoid — inventorying a stale branch (merge main before explore/design); plan passes kept-id copies that apply refuses (stage git rm first); submodule stays its own store. Repeat — simulate the end state in throwaway clones before writing; id-level accounting in review. Updated — ADR-002, overview, standards, domains/<mod>, projects, tooling-friction; common's equivalents.
+- Follow-ups: none in this repo. ICON engine gaps are recorded as friction (cross-node move, node retire, plan/apply duplicate-id gap, no single-node setting, adr coverage mode, meta scope route, doc_id/witness carry-over, members count, brief relative path); they are ICON's (c:\dev\ai\icon), not tickets here.
+
 ## Progress
 - [x] Investigate — units/01-explore-report.md: root store 20 nodes / 2032 records; common/ is a SEPARATE store (8 nodes / 508 records) because the engine stops at common/.git, so root records cannot govern common/** paths. 17 mod nodes repeat one standards body plus one "<Mod> specifics" block each; entities/glossary/overview per mod are unique. Engine: copy into root supported (create, cover, witness, tags, adr.ingest, retro.replay); no route to move across nodes or remove a node (needs git rm outside the write path). Decisions: only ovagros-overhead/001, no collision. 109 docs with node-relative applies_to, 402 relative links.
 - [x] Jeremy: common/ → one node in its own store; git rm approved; one standards body + per-mod specifics
@@ -63,8 +71,8 @@
 - [x] Unit 09: M1/m1 fixed in common 1788442 (blk-8ff7fead9871, blk-04261b4be94e, blk-233f0aed6e04 reworded); m3 ADR-002 `applies_to: .context/**` via protected repair (adr has no coverage mode), unit 07 friction entry landed, ONI-Mods f054764. Brief over .context/overview.md --decisions lists ADR-002. New friction for close: adr has no mode for applies_to/witness on an existing decision; adr-discipline's table lists witness as reachable.
 - [x] Migrate common store on its own branch (C1–C6, G2, V2) — unit 06: oni-mods-common branch OM-022-single-context-node @ eb29ec6 (from origin/main 619dc5c), not pushed. G2 97 files; 174 standards block ids kept; `ks check --strict` 0 new block; `ks map` 1 node / 6 lessons / 438 records; 51 tags; TestRunner brief 16 candidates, no other tool's docs. Deviations: tool overviews drop the removed-file lines; C6 also wrote `conformance_version: "2.0"` (disclosed in plan); new doc_ids (none cited outside tasks/). Leftover: META.md still says `scope: aggregator` (baseline advisory, stale) → fix in this task. 3 friction entries to record.
 - [x] Verify — manager run 2026-12-22 after f054764/1788442: `ks check --strict --json` exit 0 on both (root 9 advise, common 1 advise, 0 block); `ks generated verify` matches on both; `ks map`: root 1 node / 915 records / 2 decisions / 17 lessons, common 1 node / 438 records / 6 lessons; `find -name .context` → ./.context, ./common/.context. Brief checks in units 05, 06, 08.
-- [ ] common/ submodule: remove its .context in its own repo (its own branch/PR), bump the pointer here
-- [ ] Review, retro, PR
+- [x] common/ submodule: one node on its own branch (eb29ec6, 83febbc, 1788442); push + PR in oni-mods-common, pointer bumped here to the branch tip — merge that PR first, with a merge commit, so the pointer stays reachable
+- [x] Review (unit 08 + fixes), retro (retrospectives/icon.md "OM-022: one context node per store", plus unit 09 friction entry), PRs
 
 ## Review Checkpoint
 - Unit 08 reviewed ONI-Mods 876c63f..2863976 and common origin/main..83febbc: 0 critical, 1 moderate (M1), 4 minor. M1, m1, m3 resolved by unit 09 (store-text-only edits, re-checked: check/generated verify clean on both); m2 resolved by the manager (memory note); m4 needs no change. No implement unit ran after unit 09.
@@ -76,4 +84,7 @@
 ## Constraints
 - Everything under `.context/` changes only through the ks write path; nothing hand-edited.
 - Folder defines the node graph: common/ stays covered by the store.
+- The store climb stops at a submodule's `.git`: common/ is always its own store.
+- Copies that keep `blk-` ids are refused at apply while the source exists (plan does not show it): stage the source `git rm` first.
+- Root `ks integrate`/`init` plans still propose per-mod nodes (no single-node setting): never apply them (ADR-002).
 - Decision records keep their ids (or are superseded through adr-discipline), never silently renumbered.

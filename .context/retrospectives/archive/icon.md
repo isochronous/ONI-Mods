@@ -3,6 +3,22 @@
 Entries rotated out of the capped log. Newest first. History — never edited by hand.
 
 
+### OM-012: U60 readiness on the testing branch
+**Id:** blk-b5506fc84692
+
+- **Avoid**: Specifying a per-mod minimal loadout for a multi-mod smoke test: TestRunner reuses the game only for an identical loadout, so every suite relaunched the game until Jeremy pointed it out. Also reading a Player.log warning without the test running at that moment: unit 06 took Smooth Borders' fail-safe test warning ("DrawWorldBorder has changed") for a U60 break and a whole unit went to disproving it. And the first sweep relied on a build plus patch resolution; the second compile error in Ovagro's Overhead tests and the bool→BuildableState callback change in Upgrade Planner only showed once the first errors were fixed.
+- **Repeat**: Running each mod's Harmony patch classes for real in a scratch .NET 8 host against the new DLLs, plus a decompile diff of every patched method against the frozen previous build (F:\ONI-Frozen\APP), found every real break before a launch. Splitting fixes into a ship-now lane (works on both builds; checked with a Cecil member-reference scan against the previous build) and a held lane stacked on it kept the live-build releases unblocked. Gating the test unit on a save-safety check first (before/after listing of all save folders) made an overnight unattended smoke test safe.
+- **Updated**: domains/game-updates.md (new: build locations, breakage checks including the reference scan and log-reading rule, the two lanes, what U60 changed); testing/integration-testing.md "Smoke-testing many mods" (one -Mods call, one shared loadout); domains/tooling-friction.md (briefs filled with one duplicated block).
+
+
+### OM-011: Fridge Thresholds Extended: thresholds for Freezer and Industrial Revolution fridges
+**Id:** blk-ff9a0da9320e
+
+- **Avoid**: Starting an in-game run without checking how the game is launched: Steam's launch options now go through oni-moono, which made the first approved run test nothing. Also giving Jeremy a guess as the cause twice (the food filter, then a fresh colony per test) before the code was read; both were wrong. The real cause, items stored by a test are never discovered and are dropped on load, came from reading TreeFilterable. Recurring friction, already in domains/tooling-friction.md: handoff briefs for a mod path repeat each sibling mod's copy of the shared standards sections.
+- **Repeat**: Settling 'mod or environment?' by reading both mods' code before any run: the Freezer slider was a gap between two Workshop mods, not oni-moono. A vanilla Refrigerator next to the modded one as a control in the same test. Reading other mods' types only by reflection, bound in OnAllModsLoaded, with no foreign type in any patch signature, so the mod loads with any target missing.
+- **Updated**: testing/integration-testing.md gains 'Launching with oni-moono' (the harness cannot start the game through Moono; Jeremy clears the launch options for a run) and 'Save round trips and undiscovered items' (discover a test's items before a reload, or filtered storage drops them).
+
+
 ### OM-010: Workshop review fixes in five mods
 **Id:** blk-e0ae710e477a
 
