@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"POT Version: 2.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. STRINGS.UI.INJURY_REPORT.DOWN
+msgctxt "STRINGS.UI.INJURY_REPORT.DOWN"
+msgid "{0} down"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.FLEEING_CLICK
+msgctxt "STRINGS.UI.INJURY_REPORT.FLEEING_CLICK"
+msgid "Click to select it"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.FLEEING_FROM
+msgctxt "STRINGS.UI.INJURY_REPORT.FLEEING_FROM"
+msgid "Running from: {0}, {1}"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.FLEEING_GONE
+msgctxt "STRINGS.UI.INJURY_REPORT.FLEEING_GONE"
+msgid "Running from: something that is no longer there"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.INSIDE_SOLID
+msgctxt "STRINGS.UI.INJURY_REPORT.INSIDE_SOLID"
+msgid "{0}, inside a solid tile"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.LEFT
+msgctxt "STRINGS.UI.INJURY_REPORT.LEFT"
+msgid "{0} left"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.LINE
+msgctxt "STRINGS.UI.INJURY_REPORT.LINE"
+msgid "• {0}: -{1} HP, {2} ago"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.NONE
+msgctxt "STRINGS.UI.INJURY_REPORT.NONE"
+msgid "No injuries since the colony was loaded"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.ONE_TILE
+msgctxt "STRINGS.UI.INJURY_REPORT.ONE_TILE"
+msgid "1 tile"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.RECENT
+msgctxt "STRINGS.UI.INJURY_REPORT.RECENT"
+msgid "Recent injuries:"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.RIGHT
+msgctxt "STRINGS.UI.INJURY_REPORT.RIGHT"
+msgid "{0} right"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SAME_TILE
+msgctxt "STRINGS.UI.INJURY_REPORT.SAME_TILE"
+msgid "on the same tile"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.ATTACKED
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.ATTACKED"
+msgid "Attacked by {0} ({1})"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.COMET
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.COMET"
+msgid "Hit by a {0}"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.EXPLOSION
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.EXPLOSION"
+msgid "Caught in an explosion"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.FROZEN
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.FROZEN"
+msgid "Frozen by {0} at {1}"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.POWER_BANK
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.POWER_BANK"
+msgid "A self-charging power bank they carried exploded"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.RADBOLT
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.RADBOLT"
+msgid "Hit by a radbolt"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.SCALDED
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.SCALDED"
+msgid "Scalded by {0} at {1}"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.UNKNOWN
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.UNKNOWN"
+msgid "Unrecognised source: {0}"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.SOURCES.ZAPPED
+msgctxt "STRINGS.UI.INJURY_REPORT.SOURCES.ZAPPED"
+msgid "Zapped by {0}'s stress response"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.TILES
+msgctxt "STRINGS.UI.INJURY_REPORT.TILES"
+msgid "{0} tiles"
+msgstr ""
+
+#. STRINGS.UI.INJURY_REPORT.UP
+msgctxt "STRINGS.UI.INJURY_REPORT.UP"
+msgid "{0} up"
+msgstr ""
+

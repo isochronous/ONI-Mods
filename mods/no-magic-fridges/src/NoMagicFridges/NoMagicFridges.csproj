@@ -5,7 +5,7 @@
   <PropertyGroup>
     <AssemblyName>NoMagicFridges</AssemblyName>
     <RootNamespace>NoMagicFridges</RootNamespace>
-    <Version>0.2.2</Version>
+    <Version>0.2.3</Version>
   </PropertyGroup>
 
   <Import Project="$(OniCommon)oni-mod.targets" />

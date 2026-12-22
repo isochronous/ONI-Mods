@@ -1,0 +1,13 @@
+{
+  "task": "OM-025",
+  "why": "OM-025 unit 01 reported ICON friction: the brief's budget went on per-node duplicates",
+  "ops": [
+    {
+      "mode": "section",
+      "target": "domains/tooling-friction.md",
+      "section": "2026-12-22 OM-025: brief budget spent on per-node copies of one standards block",
+      "create_section": true,
+      "body": "- **Invocation**: `ks handoff --task .context/tasks/OM-025-sweep-zones-forbid-items --scope mods/sweep-zones/src/SweepZones mods/sweep-zones/src/SweepZones.Tests --spec units/01-explore.md --checkpoints 0 --decisions` (and the manager's own `ks brief --for mods/sweep-zones/src/SweepZones`).\n- **What it did**: 32 of the pointers were the same two standards blocks (error-handling `try/catch` and its sibling), one copy per mod node, each matched by source-mention of `mods/sweep-zones/src/SweepZones/ToolIcon.cs`; the 8 KiB budget ran out and 4 candidates were truncated.\n- **Expected**: identical copies collapsed into one pointer, or the target node's own copy ranked first and the other nodes' copies dropped.\n- **What I did instead**: the unit read the sweep-zones copies and `mods/sweep-zones:domains/entities.md` with `ks read` and ignored the rest. The copies themselves go away with OM-022's single-node collapse."
+    }
+  ]
+}

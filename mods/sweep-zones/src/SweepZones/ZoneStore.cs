@@ -199,6 +199,14 @@ namespace SweepZones
 					if (go == null || pickupable == null)
 						continue;
 					KPrefabID prefabID = pickupable.KPrefabID;
+					// Forbid Items cancels the sweep only when an item is forbidden, so one marked
+					// after that (by an earlier pass, or a save from before this check) is unmarked here.
+					if (ForbidItems.IsForbidden(prefabID))
+					{
+						if (prefabID.HasTag(GameTags.Garbage) && pickupable.Clearable != null)
+							pickupable.Clearable.CancelClearing();
+						continue;
+					}
 					// Skip Duplicants, anything already marked (Garbage tag is added by
 					// MarkForClear and removed by CancelClearing) so we don't stomp
 					// priorities the player changed by hand, and debris whose sweep the

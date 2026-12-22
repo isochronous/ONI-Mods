@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(OniCommon)oni-mod.props" />
+
+  <PropertyGroup>
+    <AssemblyName>InjuryReport</AssemblyName>
+    <RootNamespace>InjuryReport</RootNamespace>
+    <Version>0.1.0</Version>
+    <UseTranslations>true</UseTranslations>
+  </PropertyGroup>
+
+  <Import Project="$(OniCommon)oni-mod.targets" />
+
+</Project>

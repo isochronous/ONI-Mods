@@ -86,6 +86,7 @@ Bitshifter lets the Automation Ribbon Reader and Ribbon Writer select any of bit
 - The mod stands down and logs the reason when Digital CPU is enabled, or when any other mod has Harmony-patched `GetBitDepth` or `OnSpawn` on the reader or writer by the time all mods have loaded.
 - Removing the mod leaves a building set above bit 4 working; the vanilla side screen shows no selection for it until a bit is picked again.
 - No PLib, no options, no strings.
+- In the automation overlay the Fan-out Gate and the Ribbon Diagnostic Panel draw behind the logic wires, as vanilla gates do: their configs tag them `GameTags.OverlayBehindConduits` (vanilla `OverlayModes.Logic` puts that tag 0.2 behind the wire layer and `OverlayInFrontOfConduits` 0.2 in front). The Ribbon Reader and Writer keep the vanilla in-front tag. Better Automation Overlay changes none of this.
 
 ## Key Code Paths
 **Id:** blk-2fe104dbf053  

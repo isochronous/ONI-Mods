@@ -1,0 +1,22 @@
+{
+  "task": "OM-024",
+  "why": "OM-024 close: the units' ICON friction, and the task retrospective",
+  "ops": [
+    {
+      "mode": "section",
+      "target": "domains/tooling-friction.md",
+      "section": "2026-12-20 OM-024: handoff briefs carried only unrelated retrospective lessons",
+      "create_section": true,
+      "body": "- **Invocation**: `ks handoff --task .context/tasks/OM-024-rail-capacity-exceeded --scope .context/tasks/OM-024-rail-capacity-exceeded --spec <unit spec> --checkpoints 0 [--decisions]`, for five units (explore, probe, analyse, explore, test).\n- **What it did**: every packet's brief held about 11 pointers, all retrospective lessons from unrelated tasks, matched by node rather than by target; units 01-03 also reported 17 near-identical generic try/catch sections. `ks read` worked for all of them; none applied.\n- **Expected**: what governed the work: the game's storage, fetch and save invariants, and how to run a save on the player's own colony (the `.live` symlink, the Moono launcher taking over a launch).\n- **What I did instead**: put that knowledge in each unit spec by hand, and at close wrote it to `mods:domains/game-storage.md` and `common/tools/SaveRunner:domains/entities.md#runs-on-a-player-s-own-colony`. A scope of the task folder alone gives the brief nothing to match; a unit investigating a player's colony has no repo path to name."
+    },
+    {
+      "row": "retro",
+      "log": "icon",
+      "task": "OM-024",
+      "title": "rail capacity exceeded on a vanilla rail: Visual Fixes and Tweaks' refinery storage",
+      "avoid": "Theorising before reproducing: unit 01 ranked an upstream high-pressure source first, which Jeremy ruled out in one sentence (a 10-tile rail fed by one loader). I also told Jeremy another mod patched Storage.Store when the _Patch1 frames were our own probe's; check whose patch a frame is before naming a culprit. And at the end I ran green, red, then a third green for a stopgap carrying a fix already proven in two colony runs: Jeremy stopped it as overkill.",
+      "repeat": "A probe mod that logs object ids at Storage.Store, Pickupable.TryAbsorb and the rail's add/remove, run on the player's own save with -With/-Without, found a cause no code reading would have (one object with two holders). Before proposing a change to another author's code, an explore unit established why each argument was there (history, the author's other call sites, the game's own idiom) and the side effects; it turned up the save-duplication and Piped Everything cases. Swapping in a patched Workshop mod through a new mods\\local folder plus -Without left the Steam folder untouched.",
+      "updated": "Created mods:domains/game-storage.md (one holder per object; block_events on a fresh object; the symptoms). Added common/tools/SaveRunner:domains/entities.md section 'Runs on a player's own colony' (.live symlink, Moono launcher takeover, patched-build swap, the game logs nothing for a double-held item). Tooling-friction entry for the unrelated briefs."
+    }
+  ]
+}

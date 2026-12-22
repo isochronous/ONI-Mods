@@ -1,4 +1,4 @@
-This mod was previously deprecated due to klei including a similar fix in the base game, but the latest updated reverted it. Can be removed once Klei releases an updated fix.
+This mod was previously deprecated due to Klei including a similar fix in the base game, but the latest update reverted it. Can be removed once Klei releases an updated fix.
 
 No more magic fridges. This mod changes what a fridge does to the temperature of its contents [b]while it is powered[/b]. An unpowered fridge is untouched.
 
@@ -24,6 +24,6 @@ Works with the base game and all DLCs, on build 744825 (U59) or newer. No depend
 
 Formerly published as "Fridges Only Cool". If you had that version enabled, enable "No Magic Fridges" in the Mods menu after updating: the mod's internal ID changed with the name.
 
-Developed by a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.
+Made by a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.
 
 Source and issue tracker: https://github.com/isochronous/ONI-Mods
