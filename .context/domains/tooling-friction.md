@@ -245,3 +245,33 @@ Reading `records.mjs#effectiveRecord`: every OVERRIDE field resolves from the do
 **Id:** blk-1f024acfe01a
 
 `ks handoff` for the unit 03 scope composed a brief of root and common lessons matched by node only. It left out the tooling-friction entries that govern the collapse: `blk-37372ca436a2` (init `--exclude`), `blk-f52a5dcb40e8` (integrate re-adds rows), `blk-df578066c6b1` (git mv precedent), `blk-e187959e96f3` and `blk-2dfcc5b0839b` (source-mention floods). It also left out `mods/.context/standards/player-facing-text.md` and `mods/.context/domains/game-storage.md`, which exist only on main, so a brief over the stale task branch cannot see them. Of what it did carry, `domains/game-updates.md` and common lesson `blk-2fd7612e80b0` applied and the other 10 root and 5 common lessons did not. Expected: the records the task spec names reach the brief. Done instead: the unit found them by path and merged main before building any change-set.
+
+## 2026-12-22 OM-022 unit 06: ks brief --for resolves a relative path against the shell cwd
+**Id:** blk-bac67899b952
+
+`ks brief --store C:/dev/ONI-Mods/common --for tools/TestRunner/Harness.cs`, run from a scratch directory, refused with "these targets are inside no knowledge store" and a path under the shell's cwd. Expected: a relative `--for` resolves against the `--store` root. Done instead: passed an absolute path.
+
+## 2026-12-22 OM-022 unit 06: the protected iconrc write also wrote conformance_version
+**Id:** blk-77a8deae3a1b
+
+C6, a change-set naming only `excludes`, planned as "iconrc.json - excludes, conformance_version" and the apply wrote `conformance_version: "2.0"` as well. Expected: the writer adds only the named fields, or the plan line says why it adds the extra one. Done instead: accepted it, since the plan disclosed it.
+
+## 2026-12-22 OM-022 unit 06: ks tags at a store root listed no terms before the migration
+**Id:** blk-da5df20bcf8d
+
+`ks tags --store common` before the migration printed "(no terms - nothing declared, nothing carried)": the vocabulary lived only in the 6 tool nodes and `ks tags` read only the governing node. Expected: nothing different; the listing only reaches its own node, which makes a multi-node store's vocabulary invisible from its root. Done instead: noted it, then the migration merged the vocabulary into the one node (51 terms).
+
+## 2026-12-22 OM-022 unit 05: narrative.create cannot keep a migrated document's doc_id
+**Id:** blk-2bf4558260d6
+
+A create carrying a migrated document's body got a new `doc_id`: `narrative.create` has no field for one, unlike `adr.ingest`, which lands bytes verbatim. Expected: a migration copy keeps its document identity, as it keeps its `blk-` ids. Done instead: accepted the new ids; nothing in either store cited the old ones outside `tasks/`.
+
+## 2026-12-22 OM-022 unit 05: a witness digest cannot be carried across a copy
+**Id:** blk-00d65620fac8
+
+The witness digest is derived and never supplied, so a migrated record's drift history resets on copy. Expected: a copy keeps the digest it had. Done instead: accepted it; the 3 baseline `witness.drift` findings disappeared.
+
+## 2026-12-22 OM-022 unit 05: ks members list at root counts the nested store's tool rows
+**Id:** blk-737a16b8f4ae
+
+`ks members list` at root printed "32 members, 2 stores": common's tool rows came in through the nested common store while it still had tool nodes, mixed with the root's own. Expected: the root lists the members it owns. Done instead: read the count knowing common's rows were in it.
