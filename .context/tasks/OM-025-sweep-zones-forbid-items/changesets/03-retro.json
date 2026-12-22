@@ -1,0 +1,15 @@
+{
+  "task": "OM-025",
+  "why": "OM-025 close: the task retrospective",
+  "ops": [
+    {
+      "row": "retro",
+      "log": "icon",
+      "task": "OM-025",
+      "title": "Sweep Zones supports Forbid Items",
+      "avoid": "Rewriting files with a Python io.open(..., newline='') round trip turned the CRLF working copies of CHANGELOG.md, README.md and workshop-description.txt into LF (git normalised it, but the files churned); read with newline='' too, or use the Edit tool. The review also found that the Workshop writing style and changelog style the spec told it to check against are not in the store, only in the manager's own memory, so a unit cannot reach them.",
+      "repeat": "Decompiling the other mod before proposing anything found the exact loop (Forbid Items cancels a sweep only when its tag goes on, so the zone re-marked the item every pass) and turned \"add support\" into a three-line change Jeremy could approve in one reply. In the tests, pressing the other mod's own Forbid and Reclaim through reflection on its component exercised its real tag and CancelClearing; a with-mod and a without-mod test, each skipping in the other loadout, copied the Pumping.cs pattern and needed one filter for both runs.",
+      "updated": "mods/sweep-zones:domains/entities.md (Overview, ZoneStore, SweepZoneTool, Business Rules, Key Code Paths: Forbid Items, plus the pump zones the record had missed since 1.7.0); domains/tooling-friction.md (brief budget spent on per-node copies)"
+    }
+  ]
+}

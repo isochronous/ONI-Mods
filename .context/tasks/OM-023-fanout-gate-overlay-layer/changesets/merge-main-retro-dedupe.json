@@ -1,0 +1,13 @@
+{
+  "task": "OM-023",
+  "why": "Merging main into OM-023 left OM-010's retro entry in both the live log and the archive: each branch rotated a different entry out of the capped log",
+  "ops": [
+    {
+      "row": "retro",
+      "log": "icon",
+      "mode": "remove",
+      "heading": "OM-010: Workshop review fixes in five mods",
+      "reason": "The live copy is byte-identical to the archived one (same block id blk-e0ae710e477a); main's rotation already archived it, so removing the live copy loses nothing."
+    }
+  ]
+}

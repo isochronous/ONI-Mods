@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using Isochronous;
 using KMod;
@@ -29,6 +30,12 @@ namespace SweepZones
 				new PKeyBinding(KKeyCode.Z, Modifier.Shift));
 			ToolAction = action.GetKAction();
 			Debug.Log("[SweepZones] Loaded version " + typeof(SweepZonesMod).Assembly.GetName().Version);
+		}
+
+		public override void OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)
+		{
+			base.OnAllModsLoaded(harmony, mods);
+			ForbidItems.Detect(mods);
 		}
 	}
 }
