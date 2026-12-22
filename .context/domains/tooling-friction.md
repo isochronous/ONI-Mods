@@ -220,3 +220,28 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 - **What it did**: 32 of the pointers were the same two standards blocks (error-handling `try/catch` and its sibling), one copy per mod node, each matched by source-mention of `mods/sweep-zones/src/SweepZones/ToolIcon.cs`; the 8 KiB budget ran out and 4 candidates were truncated.
 - **Expected**: identical copies collapsed into one pointer, or the target node's own copy ranked first and the other nodes' copies dropped.
 - **What I did instead**: the unit read the sweep-zones copies and `mods/sweep-zones:domains/entities.md` with `ks read` and ignored the rest. The copies themselves go away with OM-022's single-node collapse.
+
+## 2026-12-22 OM-022 unit 03: ks write plan does not report the block finding apply refuses
+**Id:** blk-ce2bfcb9baaa
+
+`ks write plan --changeset tmp/cs-dup.json --at .` with a `narrative.create` at root whose body carried a sibling node's 11 `blk-` ids planned as `status "planned"`, `problems []`. Apply refuses it under `blocks.duplicate-id`, because `validateStagedResult` runs only inside `runTransaction`. Expected: the help says plan prints the plan exactly as apply would, so the plan should report the block finding apply will refuse. Done instead: proved the refusal with `ks check` over a hand-built scratch store.
+
+## 2026-12-22 OM-022 unit 03: iconrc excludes does not stop solution-declared nodes
+**Id:** blk-9d6a298d1b11
+
+`ks integrate --at .` on the collapsed scratch store with `excludes: ["mods"]` in `iconrc.json` printed "mods - excluded at this node or an ancestor" and still planned "25 node(s) to write", because the per-mod solution folders in `ONI-Mods.sln` declare those nodes and `excludes` does not filter declarations. `iconrc.json#nodes` only adds nodes, and the governing node itself cannot be declared. Expected: an exclude applies to solution-declared groups too, or a store can declare that it is one node. Done instead: left `excludes` unwritten at root and recorded the rule in the decision record, never to apply an `integrate` or `init` plan that proposes nodes under `mods/`. Same shape as the 2026-10-17 entry "--exclude does not drop a top-level folder".
+
+## 2026-12-22 OM-022 unit 03: link-hop follows links from the whole document, not the matched block
+**Id:** blk-f1686c6b9a49
+
+`ks brief --for tools/TestRunner/Harness.cs` over a merged standards file with one section per tool returned 22 candidates (4427 B): the entities and glossary of StringsTemplate, WorkshopUpload and WorldgenDriver came in because other tools' sections in the same file link to them. Expected: link hops start from the matched block's own extent. Done instead: turned the 6 "See also" links into plain text, after which the same brief returned 16 candidates (2983 B), all TestRunner records or shared standards.
+
+## 2026-12-22 OM-022 unit 03: block coverage does not cascade to nested blocks
+**Id:** blk-d29b11121685
+
+Reading `records.mjs#effectiveRecord`: every OVERRIDE field resolves from the document alone (`ancestors[0]`), so a `####` block under a `###` section that declares `**Applies to:**` inherits the document's selectors and not the section's. Expected: nested blocks inherit the nearest enclosing declaration, as `tags` already does. Done instead: gave common's merged per-tool standards documents no document-level selector, so the nested blocks inherit nothing and the tool section's own pointer covers them.
+
+## 2026-12-22 OM-022 unit 03: the handoff brief missed the tooling-friction entries and the main-only mods docs
+**Id:** blk-1f024acfe01a
+
+`ks handoff` for the unit 03 scope composed a brief of root and common lessons matched by node only. It left out the tooling-friction entries that govern the collapse: `blk-37372ca436a2` (init `--exclude`), `blk-f52a5dcb40e8` (integrate re-adds rows), `blk-df578066c6b1` (git mv precedent), `blk-e187959e96f3` and `blk-2dfcc5b0839b` (source-mention floods). It also left out `mods/.context/standards/player-facing-text.md` and `mods/.context/domains/game-storage.md`, which exist only on main, so a brief over the stale task branch cannot see them. Of what it did carry, `domains/game-updates.md` and common lesson `blk-2fd7612e80b0` applied and the other 10 root and 5 common lessons did not. Expected: the records the task spec names reach the brief. Done instead: the unit found them by path and merged main before building any change-set.
