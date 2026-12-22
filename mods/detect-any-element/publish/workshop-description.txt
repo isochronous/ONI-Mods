@@ -7,9 +7,9 @@ Adds an [b]Any[/b] choice, right under [b]None[/b], to all element sensors.
 
 If the mod is removed a sensor left on Any acts as if unset; pick an element and it is back to normal.
 
-Made by a professional software developer with assistance from Claude Fable. Comes with a no slop guarantee.
+Made by a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.
 
-Source and issues: https://github.com/isochronous/ONI-Mods
+Source and issue tracker: https://github.com/isochronous/ONI-Mods
 
 Translations done via artificial intelligence. Please submit corrections via GitHub issues.
 翻译由人工智能完成。如有错误，请通过 GitHub Issues 提交更正。

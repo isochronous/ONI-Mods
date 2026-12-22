@@ -24,7 +24,15 @@ The text is `mods/<name>/publish/workshop-description.txt`, in Steam BBCode. Sho
 - **Include**: one plain line saying what the mod does; what the player can change and the one consequence they need to know, in a casual voice; the defaults.
 - **Drop**: how it works inside (patches, transpilers, algorithms); every range and default value; edge cases a player never meets; "new worlds only / remove any time" unless it matters for this mod; the DLC list (the Workshop tags already say which DLCs are supported). Even one clause of how-it-behaves is too much when the mod's name already says it.
 - **Compatibility** section: real interactions with other mods, named, and the build number ("on build 744825 (U59) or newer").
-- **Footer**: the credit line, "... a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.", then the source link, https://github.com/isochronous/ONI-Mods. Keep the footer wording a mod already has. Add the translation line ("Translations done via artificial intelligence. Please submit corrections via GitHub issues.") only when the mod ships translations of its display strings.
+- **Footer**, the same on every mod (Jeremy, 2026-12-22), each line its own paragraph:
+
+  ```
+  Made by a professional software developer with assistance from Claude Code. Comes with a no slop guarantee.
+
+  Source and issue tracker: https://github.com/isochronous/ONI-Mods
+  ```
+
+  A mod may add a credit or thanks inside or after the first line (Vent Freeze Fix: "Claude Code (and Sgt_Imalas)"; Smooth Borders thanks 3GuB for the preview image); keep those. Add the translation line ("Translations done via artificial intelligence. Please submit corrections via GitHub issues.") only when the mod ships translations of its display strings.
 
 Jeremy's own Smooth Borders description (2026-10-21) shows the length and voice:
 

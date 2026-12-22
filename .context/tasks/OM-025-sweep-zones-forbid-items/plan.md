@@ -66,7 +66,7 @@
 
 ## Open Questions / Blockers
 - Resolved: mods/sweep-zones:domains/entities.md now covers pump zones as well as Forbid Items.
-- Resolved (Jeremy, 2026-12-22: "add the style rules to the store"): mods/.context/standards/player-facing-text.md (changesets/04). Footer wording still varies across mods' Workshop texts; left as is.
+- Resolved (Jeremy, 2026-12-22: "add the style rules to the store"): mods/.context/standards/player-facing-text.md (changesets/04). Footer then fixed by Jeremy ("made by", "claude code", "source and issue tracker"): applied to all 21 mods/*/publish/workshop-description.txt (19 changed, credits like "(and Sgt_Imalas)" kept) and pinned in the document (changesets/05).
 - Outside this repo: Forbid Items' own patches look not to block the sweep errand on a forbidden item marked by the vanilla Sweep tool (inferred from its code, not seen in game); Peter Han's to fix if real.
 
 ## Constraints
