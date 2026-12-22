@@ -4,6 +4,14 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-023: Fan-out Gate and Diagnostic Panel draw behind logic wires
+**Id:** blk-6644b2fc268f
+
+- **Avoid**: Copying a vanilla building config wholesale (the Fan-out Gate took the Ribbon Writer's) copies its overlay tag too: `OverlayInFrontOfConduits` put a gate in front of the wires, and the report blamed Better Automation Overlay, which touches no depth. Check `OverlayBehindConduits`/`OverlayInFrontOfConduits` against the vanilla building the new one acts like, not the one it was copied from. Also: a TestRunner `-Filter` with spaces matches nothing and the run ends 0 of 0 (exit 1); write a space as `?`.
+- **Repeat**: Decompiling the suspected third-party mod before touching our code cleared it in one explore unit. Red-then-green by reverting the one tag for a single filtered run (z -13.7 vs wires -13.5) proved the new depth tests discriminate. A separate git worktree kept another task's uncommitted tree untouched.
+- **Updated**: mods/bitshifter domains/entities.md Business Rules (overlay tags of the toolkit buildings); common/tools/TestRunner domains/entities.md and standards/naming-conventions.md (OniAssert.Near)
+
+
 ### OM-025: Sweep Zones supports Forbid Items
 **Id:** blk-63fe9d954fee
 
