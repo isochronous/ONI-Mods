@@ -1,4 +1,7 @@
 ---
+witness: none
+applies_to:
+  - "mods/*/src/**"
 tags: in-game-testing
 doc_id: doc-b7d4de4db710
 description: "How ONI-Mods tests a mod inside the whole running game: the TestRunner launcher options, input-layer and tool tests, generated worlds, saves, other authors' mods, screenshots and machine requirements"
