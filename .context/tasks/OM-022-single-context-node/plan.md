@@ -33,8 +33,8 @@
 ## Progress
 - [x] Investigate — units/01-explore-report.md: root store 20 nodes / 2032 records; common/ is a SEPARATE store (8 nodes / 508 records) because the engine stops at common/.git, so root records cannot govern common/** paths. 17 mod nodes repeat one standards body plus one "<Mod> specifics" block each; entities/glossary/overview per mod are unique. Engine: copy into root supported (create, cover, witness, tags, adr.ingest, retro.replay); no route to move across nodes or remove a node (needs git rm outside the write path). Decisions: only ovagros-overhead/001, no collision. 109 docs with node-relative applies_to, 402 relative links.
 - [x] Jeremy: common/ → one node in its own store; git rm approved; one standards body + per-mod specifics
-- [ ] Record unit 01's 6 ICON friction entries (root domains/tooling-friction.md)
-- [ ] Architecture: migration design (unit 02) ← CURRENT
+- [x] Record unit 01's 6 ICON friction entries — unit 02 landed blk-766547e50703, -1d3212384271, -0751f7286ed8, -d377860eee9a, -e2f0211358a7, -7868084cd747; `ks check` 0 block (14 advise, same counts as unit 01)
+- [ ] Architecture: migration design — unit 03 (handoff-3.md), running ← CURRENT
 - [ ] Migrate through the write path
 - [ ] Verify: icon-audit clean, briefs for a mod path return its records and the testing docs
 - [ ] common/ submodule: remove its .context in its own repo (its own branch/PR), bump the pointer here

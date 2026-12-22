@@ -175,3 +175,33 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 **Id:** blk-23e1d87f18aa
 
 `ks handoff --scope mods common/tools/TestRunner ...` and `--scope mods/just-fall-already common/tools/TestRunner ...` filled the 8 KB brief with near-identical per-mod error-handling and code-style blocks (17 near-identical try/catch blocks in one) and left out the in-game testing docs every unit needed. Expected: one pointer per duplicated body, so the testing docs fit. Done instead: units ran `ks brief --tag in-game-testing`, which found them among 48 mostly ci-cd results. `ks tags --store C:/dev/ONI-Mods/common` returned no terms. Same failure as the OM-012, OM-015 and OM-020 entries; Jeremy's planned collapse to one node removes the per-mod copies.
+
+## 2026-12-22 OM-022 unit 01: a cross-node rename or move is refused as a missing document
+**Id:** blk-766547e50703
+
+`ks write plan` with a `narrative.rename` or `narrative.move` whose `from` names another node's document (`mods/sweep-zones/.context/domains/entities.md` from node `.`) was refused with "does not exist; a rename needs a document to move". Expected: a refusal saying a cross-node move is not supported. Done instead: confirmed it from the schema text that `from` and `target` both have to be documents "in this one node", and planned the migration as copy-at-root rather than move.
+
+## 2026-12-22 OM-022 unit 01: no verb or prune class retires a node or its descriptor files
+**Id:** blk-1d3212384271
+
+`ks write plan` with `prune` naming `META.md`, `iconrc.json`, `overview.md`, `projects.md`, `decisions/README.md`, `retrospectives/shared.md`, `.gitignore` and `standards/README.md`, and `prune` of `../mods/sweep-zones/.context/`, was refused: the routing rows declare no `removable_by` capability, and `..` is not a node-relative path. `ks --help` has no demote or unwire verb, and `integrate` is strictly additive. Expected: a supported route to retire or collapse a node. Done instead: documented `git rm` of the node's `.context/` as the only route, which needs Jeremy's direction under the 2026-10-18 precedent.
+
+## 2026-12-22 OM-022 unit 01: narrative.remove does not report the documents that link to the one it deletes
+**Id:** blk-0751f7286ed8
+
+`ks write plan` with a `narrative.remove` naming every section of `domains/glossary.md` planned the deletion as protected but did not name the 3 documents that link to it (`domains/README.md`, `domains/entities.md`, `overview.md`). `narrative.rename` does name its inbound links and refuses to apply until they are repointed. Expected: the same inbound-link report on removal. Done instead: listed the inbound links by hand from the document set before sequencing the removals.
+
+## 2026-12-22 OM-022 unit 01: a trailing slash on --node is refused as naming no node
+**Id:** blk-d377860eee9a
+
+`ks tags --node mods/bitshifter/` was refused with "names no node". Expected: the trailing slash normalised, as a path argument elsewhere is. Done instead: reran with `--node mods/bitshifter`.
+
+## 2026-12-22 OM-022 unit 01: retro.replay prepends and rotates, so older lessons land above newer ones
+**Id:** blk-e2f0211358a7
+
+`ks write plan` with `retro.replay` into log `icon` for common's six lessons planned each one as a prepend to the root `retrospectives/icon.md` and rotated two older entries to `retrospectives/archive/icon.md` (cap 10, the root already holds 11). Expected: a way to place a replayed entry by its date, so the log stays newest-first. Done instead: recorded the out-of-order landing as a risk in the unit 01 report and left the ordering to a later decision.
+
+## 2026-12-22 OM-022 unit 01: the handoff brief omitted this document, the governing history for the task
+**Id:** blk-7868084cd747
+
+`ks handoff` for the unit 01 scope composed a brief of 11 root and 6 common lessons matched by node only, and left out `domains/tooling-friction.md`, which holds the duplication history, the 2026-10-17 submodule entry (`blk-535873fcc26c`) and the 2026-10-18 entries on the `git mv` precedent (`blk-513a68d2b02d`, `blk-df578066c6b1`). The document carries no tags and no `applies_to`, so no target matched it. Expected: a record the task spec names reaches the brief. Done instead: the unit found it by path.
