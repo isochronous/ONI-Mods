@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.8.0 - 2026-12-22
 
 - Add support for Forbid Items: sweep zones leave forbidden items alone and sweep them again once reclaimed.
 
