@@ -183,3 +183,11 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 - **What it did**: every packet's brief held about 11 pointers, all retrospective lessons from unrelated tasks, matched by node rather than by target; units 01-03 also reported 17 near-identical generic try/catch sections. `ks read` worked for all of them; none applied.
 - **Expected**: what governed the work: the game's storage, fetch and save invariants, and how to run a save on the player's own colony (the `.live` symlink, the Moono launcher taking over a launch).
 - **What I did instead**: put that knowledge in each unit spec by hand, and at close wrote it to `mods:domains/game-storage.md` and `common/tools/SaveRunner:domains/entities.md#runs-on-a-player-s-own-colony`. A scope of the task folder alone gives the brief nothing to match; a unit investigating a player's colony has no repo path to name.
+
+## 2026-12-22 OM-025: brief budget spent on per-node copies of one standards block
+**Id:** blk-d77ddef3a057
+
+- **Invocation**: `ks handoff --task .context/tasks/OM-025-sweep-zones-forbid-items --scope mods/sweep-zones/src/SweepZones mods/sweep-zones/src/SweepZones.Tests --spec units/01-explore.md --checkpoints 0 --decisions` (and the manager's own `ks brief --for mods/sweep-zones/src/SweepZones`).
+- **What it did**: 32 of the pointers were the same two standards blocks (error-handling `try/catch` and its sibling), one copy per mod node, each matched by source-mention of `mods/sweep-zones/src/SweepZones/ToolIcon.cs`; the 8 KiB budget ran out and 4 candidates were truncated.
+- **Expected**: identical copies collapsed into one pointer, or the target node's own copy ranked first and the other nodes' copies dropped.
+- **What I did instead**: the unit read the sweep-zones copies and `mods/sweep-zones:domains/entities.md` with `ks read` and ignored the rest. The copies themselves go away with OM-022's single-node collapse.
