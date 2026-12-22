@@ -5,10 +5,10 @@
 
 ## Phase State
 - **Phase plan**: investigation → architecture → implementation → testing → completion
-- **Completed**: investigation, architecture
-- **Current**: implementation   (status: in-progress)
-- **Next**: testing
-- **Loaded skill**: task-plan-phase-implementation
+- **Completed**: investigation, architecture, implementation, testing
+- **Current**: completion   (status: in-progress)
+- **Next**: none
+- **Loaded skill**: task-plan-phase-completion
 - **Branch**: OM-022-single-context-node (ONI-Mods); OM-022-single-context-node from origin/main (oni-mods-common)
 - **Attempts (current phase)**: 0
 
@@ -39,6 +39,15 @@
 - Risks carried: plan does not show the duplicate-id refusal (read apply refusals for `blocks.duplicate-id`/`refs.dangling-link`); nothing is committed until verification is clean (`git checkout HEAD -- <paths>` + clean of new paths restores); root `integrate` still proposes 25 nodes (ADR-002); very large merged docs (read blocks, not files); stale reference in Jeremy's memory to `mods/.context/standards/player-facing-text.md`.
 - What the next phase needs: execute the design's §11 order. Root: R1 tags, R2 ADR-001 ingest, G1 staged git rm (+ 4 stray .gitattributes), R3 standards, R4 mods-wide domains, R5–R21 per-mod domains, R22 overview, R23 coverage, R24 projects, ADR-002, V1. Common, on its own branch from origin/main: C1 tags, G2 git rm, C2 standards, C3 per-tool domains, C4 overview, C5 projects, C6 iconrc excludes, V2. Verification is the design's §12 list (items 1–10). The common PR is merged with a merge commit, then the pointer bump runs here after `ks merge origin/main`.
 
+### Handoff: implementation → testing
+- Units: 05 root migration (0a0c3f5), 06 common migration (common eb29ec6), 07 follow-ups (2863976, common 83febbc), 08 review (fix first: M1 + minors), 09 review fixes (f054764, common 1788442); manager: 8caab43 (injury-report .gitattributes).
+- Deviations (all judged sound by unit 08): 23 mods not 17/22 (injury-report from main); G1 298 / G2 97 files; mod and tool overviews link entities/glossary/standards in place of the removed-file lines; new doc_ids, witness drift history reset; C6 also wrote `conformance_version`; META scope and ADR-002 coverage needed protected repairs.
+- What the next phase needs: the changed-file set is `.context/**` plus 24 removed `.gitattributes` (ONI-Mods) and `.context/**` plus 7 removed `.gitattributes` (common). There is no code, so verification is the store's own checks.
+
+### Handoff: testing → completion
+- No source code changed, so no unit or in-game tests apply (testing-discipline: nothing behavioural to assert). Verification is structural: see the Progress "Verify" line (check/generated verify/map on both stores) and the brief assertions in units 05/06/08 (each mod/tool brief returns its own records only, plus the testing docs).
+- What the next phase needs: retro + friction (adr coverage) through the write path; push common, PR in oni-mods-common (merge commit), pointer bump after merge; ONI-Mods PR.
+
 ## Progress
 - [x] Investigate — units/01-explore-report.md: root store 20 nodes / 2032 records; common/ is a SEPARATE store (8 nodes / 508 records) because the engine stops at common/.git, so root records cannot govern common/** paths. 17 mod nodes repeat one standards body plus one "<Mod> specifics" block each; entities/glossary/overview per mod are unique. Engine: copy into root supported (create, cover, witness, tags, adr.ingest, retro.replay); no route to move across nodes or remove a node (needs git rm outside the write path). Decisions: only ovagros-overhead/001, no collision. 109 docs with node-relative applies_to, 402 relative links.
 - [x] Jeremy: common/ → one node in its own store; git rm approved; one standards body + per-mod specifics
@@ -50,11 +59,15 @@
 - [x] Migrate root store (R1–R24, G1, ADR-002, V1) — unit 05: 0a0c3f5 (311 files). G1 298 files; 57 tags; ADR-001 retagged and covered, ADR-002 filed; 23 mods (injury-report came with main) → 23 project rows; `ks check --strict` 0 new block, sweep 0 drift / 0 empty selectors, 11 promote-candidate advisories (expected); map 1 node / 908 records / 2 decisions; ZoneStore brief matches design §12.5; cited ids blk-279f9dc39e51, blk-2d2edc3c3db1 survive. Deviations: mod overviews link entities/glossary/standards instead of the removed `.context/` bullet; new doc_ids; old witness drift history reset. Root `integrate` still proposes 25 nodes (documented limit, ADR-002).
 - [x] git rm mods/injury-report/.gitattributes (same class as the approved strays; arrived with main) — 8caab43
 - [x] Unit 07: 6 friction entries landed (blk-bac67899b952 … blk-737a16b8f4ae), ONI-Mods 2863976; common META `scope: aggregator` → `scope: root` via protected repair (kind correction), common 83febbc; checks 0 block on both. New friction to record at close: meta schema's `scope` text says change through `fields` while `fields` says a different value is refused (read only, not run); `repair` replaces the whole file.
-- [ ] Unit 08: review both migrations (handoff-8.md), running ← CURRENT
+- [x] Unit 08: review both migrations → units/08-review-report.md: fix first; 0 critical, M1 (common ModCheck naming block points at removed tools/ModCheck/.context), m1 (2 common blocks say "node" for a tool folder), m2 (Jeremy's memory note path; fixed by the manager), m3 (ADR-002 has no applies_to), m4 (report wording, no fix). Nothing lost (id-level accounting both stores), coverage, links, ids, hygiene pass; check/sweep/generated verify 0 block on both.
+- [x] Unit 09: M1/m1 fixed in common 1788442 (blk-8ff7fead9871, blk-04261b4be94e, blk-233f0aed6e04 reworded); m3 ADR-002 `applies_to: .context/**` via protected repair (adr has no coverage mode), unit 07 friction entry landed, ONI-Mods f054764. Brief over .context/overview.md --decisions lists ADR-002. New friction for close: adr has no mode for applies_to/witness on an existing decision; adr-discipline's table lists witness as reachable.
 - [x] Migrate common store on its own branch (C1–C6, G2, V2) — unit 06: oni-mods-common branch OM-022-single-context-node @ eb29ec6 (from origin/main 619dc5c), not pushed. G2 97 files; 174 standards block ids kept; `ks check --strict` 0 new block; `ks map` 1 node / 6 lessons / 438 records; 51 tags; TestRunner brief 16 candidates, no other tool's docs. Deviations: tool overviews drop the removed-file lines; C6 also wrote `conformance_version: "2.0"` (disclosed in plan); new doc_ids (none cited outside tasks/). Leftover: META.md still says `scope: aggregator` (baseline advisory, stale) → fix in this task. 3 friction entries to record.
-- [ ] Verify: icon-audit clean, briefs for a mod path return its records and the testing docs
+- [x] Verify — manager run 2026-12-22 after f054764/1788442: `ks check --strict --json` exit 0 on both (root 9 advise, common 1 advise, 0 block); `ks generated verify` matches on both; `ks map`: root 1 node / 915 records / 2 decisions / 17 lessons, common 1 node / 438 records / 6 lessons; `find -name .context` → ./.context, ./common/.context. Brief checks in units 05, 06, 08.
 - [ ] common/ submodule: remove its .context in its own repo (its own branch/PR), bump the pointer here
 - [ ] Review, retro, PR
+
+## Review Checkpoint
+- Unit 08 reviewed ONI-Mods 876c63f..2863976 and common origin/main..83febbc: 0 critical, 1 moderate (M1), 4 minor. M1, m1, m3 resolved by unit 09 (store-text-only edits, re-checked: check/generated verify clean on both); m2 resolved by the manager (memory note); m4 needs no change. No implement unit ran after unit 09.
 
 ## Open Questions / Blockers
 - common/'s uncommitted TestRunner edits are gone (working tree clean per unit 03); staging there is still by path only.
