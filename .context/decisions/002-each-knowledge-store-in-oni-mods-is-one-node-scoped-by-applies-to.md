@@ -1,5 +1,7 @@
 ---
 tags: knowledge-store
+applies_to:
+  - ".context/**"
 ---
 
 # 002 — Each knowledge store in ONI-Mods is one node, scoped by applies_to

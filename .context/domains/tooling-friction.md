@@ -275,3 +275,8 @@ The witness digest is derived and never supplied, so a migrated record's drift h
 **Id:** blk-737a16b8f4ae
 
 `ks members list` at root printed "32 members, 2 stores": common's tool rows came in through the nested common store while it still had tool nodes, mixed with the root's own. Expected: the root lists the members it owns. Done instead: read the count knowing common's rows were in it.
+
+## 2026-12-22 OM-022 unit 07: the meta scope text points at a route that refuses
+**Id:** blk-22b4c10660ab
+
+`ks write schema --row meta`: the `scope` property text says a declared scope is changed through `fields`, while the `fields` description says a different value is refused (read from the schema, not run). Expected: a documented route to change a declared scope. Done instead: a protected `repair` (kind `correction`) on the META, which replaces the whole file; evidence in `units/07-implement-followups-report.md`.
