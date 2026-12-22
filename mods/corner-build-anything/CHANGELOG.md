@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New preview image.
+
 ## 0.1.1 - 2026-11-08
 
 - Works with the U60 update as well as the current game.
