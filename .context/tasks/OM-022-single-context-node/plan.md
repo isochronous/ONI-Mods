@@ -48,7 +48,7 @@
 - [x] Record unit 03's ICON friction — unit 04 landed 5 entries
 - [x] Jeremy: design's 4 open questions settled (see ## Decisions)
 - [ ] Migrate root store (R1–R24, G1, ADR-002, V1) — unit 05 ← CURRENT
-- [ ] Migrate common store on its own branch (C1–C6, G2, V2) — unit 06 ← CURRENT
+- [x] Migrate common store on its own branch (C1–C6, G2, V2) — unit 06: oni-mods-common branch OM-022-single-context-node @ eb29ec6 (from origin/main 619dc5c), not pushed. G2 97 files; 174 standards block ids kept; `ks check --strict` 0 new block; `ks map` 1 node / 6 lessons / 438 records; 51 tags; TestRunner brief 16 candidates, no other tool's docs. Deviations: tool overviews drop the removed-file lines; C6 also wrote `conformance_version: "2.0"` (disclosed in plan); new doc_ids (none cited outside tasks/). Leftover: META.md still says `scope: aggregator` (baseline advisory, stale) → fix in this task. 3 friction entries to record.
 - [ ] Verify: icon-audit clean, briefs for a mod path return its records and the testing docs
 - [ ] common/ submodule: remove its .context in its own repo (its own branch/PR), bump the pointer here
 - [ ] Review, retro, PR
