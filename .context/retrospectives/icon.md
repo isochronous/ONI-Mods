@@ -4,6 +4,14 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-022: one context node per store
+**Id:** blk-e71ab89c7ef0
+
+- **Avoid**: A migration plan built on a stale branch: the task branch was 30 commits behind main (53 `.context` files changed, including new mods docs), and only the design unit noticed. Run `ks merge origin/main` before any explore or design unit that inventories the store. Also: `ks write plan` passed copies that keep their `blk-` ids, but apply refuses them while the source exists (store-wide duplicate-id check runs only at apply). For any cross-node copy, stage the `git rm` of the source first and commit only after `ks check --strict` and `ks sweep` are clean. And `common/` cannot join the root store: the store climb stops at `common/.git`, so a submodule stays its own store.
+- **Repeat**: Simulate the end state before writing: the design unit built both target layouts in throwaway clones outside the repo and ran `ks check --strict`, `ks map` and live briefs over them, which found the duplicate-id refusal and the per-tool section shape before anything was applied. Id-level accounting in review (every old `blk-` id either carried or in a named dropped class) made 'nothing lost' a checked claim instead of a hope.
+- **Updated**: decisions/002 (one node per store; never apply an integrate/init plan proposing nodes under mods/ or tools/), overview.md (one-node layout, Mods section), standards/* (one body plus per-mod specifics), domains/<mod>/*, projects.md, domains/tooling-friction.md (OM-022 units 01, 03, 05, 06, 07, 09 entries); in common: tags.md, standards/*, domains/<Tool>/*, overview.md, projects.md, iconrc excludes, META scope.
+
+
 ### OM-023: Fan-out Gate and Diagnostic Panel draw behind logic wires
 **Id:** blk-6644b2fc268f
 
@@ -74,19 +82,3 @@ path — `learned:` on the change-set that produced the lesson, never a closing 
 - **Avoid**: Patching a shared vanilla side screen for one building leaks to every other target of that screen: the gate-only scroll wrap stayed on LogicBitSelectorSideScreen and would have reached Digital CPU's Reader/Writer while Bitshifter yields; review caught it, fixed with UnwrapRows. Also: the TestRunner -Filter value is split at a space on the Steam launch line, so "Bitshifter: Fan-out*" matched 0 tests; write ? for spaces ("Bitshifter:?Fan-out*"). And compare new art with vanilla buildings of the same footprint (Buffer/Filter 2 x 1 are 528 x 236, the gate's exact size) before calling it oversized: the Ribbon Writer was the wrong reference.
 - **Repeat**: Reusing the vanilla bit selector through ILogicRibbonBitSelector plus one RefreshToggles postfix gave multi-select with no UI code; baked-colour art (one anim per lamp pattern) needs only Play(name); make_art.py's build_export pattern took the second artist export with no change to the panel's output.
 - **Updated**: mods/bitshifter/.context/domains/entities.md (Key Code Paths: Toolkit folder, panel, gate, yield-aware wrap, art build, tests), landed earlier in this task
-
-
-### OM-012: U60 readiness on the testing branch
-**Id:** blk-b5506fc84692
-
-- **Avoid**: Specifying a per-mod minimal loadout for a multi-mod smoke test: TestRunner reuses the game only for an identical loadout, so every suite relaunched the game until Jeremy pointed it out. Also reading a Player.log warning without the test running at that moment: unit 06 took Smooth Borders' fail-safe test warning ("DrawWorldBorder has changed") for a U60 break and a whole unit went to disproving it. And the first sweep relied on a build plus patch resolution; the second compile error in Ovagro's Overhead tests and the bool→BuildableState callback change in Upgrade Planner only showed once the first errors were fixed.
-- **Repeat**: Running each mod's Harmony patch classes for real in a scratch .NET 8 host against the new DLLs, plus a decompile diff of every patched method against the frozen previous build (F:\ONI-Frozen\APP), found every real break before a launch. Splitting fixes into a ship-now lane (works on both builds; checked with a Cecil member-reference scan against the previous build) and a held lane stacked on it kept the live-build releases unblocked. Gating the test unit on a save-safety check first (before/after listing of all save folders) made an overnight unattended smoke test safe.
-- **Updated**: domains/game-updates.md (new: build locations, breakage checks including the reference scan and log-reading rule, the two lanes, what U60 changed); testing/integration-testing.md "Smoke-testing many mods" (one -Mods call, one shared loadout); domains/tooling-friction.md (briefs filled with one duplicated block).
-
-
-### OM-011: Fridge Thresholds Extended: thresholds for Freezer and Industrial Revolution fridges
-**Id:** blk-ff9a0da9320e
-
-- **Avoid**: Starting an in-game run without checking how the game is launched: Steam's launch options now go through oni-moono, which made the first approved run test nothing. Also giving Jeremy a guess as the cause twice (the food filter, then a fresh colony per test) before the code was read; both were wrong. The real cause, items stored by a test are never discovered and are dropped on load, came from reading TreeFilterable. Recurring friction, already in domains/tooling-friction.md: handoff briefs for a mod path repeat each sibling mod's copy of the shared standards sections.
-- **Repeat**: Settling 'mod or environment?' by reading both mods' code before any run: the Freezer slider was a gap between two Workshop mods, not oni-moono. A vanilla Refrigerator next to the modded one as a control in the same test. Reading other mods' types only by reflection, bound in OnAllModsLoaded, with no foreign type in any patch signature, so the mod loads with any target missing.
-- **Updated**: testing/integration-testing.md gains 'Launching with oni-moono' (the harness cannot start the game through Moono; Jeremy clears the launch options for a run) and 'Save round trips and undiscovered items' (discover a test's items before a reload, or filtered storage drops them).

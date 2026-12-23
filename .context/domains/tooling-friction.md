@@ -176,6 +176,35 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 
 `ks handoff --scope mods common/tools/TestRunner ...` and `--scope mods/just-fall-already common/tools/TestRunner ...` filled the 8 KB brief with near-identical per-mod error-handling and code-style blocks (17 near-identical try/catch blocks in one) and left out the in-game testing docs every unit needed. Expected: one pointer per duplicated body, so the testing docs fit. Done instead: units ran `ks brief --tag in-game-testing`, which found them among 48 mostly ci-cd results. `ks tags --store C:/dev/ONI-Mods/common` returned no terms. Same failure as the OM-012, OM-015 and OM-020 entries; Jeremy's planned collapse to one node removes the per-mod copies.
 
+## 2026-12-22 OM-022 unit 01: a cross-node rename or move is refused as a missing document
+**Id:** blk-766547e50703
+
+`ks write plan` with a `narrative.rename` or `narrative.move` whose `from` names another node's document (`mods/sweep-zones/.context/domains/entities.md` from node `.`) was refused with "does not exist; a rename needs a document to move". Expected: a refusal saying a cross-node move is not supported. Done instead: confirmed it from the schema text that `from` and `target` both have to be documents "in this one node", and planned the migration as copy-at-root rather than move.
+
+## 2026-12-22 OM-022 unit 01: no verb or prune class retires a node or its descriptor files
+**Id:** blk-1d3212384271
+
+`ks write plan` with `prune` naming `META.md`, `iconrc.json`, `overview.md`, `projects.md`, `decisions/README.md`, `retrospectives/shared.md`, `.gitignore` and `standards/README.md`, and `prune` of `../mods/sweep-zones/.context/`, was refused: the routing rows declare no `removable_by` capability, and `..` is not a node-relative path. `ks --help` has no demote or unwire verb, and `integrate` is strictly additive. Expected: a supported route to retire or collapse a node. Done instead: documented `git rm` of the node's `.context/` as the only route, which needs Jeremy's direction under the 2026-10-18 precedent.
+
+## 2026-12-22 OM-022 unit 01: narrative.remove does not report the documents that link to the one it deletes
+**Id:** blk-0751f7286ed8
+
+`ks write plan` with a `narrative.remove` naming every section of `domains/glossary.md` planned the deletion as protected but did not name the 3 documents that link to it (`domains/README.md`, `domains/entities.md`, `overview.md`). `narrative.rename` does name its inbound links and refuses to apply until they are repointed. Expected: the same inbound-link report on removal. Done instead: listed the inbound links by hand from the document set before sequencing the removals.
+
+## 2026-12-22 OM-022 unit 01: a trailing slash on --node is refused as naming no node
+**Id:** blk-d377860eee9a
+
+`ks tags --node mods/bitshifter/` was refused with "names no node". Expected: the trailing slash normalised, as a path argument elsewhere is. Done instead: reran with `--node mods/bitshifter`.
+
+## 2026-12-22 OM-022 unit 01: retro.replay prepends and rotates, so older lessons land above newer ones
+**Id:** blk-e2f0211358a7
+
+`ks write plan` with `retro.replay` into log `icon` for common's six lessons planned each one as a prepend to the root `retrospectives/icon.md` and rotated two older entries to `retrospectives/archive/icon.md` (cap 10, the root already holds 11). Expected: a way to place a replayed entry by its date, so the log stays newest-first. Done instead: recorded the out-of-order landing as a risk in the unit 01 report and left the ordering to a later decision.
+
+## 2026-12-22 OM-022 unit 01: the handoff brief omitted this document, the governing history for the task
+**Id:** blk-7868084cd747
+
+`ks handoff` for the unit 01 scope composed a brief of 11 root and 6 common lessons matched by node only, and left out `domains/tooling-friction.md`, which holds the duplication history, the 2026-10-17 submodule entry (`blk-535873fcc26c`) and the 2026-10-18 entries on the `git mv` precedent (`blk-513a68d2b02d`, `blk-df578066c6b1`). The document carries no tags and no `applies_to`, so no target matched it. Expected: a record the task spec names reaches the brief. Done instead: the unit found it by path.
 ## 2026-12-20 OM-024: handoff briefs carried only unrelated retrospective lessons
 **Id:** blk-e51ab1ba261c
 
@@ -191,3 +220,68 @@ OM-010 store updates used `write plan`/`apply` section ops whose bodies began wi
 - **What it did**: 32 of the pointers were the same two standards blocks (error-handling `try/catch` and its sibling), one copy per mod node, each matched by source-mention of `mods/sweep-zones/src/SweepZones/ToolIcon.cs`; the 8 KiB budget ran out and 4 candidates were truncated.
 - **Expected**: identical copies collapsed into one pointer, or the target node's own copy ranked first and the other nodes' copies dropped.
 - **What I did instead**: the unit read the sweep-zones copies and `mods/sweep-zones:domains/entities.md` with `ks read` and ignored the rest. The copies themselves go away with OM-022's single-node collapse.
+
+## 2026-12-22 OM-022 unit 03: ks write plan does not report the block finding apply refuses
+**Id:** blk-ce2bfcb9baaa
+
+`ks write plan --changeset tmp/cs-dup.json --at .` with a `narrative.create` at root whose body carried a sibling node's 11 `blk-` ids planned as `status "planned"`, `problems []`. Apply refuses it under `blocks.duplicate-id`, because `validateStagedResult` runs only inside `runTransaction`. Expected: the help says plan prints the plan exactly as apply would, so the plan should report the block finding apply will refuse. Done instead: proved the refusal with `ks check` over a hand-built scratch store.
+
+## 2026-12-22 OM-022 unit 03: iconrc excludes does not stop solution-declared nodes
+**Id:** blk-9d6a298d1b11
+
+`ks integrate --at .` on the collapsed scratch store with `excludes: ["mods"]` in `iconrc.json` printed "mods - excluded at this node or an ancestor" and still planned "25 node(s) to write", because the per-mod solution folders in `ONI-Mods.sln` declare those nodes and `excludes` does not filter declarations. `iconrc.json#nodes` only adds nodes, and the governing node itself cannot be declared. Expected: an exclude applies to solution-declared groups too, or a store can declare that it is one node. Done instead: left `excludes` unwritten at root and recorded the rule in the decision record, never to apply an `integrate` or `init` plan that proposes nodes under `mods/`. Same shape as the 2026-10-17 entry "--exclude does not drop a top-level folder".
+
+## 2026-12-22 OM-022 unit 03: link-hop follows links from the whole document, not the matched block
+**Id:** blk-f1686c6b9a49
+
+`ks brief --for tools/TestRunner/Harness.cs` over a merged standards file with one section per tool returned 22 candidates (4427 B): the entities and glossary of StringsTemplate, WorkshopUpload and WorldgenDriver came in because other tools' sections in the same file link to them. Expected: link hops start from the matched block's own extent. Done instead: turned the 6 "See also" links into plain text, after which the same brief returned 16 candidates (2983 B), all TestRunner records or shared standards.
+
+## 2026-12-22 OM-022 unit 03: block coverage does not cascade to nested blocks
+**Id:** blk-d29b11121685
+
+Reading `records.mjs#effectiveRecord`: every OVERRIDE field resolves from the document alone (`ancestors[0]`), so a `####` block under a `###` section that declares `**Applies to:**` inherits the document's selectors and not the section's. Expected: nested blocks inherit the nearest enclosing declaration, as `tags` already does. Done instead: gave common's merged per-tool standards documents no document-level selector, so the nested blocks inherit nothing and the tool section's own pointer covers them.
+
+## 2026-12-22 OM-022 unit 03: the handoff brief missed the tooling-friction entries and the main-only mods docs
+**Id:** blk-1f024acfe01a
+
+`ks handoff` for the unit 03 scope composed a brief of root and common lessons matched by node only. It left out the tooling-friction entries that govern the collapse: `blk-37372ca436a2` (init `--exclude`), `blk-f52a5dcb40e8` (integrate re-adds rows), `blk-df578066c6b1` (git mv precedent), `blk-e187959e96f3` and `blk-2dfcc5b0839b` (source-mention floods). It also left out `mods/.context/standards/player-facing-text.md` and `mods/.context/domains/game-storage.md`, which exist only on main, so a brief over the stale task branch cannot see them. Of what it did carry, `domains/game-updates.md` and common lesson `blk-2fd7612e80b0` applied and the other 10 root and 5 common lessons did not. Expected: the records the task spec names reach the brief. Done instead: the unit found them by path and merged main before building any change-set.
+
+## 2026-12-22 OM-022 unit 06: ks brief --for resolves a relative path against the shell cwd
+**Id:** blk-bac67899b952
+
+`ks brief --store C:/dev/ONI-Mods/common --for tools/TestRunner/Harness.cs`, run from a scratch directory, refused with "these targets are inside no knowledge store" and a path under the shell's cwd. Expected: a relative `--for` resolves against the `--store` root. Done instead: passed an absolute path.
+
+## 2026-12-22 OM-022 unit 06: the protected iconrc write also wrote conformance_version
+**Id:** blk-77a8deae3a1b
+
+C6, a change-set naming only `excludes`, planned as "iconrc.json - excludes, conformance_version" and the apply wrote `conformance_version: "2.0"` as well. Expected: the writer adds only the named fields, or the plan line says why it adds the extra one. Done instead: accepted it, since the plan disclosed it.
+
+## 2026-12-22 OM-022 unit 06: ks tags at a store root listed no terms before the migration
+**Id:** blk-da5df20bcf8d
+
+`ks tags --store common` before the migration printed "(no terms - nothing declared, nothing carried)": the vocabulary lived only in the 6 tool nodes and `ks tags` read only the governing node. Expected: nothing different; the listing only reaches its own node, which makes a multi-node store's vocabulary invisible from its root. Done instead: noted it, then the migration merged the vocabulary into the one node (51 terms).
+
+## 2026-12-22 OM-022 unit 05: narrative.create cannot keep a migrated document's doc_id
+**Id:** blk-2bf4558260d6
+
+A create carrying a migrated document's body got a new `doc_id`: `narrative.create` has no field for one, unlike `adr.ingest`, which lands bytes verbatim. Expected: a migration copy keeps its document identity, as it keeps its `blk-` ids. Done instead: accepted the new ids; nothing in either store cited the old ones outside `tasks/`.
+
+## 2026-12-22 OM-022 unit 05: a witness digest cannot be carried across a copy
+**Id:** blk-00d65620fac8
+
+The witness digest is derived and never supplied, so a migrated record's drift history resets on copy. Expected: a copy keeps the digest it had. Done instead: accepted it; the 3 baseline `witness.drift` findings disappeared.
+
+## 2026-12-22 OM-022 unit 05: ks members list at root counts the nested store's tool rows
+**Id:** blk-737a16b8f4ae
+
+`ks members list` at root printed "32 members, 2 stores": common's tool rows came in through the nested common store while it still had tool nodes, mixed with the root's own. Expected: the root lists the members it owns. Done instead: read the count knowing common's rows were in it.
+
+## 2026-12-22 OM-022 unit 07: the meta scope text points at a route that refuses
+**Id:** blk-22b4c10660ab
+
+`ks write schema --row meta`: the `scope` property text says a declared scope is changed through `fields`, while the `fields` description says a different value is refused (read from the schema, not run). Expected: a documented route to change a declared scope. Done instead: a protected `repair` (kind `correction`) on the META, which replaces the whole file; evidence in `units/07-implement-followups-report.md`.
+
+## 2026-12-22 OM-022 unit 09: an existing decision cannot be given coverage
+**Id:** blk-5710239a2e42
+
+Giving ADR-002 `applies_to: .context/**` after it was filed: the `adr` row has no mode that sets `applies_to` or `witness` on an existing decision, and a `witness` op on it was refused because the decision declares no claim. Expected: a coverage mode on `adr` (the adr-discipline operation table lists `witness` as if it were reachable). Done instead: a protected `repair` (kind `correction`) that replaced the whole file to add one frontmatter line; evidence in `units/09-implement-review-fixes-report.md`.

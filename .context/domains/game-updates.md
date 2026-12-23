@@ -4,7 +4,6 @@ doc_id: doc-27e357c98796
 description: "How ONI-Mods gets ready for an Oxygen Not Included update: where the new and previous game builds are, how breakage is found, how fixes are split between shipping now and waiting for the release, and what U60 changed"
 applies_to:
   - "mods/**"
-  - "common/tools/TestRunner/**"
 witness: none
 ---
 

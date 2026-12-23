@@ -1,4 +1,7 @@
 ---
+witness: none
+applies_to:
+  - "mods/*/src/**"
 tags: in-game-testing
 doc_id: doc-797b7d024719
 description: "How ONI-Mods writes [OniTest] coroutines run in the real game by TestRunner: tool list, test project layout, TestKit assertions and waits, per-test options, run commands, coverage rules and anti-patterns"
