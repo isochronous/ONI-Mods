@@ -12,17 +12,17 @@ A ribbon's signal is a 32-bit integer; the game only exposes the low four bits. 
 - A Reader set to a high bit outputs that bit on a 1-bit wire, or the value shifted down by that many bits on a ribbon, exactly as it does for bits 1–4. A Writer shifts its input up by the selected bit.
 - Both buildings show the selected bit on an amber two-digit display, with one light beside it for that bit's state (the vanilla art only has lights for bits 1–4). The port lights work as before.
 - A NOT gate with a ribbon on its input inverts all 31 bits instead of only bits 1–4. The other gates already work on every bit, except the Buffer and Filter, which output a single bit (on if any input bit is on) in the base game and still do.
-- An Any/All Detector watches the bits picked in its side screen on a ribbon and sends a Green Signal on a 1-bit wire while any of them is on (Any) or all of them are (All); with no bits picked, All is on and Any is off. With its ribbon input unwired it sends a Red Signal. The mode is chosen above the bit list, and the glyph on its screen stays upright however the building is turned.
+- An Any/All Detector watches the bits picked in its side screen on a ribbon and sends a Green Signal on a 1-bit wire while any of them is on (Any) or all of them are (All); with no bits picked, All is on and Any is off. With its ribbon input unwired it sends a Red Signal. The mode is chosen above the bit list, copy-settings carries the mode and the picked bits, and the glyph on its screen stays upright however the building is turned.
 - Copy-settings works as before; the selected bit is saved with the building. If the mod is removed, a building set to a bit above 4 keeps working, but the vanilla side screen will not show its selection until you pick a bit again.
 
 ## Compatibility
 
-The mod stands down (and says so in the log) when something else already handles this:
+The Reader and Writer changes stand down (and say so in the log) when something else already handles this:
 
 - when [Digital CPU](https://steamcommunity.com/sharedfiles/filedetails/?id=3244925649) (ONICPU) is enabled, since it already expands the ribbons, Reader, and Writer to 32 bits;
 - when any other mod has already Harmony-patched `GetBitDepth` or `OnSpawn` on `LogicRibbonReader` or `LogicRibbonWriter` by the time all mods are loaded (Digital CPU, for instance, sets the bit depth from an `OnSpawn` postfix).
 
-So whichever mod widens the reader and writer, this one yields to it rather than doubling up.
+So whichever mod widens the reader and writer, this one yields to it rather than doubling up. The Ribbon Diagnostic Panel, Fan-out Gate and Any/All Detector stay available either way.
 
 ## Installing
 
