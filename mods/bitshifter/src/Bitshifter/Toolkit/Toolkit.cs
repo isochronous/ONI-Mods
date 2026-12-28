@@ -37,6 +37,8 @@ namespace Bitshifter
 			new Entry(RibbonDiagnosticPanelConfig.ID, "wires", LogicRibbonWriterConfig.ID, "ParallelAutomation"),
 			// Then the Fan-out Gate, after the panel.
 			new Entry(FanoutGateConfig.ID, "wires", RibbonDiagnosticPanelConfig.ID, "ParallelAutomation"),
+			// Then the Any/All Detector, after the gate.
+			new Entry(AnyAllDetectorConfig.ID, "wires", FanoutGateConfig.ID, "ParallelAutomation"),
 		};
 	}
 }

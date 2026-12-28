@@ -4,6 +4,14 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-026: Bitshifter Any/All Detector
+**Id:** blk-7341fc4db177
+
+- **Avoid**: Promising Jeremy an art technique before checking the export: "pre-rotated frames in the texture" was proposed from the kanim listing alone, and unit 01 then found no room in 3GuB's 512x256 texture and no runtime API that picks a symbol's frame. Before proposing how art will be changed, measure the export (texture free space, frame cells) and check what the kanim runtime can select (anims and symbol overrides, never a frame index). Also: running `translations.py` with no mod argument regenerates every mod's .pot and leaves line-ending noise in unrelated mods; pass the mod name (`translations.py bitshifter`).
+- **Repeat**: Turning a glyph through baked anims (the element matrix rotated against the building's orientation, one anim per mode × state × rotation) kept the artist's texture byte for byte and needed only Play(name) in code; the inferred rotation direction was confirmed by an orientation test that screenshots all four turns. Replacing a single unreadable glyph through make_art's REPAINT table (our PNG painted into the symbol's existing cells) left every other pixel of the export unchanged and needed no code change. Asking Jeremy the two semantic edge cases (unwired input, one port wired) before implementing avoided rework.
+- **Updated**: domains/bitshifter/entities.md (detector, IPickedBits, baked anims, REPAINT, business rules), domains/bitshifter/overview.md, domains/bitshifter/glossary.md, standards/naming-conventions.md and standards/code-style.md Bitshifter blocks; stale Bitshifter records corrected first (version, PLib/strings, log line, toolkit kanims, Where things are); domains/tooling-friction.md (section writes drop Applies to).
+
+
 ### OM-022: one context node per store
 **Id:** blk-e71ab89c7ef0
 
@@ -74,11 +82,3 @@ path — `learned:` on the change-set that produced the lesson, never a closing 
 - **Avoid**: Trusting a unit's claim about the harness: unit 02 said TestRunner cannot load a second save, and Jeremy had to point at FridgeThresholdsExtended's FreshSave round trip. Launching OniMoono.exe --game by hand outside the runner: it started Moono's window and the stock game through Steam (Steam asked Jeremy to approve the custom launch), with his full mod list; I then misdescribed the two windows as one game and twice said OniMoono processes were running from a stale listing. A test whose setup runs in a cleanup step passes vacuously, because the harness only notes cleanup errors (review M1).
 - **Repeat**: Reproducing a second-load bug with a WriteSave / LoadAgain pair (FreshSave = true), asserting the setup in the test body plus a marker the reload checks, then proving the test with a fix-off run (patches commented out, Mod.cs restored from bytes in a finally): it failed with the exact NRE from Jeremy's Player-prev.log. Patching another Workshop mod by reflecting its method in OnAllModsLoaded (OM-011 pattern). Splitting submodule changes by the branch whose code they fix (the -Runtime fix on common's OM-014 branch, load capture on a branch from main's 5078e10).
 - **Updated**: testing/integration-testing.md (new: Second-load bugs); domains/tooling-friction.md (brief duplication again); common/tools/TestRunner/.context/domains/entities.md (TestContext gains LoadErrors, separate change-set in the common store).
-
-
-### OM-013: Bitshifter Fan-out Gate
-**Id:** blk-7a0366dc2e90
-
-- **Avoid**: Patching a shared vanilla side screen for one building leaks to every other target of that screen: the gate-only scroll wrap stayed on LogicBitSelectorSideScreen and would have reached Digital CPU's Reader/Writer while Bitshifter yields; review caught it, fixed with UnwrapRows. Also: the TestRunner -Filter value is split at a space on the Steam launch line, so "Bitshifter: Fan-out*" matched 0 tests; write ? for spaces ("Bitshifter:?Fan-out*"). And compare new art with vanilla buildings of the same footprint (Buffer/Filter 2 x 1 are 528 x 236, the gate's exact size) before calling it oversized: the Ribbon Writer was the wrong reference.
-- **Repeat**: Reusing the vanilla bit selector through ILogicRibbonBitSelector plus one RefreshToggles postfix gave multi-select with no UI code; baked-colour art (one anim per lamp pattern) needs only Play(name); make_art.py's build_export pattern took the second artist export with no change to the panel's output.
-- **Updated**: mods/bitshifter/.context/domains/entities.md (Key Code Paths: Toolkit folder, panel, gate, yield-aware wrap, art build, tests), landed earlier in this task

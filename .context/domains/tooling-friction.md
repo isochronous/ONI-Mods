@@ -285,3 +285,8 @@ The witness digest is derived and never supplied, so a migrated record's drift h
 **Id:** blk-5710239a2e42
 
 Giving ADR-002 `applies_to: .context/**` after it was filed: the `adr` row has no mode that sets `applies_to` or `witness` on an existing decision, and a `witness` op on it was refused because the decision declares no claim. Expected: a coverage mode on `adr` (the adr-discipline operation table lists `witness` as if it were reachable). Done instead: a protected `repair` (kind `correction`) that replaced the whole file to add one frontmatter line; evidence in `units/09-implement-review-fixes-report.md`.
+
+## 2026-12-28 OM-026 unit 02: a section write drops the block's Applies to line
+**Id:** blk-6beac1894ec7
+
+Correcting the Bitshifter specifics blocks in `standards/code-style.md`, `error-handling.md` and `naming-conventions.md` with `narrative` `section` ops: a body that did not restate the block's `**Applies to:**` line would have removed it, so the block would lose its coverage. The plan does flag it ("lost Applies to"), but neither the section schema text nor dispatch-context-write says the line is part of the replaced body, the way they say the heading and `**Id:**` line are kept. Expected: `**Applies to:**` kept like `**Id:**`, or the skill saying it must be restated. Done instead: restated the line in each body and re-planned; evidence in `.context/tasks/OM-026-anyall-detector/units/02-implement-store-fixes-report.md`.

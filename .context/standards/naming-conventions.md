@@ -98,11 +98,11 @@ private static readonly Dictionary<int, float> armed = new Dictionary<int, float
 
 ### Bitshifter specifics
 **Id:** blk-3e9cd9430502  
+**Tags:** harmony-patching, bit-depth, kanim-art, logging  
 **Applies to:** `mods/bitshifter/**`  
-**Tags:** harmony-patching, bit-depth, kanim-art, logging
 
 - Patch classes: `LogicRibbonReader_GetBitDepth_Patch`, `LogicGate_UpdateState_Patch`, and so on, all `<Type>_<Method>_Patch`.
-- `BitshifterMod.Bits` is the one constant for the bit count (31); the kanims are `bitshifter_ribbon_reader_kanim` and `bitshifter_ribbon_writer_kanim` (`Display.ReaderAnim`, `Display.WriterAnim`).
+- `BitshifterMod.Bits` is the one constant for the bit count (31); the kanims are `bitshifter_ribbon_reader_kanim` and `bitshifter_ribbon_writer_kanim` (`Display.ReaderAnim`, `Display.WriterAnim`), and, for the toolkit, `diagnostic_panel_kanim`, `fanout_gate_kanim` and `anyall_detector_kanim` (named in `RibbonDiagnosticPanelConfig`, `FanoutGateConfig` and `AnyAllDetectorConfig`).
 - Log prefix `[Bitshifter]`; `staticID` `Isochronous.Bitshifter`.
 
 ### Corner Build Anything specifics

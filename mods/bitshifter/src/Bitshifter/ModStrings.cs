@@ -49,6 +49,23 @@ namespace Bitshifter
 					public static LocString OUTPUT_PORT_ACTIVE = "Sends a " + Green + " on each chosen bit while the input receives a " + Green;
 					public static LocString OUTPUT_PORT_INACTIVE = "Otherwise, sends a " + Red + " on that bit";
 				}
+
+				public static class ANYALLDETECTOR
+				{
+					public static LocString NAME = STRINGS.UI.FormatAsLink("Any/All Detector", "ANYALLDETECTOR");
+					public static LocString DESC = "One wire can tell whether a group of bits on a ribbon is on.";
+					public static LocString EFFECT =
+						"Watches the bits chosen in its side screen on an " + Ribbon + ".\n" +
+						"\n" +
+						"In Any mode it sends a " + Green + " while at least one chosen bit carries a " + Green + ". In All mode it sends a " + Green + " while every chosen bit does. Otherwise it sends a " + Red + ".";
+
+					public static LocString LOGIC_PORT = "Ribbon Input";
+					public static LocString LOGIC_PORT_ACTIVE = "Reads the chosen bits of an " + Ribbon;
+					public static LocString LOGIC_PORT_INACTIVE = "While this port is unwired, the output sends a " + Red;
+					public static LocString LOGIC_PORT_OUTPUT = "Output";
+					public static LocString OUTPUT_PORT_ACTIVE = "Sends a " + Green + " while any chosen bit (Any) or every chosen bit (All) carries a " + Green;
+					public static LocString OUTPUT_PORT_INACTIVE = "Otherwise, sends a " + Red;
+				}
 			}
 		}
 
@@ -82,6 +99,17 @@ namespace Bitshifter
 			public static class FANOUTGATE
 			{
 				public static LocString SIDE_SCREEN_TITLE = "Bits to send";
+			}
+
+			public static class ANYALLDETECTOR
+			{
+				// The vanilla bit selector's title, and the mode buttons above it.
+				public static LocString SIDE_SCREEN_TITLE = "Bits to watch";
+				public static LocString MODE_TITLE = "Detect";
+				public static LocString ANY = "Any";
+				public static LocString ANY_TOOLTIP = "Send a " + Green + " while at least one chosen bit carries a " + Green;
+				public static LocString ALL = "All";
+				public static LocString ALL_TOOLTIP = "Send a " + Green + " while every chosen bit carries a " + Green + ", and always when no bits are chosen";
 			}
 		}
 	}

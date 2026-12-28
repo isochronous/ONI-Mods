@@ -1,0 +1,62 @@
+# Unit 06 report: a plainer ampersand for the Any/All Detector
+
+Commit: `115e845` Bitshifter: Any/All Detector, a plainer ampersand (on OM-026-anyall-detector, not pushed).
+
+## The ≥1, measured (3GuB's export, `logic_anyall_detector_0.png`, 512x256)
+
+- Every glyph symbol is 176x176 anim units; the texture holds them at 0.5 px per unit, so a cell is up to 88x88 px. The export trimmed some cells by a pixel: `greaterequal_one` #0 is 88x86, `ampersand` #0 86x88, the other two 88x88. The game stretches each cell to 176 units.
+- Colours: flat, a single RGB per glyph. Green #0 = (137, 252, 76), red #1 = (255, 0, 0). Anti-aliasing is in alpha only (the partly transparent pixels have the same RGB). No outline, no glow in the cell.
+- Stroke: the "1" stem is 14 px; the ≥'s chevron and bar are 6 px. Square, flat stroke ends with slightly rounded corners.
+- Size and place: the ≥1 ink spans rows 1..84 of its 86-row cell (2..85 of 88), almost full height; 3GuB's & spans rows 2..85, 58 px wide, centred at x 44.5 in its 88-wide cell, stroke 14 px.
+- Both glyphs share one element transform in anims 0 and 1 (matrix 0.55, same translation), so a cell's ink position is its on-screen position.
+- 3GuB's & is the game font's own ampersand: Graystroke's & rendered to the same box matches it (in the scratch candidates sheet), which is why it reads as stylised.
+
+## Candidates
+
+All drawn the same way: the font's & at 8x, its weight brought to a target stroke by morphology, scaled so the ink spans rows 2..85, centred at x 44.5, box-downsampled to an 88x88 alpha. Screened 9 (Bahnschrift Bold and SemiBold, Roboto Bold, Arial Bold, Segoe UI Bold, Verdana Bold, Noto Sans Bold, Consolas Bold, Graystroke); Segoe UI, Noto and Consolas dropped (Segoe and Noto too wide for the screen, Consolas' counters close up). The four on the sheet:
+
+- A, Bahnschrift Bold: geometric like the ≥1, but its open, C-shaped top is itself a stylised &.
+- B, Roboto Bold (chosen): the conventional & with a closed upper loop, flat terminals like the ≥1's square ends, open counters.
+- C, Arial Bold: conventional, but wider and rounder; the tail nearly reaches the screen's right edge.
+- D, Verdana Bold: conventional, but wide and squat, so it sits lower and smaller than the "1".
+
+Weight: at the "1"'s 14 px the & was heavier than the ≥1 as a pair (the ≥1's mass is half 6 px strokes) and its counters closed up at in-game size. 12 px (13 and 14 compared on the detector) balances the pair and keeps the counters open, so the chosen glyph is Roboto Bold at 12 px (measured 12.6 px, ink rows 2..85, columns 10..79).
+
+## make_art.py change
+
+- New `REPAINT = {DETECTOR: {"ampersand": anim-original/any-all_detector/ampersand_replacement.png}}` and `repainted(texture, build_bytes, glyphs)`: for each frame cell of a named symbol it takes the colour of the most common opaque pixel of 3GuB's glyph in that cell, then sets the whole cell to that RGB with the source PNG's alpha, cropped to the cell from its centre (as the export trims). Rects, UVs, build and anim files are unchanged.
+- `build_export` writes the repainted texture for a kanim in `REPAINT` and still copies every other export's texture byte for byte.
+- Docstring updated (module text for the detector, `build_export`, `baked_detector_anims`).
+- Source: `mods/bitshifter/anim-original/any-all_detector/ampersand_replacement.png`, an 88x88 white glyph whose alpha is the ink; the build does not depend on installed fonts. The artist's export files are untouched.
+
+## Checks
+
+`python tools/make_art.py` then `python tools/make_art.py --check`:
+
+```
+bitshifter_ribbon_reader: display centred at (-105.0, -100.1)
+bitshifter_ribbon_writer: display centred at (119.2, -102.2)
+diagnostic_panel: copied from anim-original\diagnostic_panel with its anim bounds set
+fanout_gate: copied from anim-original\fanout_gate with its anim bounds set
+anyall_detector: copied from anim-original\any-all_detector with its anim bounds set
+the committed kanims match a fresh build
+```
+
+- After the build the only changed generated file was `anyall_detector_0.png`; the reader, writer, panel and gate kanims and the detector's build and anim bytes are unchanged.
+- Pixel comparison of the new texture against 3GuB's export: 0 differing pixels outside the two ampersand cells (5088 inside).
+- `git status --short` after the commit: only ` M .context/tasks/OM-026-anyall-detector/plan.md`, a change that was not mine (already modified before this unit committed; left alone).
+
+## Renders (`.context/tasks/OM-026-anyall-detector/units/`)
+
+- `06-candidates.png`: top row 3GuB's ≥1 and the old &, bottom row candidates A to D (12 px) on the detector, output on.
+- `06-chosen.png`: from the committed kanim, any_1, all_1, any_0, all_0: the new & in green and red beside the ≥1.
+- `06-orientations.png`: all_1_r0..r3, each render turned 0/90/180/270 degrees clockwise as the game turns the building; the & is upright in all four.
+
+## Pointers
+
+- Applied: blk-7a89bf1fb99c (art generated by `tools/make_art.py`). blk-3e9cd9430502 and blk-61aafbf82371 are about patch names, constants and runtime guards; they did not bear on an art change. The retrospective lessons did not apply.
+- Missing: nothing governs the art pipeline's rule that anim-original exports stay unedited and generated art goes through make_art.py except the plan's Decisions; a kanim-art record saying so would have reached this unit.
+
+## ICON friction
+
+None.

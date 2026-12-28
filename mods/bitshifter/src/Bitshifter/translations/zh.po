@@ -7,6 +7,36 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL"
+msgid "All"
+msgstr "全部"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL_TOOLTIP
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL_TOOLTIP"
+msgid "Send a <b><style=\"logic_on\">Green Signal</style></b> while every chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>, and always when no bits are chosen"
+msgstr "当每个选定的位都携带<b><style=\"logic_on\">绿色信号</style></b>时发送<b><style=\"logic_on\">绿色信号</style></b>；未选定任何位时始终发送"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY"
+msgid "Any"
+msgstr "任意"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY_TOOLTIP
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY_TOOLTIP"
+msgid "Send a <b><style=\"logic_on\">Green Signal</style></b> while at least one chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>"
+msgstr "当至少一个选定的位携带<b><style=\"logic_on\">绿色信号</style></b>时发送<b><style=\"logic_on\">绿色信号</style></b>"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.MODE_TITLE
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.MODE_TITLE"
+msgid "Detect"
+msgstr "检测方式"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.SIDE_SCREEN_TITLE
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.SIDE_SCREEN_TITLE"
+msgid "Bits to watch"
+msgstr "要监视的位"
+
 #. STRINGS.BITSHIFTER.DIAGNOSTICPANEL.ALL_OFF
 msgctxt "STRINGS.BITSHIFTER.DIAGNOSTICPANEL.ALL_OFF"
 msgid "All off"
@@ -91,6 +121,51 @@ msgstr "在侧边栏中开启的位。输出端携带这些位以及所有输入
 msgctxt "STRINGS.BITSHIFTER.FANOUTGATE.SIDE_SCREEN_TITLE"
 msgid "Bits to send"
 msgstr "要发送的位"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.DESC"
+msgid "One wire can tell whether a group of bits on a ribbon is on."
+msgstr "一根电线即可得知信号线组上的一组位是否开启。"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.EFFECT"
+msgid "Watches the bits chosen in its side screen on an <link=\"LOGICRIBBON\">Automation Ribbon</link>.\n\nIn Any mode it sends a <b><style=\"logic_on\">Green Signal</style></b> while at least one chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>. In All mode it sends a <b><style=\"logic_on\">Green Signal</style></b> while every chosen bit does. Otherwise it sends a <b><style=\"logic_off\">Red Signal</style></b>."
+msgstr "监视<link=\"LOGICRIBBON\">信号线组</link>上在侧边栏中选定的位。\n\n任意模式下，当至少一个选定的位携带<b><style=\"logic_on\">绿色信号</style></b>时发送<b><style=\"logic_on\">绿色信号</style></b>。全部模式下，当每个选定的位都携带<b><style=\"logic_on\">绿色信号</style></b>时发送<b><style=\"logic_on\">绿色信号</style></b>。否则发送<b><style=\"logic_off\">红色信号</style></b>。"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT"
+msgid "Ribbon Input"
+msgstr "线组输入端"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_ACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_ACTIVE"
+msgid "Reads the chosen bits of an <link=\"LOGICRIBBON\">Automation Ribbon</link>"
+msgstr "读取<link=\"LOGICRIBBON\">信号线组</link>上选定的位"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_INACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_INACTIVE"
+msgid "While this port is unwired, the output sends a <b><style=\"logic_off\">Red Signal</style></b>"
+msgstr "此端口未连接时，输出端发送<b><style=\"logic_off\">红色信号</style></b>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_OUTPUT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_OUTPUT"
+msgid "Output"
+msgstr "输出端"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.NAME"
+msgid "<link=\"ANYALLDETECTOR\">Any/All Detector</link>"
+msgstr "<link=\"ANYALLDETECTOR\">任意/全部检测器</link>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE"
+msgid "Sends a <b><style=\"logic_on\">Green Signal</style></b> while any chosen bit (Any) or every chosen bit (All) carries a <b><style=\"logic_on\">Green Signal</style></b>"
+msgstr "当任意一个（任意）或每个（全部）选定的位携带<b><style=\"logic_on\">绿色信号</style></b>时发送<b><style=\"logic_on\">绿色信号</style></b>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE"
+msgid "Otherwise, sends a <b><style=\"logic_off\">Red Signal</style></b>"
+msgstr "否则发送<b><style=\"logic_off\">红色信号</style></b>"
 
 #. STRINGS.BUILDINGS.PREFABS.FANOUTGATE.DESC
 msgctxt "STRINGS.BUILDINGS.PREFABS.FANOUTGATE.DESC"
