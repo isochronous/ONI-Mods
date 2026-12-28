@@ -5,10 +5,10 @@ using UnityEngine;
 namespace Bitshifter.Tests
 {
 	/// <summary>
-	/// Where the Fan-out Gate and the Ribbon Diagnostic Panel draw in the automation overlay: behind
-	/// the logic wires, as a vanilla AND gate does. The overlay sets the depth from the prefab's
-	/// overlay tag, so the prefab is checked for the tag and the building for its depth with the
-	/// overlay open and closed. Every step waits game time, as a player's would.
+	/// Where the Fan-out Gate, the Any/All Detector and the Ribbon Diagnostic Panel draw in the
+	/// automation overlay: behind the logic wires, as a vanilla AND gate does. The overlay sets the
+	/// depth from the prefab's overlay tag, so the prefab is checked for the tag and the building
+	/// for its depth with the overlay open and closed. Every step waits game time, as a player's would.
 	/// </summary>
 	public static class OverlayLayer
 	{
@@ -66,6 +66,13 @@ namespace Bitshifter.Tests
 			yield break;
 		}
 
+		[OniTest("Bitshifter: the Any/All Detector is tagged to draw behind the wires, like an AND gate", Timeout = 20), Layer(0)]
+		public static IEnumerator AnyAllDetectorTags(TestContext t)
+		{
+			AssertTagsLikeAndGate(t, AnyAllDetectorConfig.ID);
+			yield break;
+		}
+
 		[OniTest("Bitshifter: the Ribbon Diagnostic Panel is tagged to draw behind the wires, like an AND gate", Timeout = 20), Layer(0)]
 		public static IEnumerator DiagnosticPanelTags(TestContext t)
 		{
@@ -77,6 +84,12 @@ namespace Bitshifter.Tests
 		public static IEnumerator FanoutGateDepth(TestContext t)
 		{
 			yield return AssertDepth(t, FanoutGateConfig.ID, 2);
+		}
+
+		[OniTest("Bitshifter: the Any/All Detector draws behind the logic wires in the automation overlay", Timeout = 90), Layer(1)]
+		public static IEnumerator AnyAllDetectorDepth(TestContext t)
+		{
+			yield return AssertDepth(t, AnyAllDetectorConfig.ID, 2);
 		}
 
 		[OniTest("Bitshifter: the Ribbon Diagnostic Panel draws behind the logic wires in the automation overlay", Timeout = 90), Layer(1)]

@@ -244,4 +244,68 @@ namespace Bitshifter.Tests
 				Toggle.HandleToggle();
 		}
 	}
+
+	/// <summary>
+	/// An Any/All Detector in one row with a source Ribbon Diagnostic Panel on its input and an
+	/// alarm on its output, wired the way a player would. Cells: the source panel at 0-1 (two
+	/// cells tall, its output at the bottom left), the detector at 2-3 (ribbon input 2, output 3)
+	/// and the alarm at 4. The source panel's switches put any 31-bit value on the input ribbon,
+	/// drawn from 0 to 2 by <see cref="WireInput"/> and removed by <see cref="CutInput"/>.
+	/// </summary>
+	internal sealed class DetectorRig
+	{
+		public const int Width = 5;
+		public const int Height = 2;
+
+		public GameObject Source, Detector, Alarm;
+		public RibbonDiagnosticPanel SourcePart;
+		public Bitshifter.AnyAllDetector DetectorPart;
+		private CellRect r;
+
+		public static IEnumerator Build(TestContext t, CellRect r, bool wireInput, System.Action<DetectorRig> done)
+		{
+			var rig = new DetectorRig { r = r };
+			rig.Source = t.World.Build(RibbonDiagnosticPanelConfig.ID, r.Cell(0, 0));
+			rig.Detector = t.World.Build(AnyAllDetectorConfig.ID, r.Cell(2, 0));
+			rig.Alarm = t.World.Build("LogicAlarm", r.Cell(4, 0));
+			rig.SourcePart = rig.Source.GetComponent<RibbonDiagnosticPanel>();
+			rig.DetectorPart = rig.Detector.GetComponent<Bitshifter.AnyAllDetector>();
+			yield return t.WaitGameSeconds(1);
+
+			UtilityDragSession wire = t.Tools.UtilityTool("LogicWire", SimHashes.Copper);
+			yield return wire.Path(r.Cell(3, 0), r.Cell(4, 0));
+			wire.Dispose();
+			if (wireInput)
+				yield return rig.WireInput(t);
+			else
+				yield return t.WaitGameSeconds(1);
+			done(rig);
+		}
+
+		/// <summary>The ribbon from the source panel's output to the detector's input.</summary>
+		public IEnumerator WireInput(TestContext t)
+		{
+			UtilityDragSession ribbon = t.Tools.UtilityTool("LogicRibbon", SimHashes.Copper);
+			yield return ribbon.Path(r.Cell(0, 0), r.Cell(1, 0), r.Cell(2, 0));
+			ribbon.Dispose();
+			yield return t.WaitGameSeconds(1);
+		}
+
+		/// <summary>Takes the input ribbon away, every piece at once, as a deconstruct drag over it does.</summary>
+		public IEnumerator CutInput(TestContext t)
+		{
+			for (int x = 2; x >= 0; x--)
+				t.World.Destroy(t.World.At(r.Cell(x, 0), ObjectLayer.LogicWire));
+			yield return t.WaitGameSeconds(1);
+		}
+
+		/// <summary>The value the alarm's input port reads.</summary>
+		public int AlarmInput => Alarm.GetComponent<LogicPorts>().GetInputValue(LogicAlarm.INPUT_PORT_ID);
+
+		/// <summary>Puts a value on the input ribbon through the source panel's switches.</summary>
+		public void Feed(int bits)
+		{
+			SourcePart.SetSwitches(bits);
+		}
+	}
 }
