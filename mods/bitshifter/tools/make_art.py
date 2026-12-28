@@ -1,5 +1,6 @@
 """Build the Ribbon Reader and Ribbon Writer kanims with the bit display, and the Ribbon
-Diagnostic Panel's and the Fan-out Gate's kanims with their build menu icons.
+Diagnostic Panel's, the Fan-out Gate's and the Any/All Detector's kanims with their build menu
+icons.
 
     python tools/make_art.py [--game <OxygenNotIncluded folder>] [--preview [out.png]] [--check]
 
@@ -41,10 +42,21 @@ src/Bitshifter/anim/assets/fanout_gate as fanout_gate_* with the build named fan
 folder, files and build share one name as the other kanims do. Its texture is copied as it is
 and its frame bounds are computed as the panel's.
 
---check builds all four in the temp folder instead and fails when they differ from the
+The Any/All Detector's kanim (anyall_detector, by 3GuB) is read the same way from
+anim-original/any-all_detector (files logic_anyall_detector_*) and written to
+src/Bitshifter/anim/assets/anyall_detector, texture copied as it is. The artist's off, 0
+(output off), 1 (output on), place and ui stay, and 16 anims are added before the bounds are
+set: {any,all}_{0,1}_r{0..3}, one per mode, output state and orientation. Each is the artist's
+0 or 1 with the other mode's glyph dropped (any shows greaterequal_one, all shows ampersand) and
+the kept glyph's matrix turned counter-clockwise by 90 degrees k times about the glyph's centre,
+so that it reads upright once the building is turned clockwise by 90 degrees k times
+(orientation k). The detector plays one of them by name, or off.
+
+--check builds all five in the temp folder instead and fails when they differ from the
 committed ones (after a game update or a new export, say).
 """
 import argparse
+import math
 import os
 import shutil
 import sys
@@ -57,7 +69,7 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "..", "..", "common", "tools", "Kanim"))
 from kanim import (Sprite, drift, extract, load, read_anim_file, read_anims, read_build, read_build_file,  # noqa: E402
-                   read_kanim, render, show, vanilla, write_anim_file, write_build_file, write_kanim)
+                   read_kanim, render, sdbm, show, vanilla, write_anim_file, write_build_file, write_kanim)
 
 ASSETS = os.path.join(ROOT, "src", "Bitshifter", "anim", "assets")
 
@@ -70,8 +82,18 @@ GATE = "fanout_gate"
 GATE_ORIGINAL = os.path.join(ROOT, "anim-original", GATE)
 GATE_EXPORT = "logic_fanout"
 
+# The Any/All Detector's kanim, as the artist exported it (files named logic_anyall_detector_*).
+DETECTOR = "anyall_detector"
+DETECTOR_ORIGINAL = os.path.join(ROOT, "anim-original", "any-all_detector")
+DETECTOR_EXPORT = "logic_anyall_detector"
+# The detector's modes and the glyph each shows on the screen: >=1 for Any, & for All.
+DETECTOR_GLYPHS = {"any": "greaterequal_one", "all": "ampersand"}
+# The building's orientations: k turns it 90 degrees clockwise k times (OrientVisualizer).
+ORIENTATIONS = range(4)
+
 # The artists' kanims: (name in assets, export folder, the export's file base name).
-EXPORTS = ((DIAG, DIAG_ORIGINAL, DIAG), (GATE, GATE_ORIGINAL, GATE_EXPORT))
+EXPORTS = ((DIAG, DIAG_ORIGINAL, DIAG), (GATE, GATE_ORIGINAL, GATE_EXPORT),
+           (DETECTOR, DETECTOR_ORIGINAL, DETECTOR_EXPORT))
 
 # Display colours: an amber LED display behind a dark warm window, unlit segments faintly visible.
 PANEL = (46, 40, 36, 255)
@@ -345,6 +367,65 @@ def build(out_root, game, new_name, game_name, box_symbol, face_colour, turn):
     print(f"{new_name}: display centred at ({gx:.1f}, {gy:.1f})")
 
 
+def sprite_centre(built, element):
+    """Where an anim element puts its sprite's centre: the frame's pivot through the element's
+    transform (the game takes the closest lower frame number when the exact one is missing)."""
+    symbol, index = element[0], element[1]
+    numbers = sorted(built[symbol])
+    lower = [n for n in numbers if n <= index]
+    px, py = built[symbol][max(lower) if lower else numbers[0]][:2]
+    a, b, c, d, tx, ty = element[8:14]
+    return a * px + c * py + tx, b * px + d * py + ty
+
+
+def turned_glyph(element, built, k):
+    """A copy of a glyph element turned counter-clockwise on screen by 90 degrees k times about
+    its sprite's centre, so that the building's own clockwise turn of 90 degrees k times leaves
+    it upright. Anim space has y growing downwards, so a counter-clockwise turn by t maps the
+    x axis to (cos t, -sin t) and the y axis to (sin t, cos t)."""
+    t = math.radians(90 * k)
+    cos, sin = round(math.cos(t)), round(math.sin(t))
+    a, b, c, d = element[8:12]
+    # R @ M, with M's columns (a, b) and (c, d), R = [[cos, sin], [-sin, cos]].
+    turned = [cos * a + sin * b, -sin * a + cos * b, cos * c + sin * d, -sin * c + cos * d]
+    cx, cy = sprite_centre(built, element)
+    out = list(element)
+    out[8:12] = turned
+    out[12:14] = [0.0, 0.0]
+    x, y = sprite_centre(built, out)
+    out[12:14] = [cx - x, cy - y]
+    return out
+
+
+def baked_detector_anims(anim, built):
+    """The Any/All Detector's anims: the artist's off, 0, 1, place and ui as they are, plus
+    {any,all}_{0,1}_r{0..3}, one per mode, output state and orientation. Each is the artist's 0
+    or 1 with the other mode's glyph dropped and the kept glyph turned to cancel the building's
+    rotation (turned_glyph), so the code only plays one anim by name and the texture stays as
+    the artist drew it."""
+    by_name = {a[0]: a for a in anim.anims}
+    hashes = list(anim.hashes)
+    anims = [list(a) for a in anim.anims]
+    for mode, glyph in DETECTOR_GLYPHS.items():
+        dropped = {sdbm(g) for m, g in DETECTOR_GLYPHS.items() if m != mode}
+        for state in ("0", "1"):
+            _, root, rate, frames = by_name[state]
+            for k in ORIENTATIONS:
+                baked = []
+                for x, y, w, h, elements in frames:
+                    kept = [turned_glyph(e, built, k) if e[0] == sdbm(glyph) else list(e)
+                            for e in elements if e[0] not in dropped]
+                    baked.append([x, y, w, h, kept])
+                anim_name = f"{mode}_{state}_r{k}"
+                anims.append([anim_name, sdbm(anim_name), rate, baked])
+                hashes.append((sdbm(anim_name), anim_name))
+    return anim._replace(anims=anims, hashes=hashes)
+
+
+# The detector-only steps build_export runs on an export's anims before it sets their bounds.
+REWORK = {DETECTOR: baked_detector_anims}
+
+
 def build_export(out_root, name, original, base):
     """An artist's kanim from anim-original as it is (texture copied byte for byte, so the
     sprites keep the export's own UVs), with each anim frame's bounds, which the export leaves
@@ -363,6 +444,8 @@ def build_export(out_root, name, original, base):
     built, _ = read_build(build_bytes)
     with open(os.path.join(original, base + "_anim.bytes"), "rb") as f:
         anim = read_anim_file(f.read())
+    if name in REWORK:
+        anim = REWORK[name](anim, built)
     for _, _, _, frames in anim.anims:
         for frame in frames:
             x1 = y1 = float("inf")
