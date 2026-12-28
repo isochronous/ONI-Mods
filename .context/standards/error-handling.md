@@ -162,10 +162,10 @@ A warning inside an update method fires thousands of times. Use a once-flag.
 
 ### Bitshifter specifics
 **Id:** blk-61aafbf82371  
+**Tags:** mod-compatibility, not-gate, transpiler, kanim-art  
 **Applies to:** `mods/bitshifter/**`  
-**Tags:** mod-compatibility, not-gate, transpiler, kanim-art
 
-- `BitshifterMod.WhyYield` returns the reason the mod steps aside (Digital CPU enabled by Workshop id or `staticID`, or a contested method already patched by another Harmony owner). `OnAllModsLoaded` logs `Disabled: <reason>` and skips `PatchAll`.
+- `BitshifterMod.WhyYield` returns the reason the mod steps aside (Digital CPU enabled by Workshop id or `staticID`, or a contested method already patched by another Harmony owner). `OnAllModsLoaded` logs `Reader and Writer left alone: <reason>` and skips `PatchAllUncategorized`; the toolkit patches, applied in `OnLoad`, stay.
 - `OverlayLabelGuard.Apply` runs even when the mod yields, and only when Better Automation Overlay is present (`AccessTools.TypeByName` returns null otherwise).
 - `LogicGate_UpdateState_Patch` expects exactly one four-bit mask; any other count logs a warning and leaves the NOT gate unchanged.
 - `Display.UseAnim` warns and keeps the vanilla art when its kanim is missing.

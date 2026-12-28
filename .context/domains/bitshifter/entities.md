@@ -14,15 +14,16 @@ witness_digest: sha256:321482cdfc3cd222a40af0cc5e98d15e1b9f90008499e163abb0d15a3
 **Id:** blk-88f758ea7235  
 **Tags:** bit-depth
 
-Bitshifter lets the Automation Ribbon Reader and Ribbon Writer select any of bits 1 to 31 instead of 1 to 4, and draws the selected bit on the buildings. It adds no buildings of its own: every entity below is a vanilla game class the mod patches, or a mod class that does the patching. Source is in `mods/bitshifter/src/Bitshifter/`.
+Bitshifter lets the Automation Ribbon Reader and Ribbon Writer select any of bits 1 to 31 instead of 1 to 4, and draws the selected bit on the buildings. It also adds a ribbon toolkit of its own: the Ribbon Diagnostic Panel and the Fan-out Gate (`mods/bitshifter/src/Bitshifter/Toolkit/`). Every other entity below is a vanilla game class the mod patches, or a mod class that does the patching. Source is in `mods/bitshifter/src/Bitshifter/`.
 
 ## Key Entities
 **Id:** blk-0fc6620ccba9
 
 ### BitshifterMod
 **Id:** blk-976bcafad5d2  
-**Tags:** mod-entry-point, mod-compatibility  
-**Description**: The `UserMod2` entry point. Applies the patches in `OnAllModsLoaded` (not `OnLoad`) so the compatibility check sees every other mod's patches, and stands down when another mod already widens the reader or writer.  
+**Tags:** mod-entry-point, mod-compatibility
+
+**Description**: The `UserMod2` entry point. Applies the toolkit's patches in `OnLoad` whatever other mods do, and the Reader and Writer patches in `OnAllModsLoaded` (not `OnLoad`) so the compatibility check sees every other mod's patches; it stands down from the Reader and Writer patches when another mod already widens the reader or writer.  
 **Location**: `mods/bitshifter/src/Bitshifter/Mod.cs`
 
 | Member | Type | Description |
@@ -31,7 +32,7 @@ Bitshifter lets the Automation Ribbon Reader and Ribbon Writer select any of bit
 | YieldToWorkshopIds / YieldToStaticIds | string[] | Digital CPU: Workshop 3244925649, staticID `OniSmallCpu` |
 | Contested | MethodBase[] | `GetBitDepth` and `OnSpawn` on `LogicRibbonReader` and `LogicRibbonWriter`; an existing Harmony owner on any of them makes the mod stand down |
 
-**Relationships**: calls `OverlayLabelGuard.Apply` first (always), then `WhyYield`; if that returns a reason it logs "Disabled: ..." and returns, otherwise `harmony.PatchAll` over the mod assembly.
+**Relationships**: `OnLoad` initialises PLib, registers `ModStrings` translations and applies the toolkit patch category (`Toolkit.PatchCategory`). `OnAllModsLoaded` calls `OverlayLabelGuard.Apply` first (always), then `WhyYield`; if that returns a reason it logs "Reader and Writer left alone: ..." and returns, otherwise it runs `harmony.PatchAllUncategorized` over the mod assembly.
 
 ### Reader and Writer bit depth
 **Id:** blk-d5c2d70c3f11  
@@ -83,16 +84,16 @@ Bitshifter lets the Automation Ribbon Reader and Ribbon Writer select any of bit
 - The reader and writer offer bits 1 to 31 and no more.
 - A reader set to a high bit outputs that bit on a 1-bit wire, or the value shifted down by that many bits on a ribbon; a writer shifts its input up by the selected bit. This is the game's own shifting; the mod changes no arithmetic.
 - The NOT gate inverts 31 bits. Other gates already work on every bit; Buffer and Filter output a single bit, as in the base game.
-- The mod stands down and logs the reason when Digital CPU is enabled, or when any other mod has Harmony-patched `GetBitDepth` or `OnSpawn` on the reader or writer by the time all mods have loaded.
+- The mod stands down from the Reader and Writer patches and logs the reason when Digital CPU is enabled, or when any other mod has Harmony-patched `GetBitDepth` or `OnSpawn` on the reader or writer by the time all mods have loaded. The toolkit buildings stay.
 - Removing the mod leaves a building set above bit 4 working; the vanilla side screen shows no selection for it until a bit is picked again.
-- No PLib, no options, no strings.
+- The mod uses PLib (`PUtil.InitLibrary` in `OnLoad`; the Ribbon Diagnostic Panel's side screen is built with `PeterHan.PLib.UI`) and registers its strings through `Translations.Register` with `ModStrings` (`.po` files in `src/Bitshifter/translations`). It has no options.
 - In the automation overlay the Fan-out Gate and the Ribbon Diagnostic Panel draw behind the logic wires, as vanilla gates do: their configs tag them `GameTags.OverlayBehindConduits` (vanilla `OverlayModes.Logic` puts that tag 0.2 behind the wire layer and `OverlayInFrontOfConduits` 0.2 in front). The Ribbon Reader and Writer keep the vanilla in-front tag. Better Automation Overlay changes none of this.
 
 ## Key Code Paths
 **Id:** blk-2fe104dbf053  
 **Tags:** mod-entry-point, side-screen, kanim-art, in-game-testing
 
-- **Startup and yield check**: `OnAllModsLoaded` runs the guard, `WhyYield`, then `PatchAll`; `BitshifterMod.Yielded` records the outcome; toolkit patches are applied by category in `OnLoad` whatever the yield — see `mods/bitshifter/src/Bitshifter/Mod.cs`
+- **Startup and yield check**: `OnAllModsLoaded` runs the guard, `WhyYield`, then `PatchAllUncategorized`; `BitshifterMod.Yielded` records the outcome; toolkit patches are applied by category in `OnLoad` whatever the yield — see `mods/bitshifter/src/Bitshifter/Mod.cs`
 - **Drawing the selected bit**: `UpdateVisuals` prefix, `Display.Update`, `SetDigit` — see `mods/bitshifter/src/Bitshifter/Patches.cs`
 - **Scrolling bit list**: `SetTarget` postfix, `WrapRows`, `UnwrapRows`, `FitUnderHeader` — see `mods/bitshifter/src/Bitshifter/SideScreen.cs`
 - **Ribbon toolkit**: buildings that stay available when Bitshifter yields, registered from the `Toolkit.Buildings` table (menu spot, tech) under the `BitshifterToolkit` patch category — see `mods/bitshifter/src/Bitshifter/Toolkit/`. The Ribbon Diagnostic Panel (`RibbonDiagnosticPanel*.cs`, PLib grid side screen) and the Fan-out Gate (`FanoutGate*.cs`: 1-bit input, ribbon output, sends a saved bit mask while the input is on; uses the vanilla bit selector with a multi-highlight `RefreshToggles` postfix and a gate-only scroll wrap that is removed again for other targets when the mod has yielded, `ToolkitPatches.cs`). The gate's art has one "active" lamp and no tints: it plays `off` with neither port wired, `on_1` while the input is on and `on_0` while it is off (`AnimOff`, `AnimInputOn`, `AnimInputOff`)

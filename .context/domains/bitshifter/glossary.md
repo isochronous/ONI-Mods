@@ -19,7 +19,7 @@ Terms used in the Bitshifter mod (`mods/bitshifter`). For the classes and patche
 | Abbreviation | Full Term | Context |
 |--------------|-----------|---------|
 | ONI | Oxygen Not Included | The game this mod is for |
-| kanim | Klei animation | The game's sprite-animation asset (`*_kanim`); the mod ships its own for the reader and writer |
+| kanim | Klei animation | The game's sprite-animation asset (`*_kanim`); the mod ships its own for the reader and writer, and for the toolkit's Ribbon Diagnostic Panel (`diagnostic_panel_kanim`) and Fan-out Gate (`fanout_gate_kanim`) |
 | ONICPU | Digital CPU (staticID `OniSmallCpu`, Workshop 3244925649) | A mod that already widens ribbons to 32 bits; Bitshifter yields to it |
 | BAO | Better Automation Overlay (Workshop 1878896484) | Mod whose overlay labels `OverlayLabelGuard` protects |
 

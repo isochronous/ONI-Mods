@@ -169,12 +169,12 @@ if (idx == ushort.MaxValue || idx >= elements.Count)
 
 ### Bitshifter specifics
 **Id:** blk-7a89bf1fb99c  
+**Tags:** mod-entry-point, harmony-patching, side-screen, kanim-art  
 **Applies to:** `mods/bitshifter/**`  
-**Tags:** mod-entry-point, harmony-patching, side-screen, kanim-art
 
-- Patches are applied from `OnAllModsLoaded` with `harmony.PatchAll(typeof(BitshifterMod).Assembly)`, not from `base.OnLoad`, so every other mod patches first. `OnLoad` only logs (`src/Bitshifter/Mod.cs`).
-- Patch classes are `internal static` and live in `src/Bitshifter/Patches.cs`; the drawing code they share is the internal static class `Display` in the same file.
-- Uses `ReferenceUnityUI` only: no PLib, no translations. The side screen is built by hand (`src/Bitshifter/SideScreen.cs`).
+- The Reader and Writer patches are applied from `OnAllModsLoaded` with `harmony.PatchAllUncategorized(typeof(BitshifterMod).Assembly)`, not from `base.OnLoad`, so every other mod patches first. `OnLoad` initialises PLib, registers translations, applies the toolkit patch category and logs the version (`src/Bitshifter/Mod.cs`).
+- Patch classes are `internal static`. The Reader, Writer, display and NOT gate patches live in `src/Bitshifter/Patches.cs`, with the drawing code they share in the internal static class `Display` in the same file; the scroll view patch is in `src/Bitshifter/SideScreen.cs` and the toolkit's patches in `src/Bitshifter/Toolkit/ToolkitPatches.cs`.
+- Uses PLib (`UsePLib`) and the translations kit (`UseTranslations`, strings in `src/Bitshifter/ModStrings.cs`) besides `ReferenceUnityUI`. The bit selector's scroll view is built by hand (`src/Bitshifter/SideScreen.cs`); the Ribbon Diagnostic Panel's side screen is built with PLib.
 - Art is in `src/Bitshifter/anim`; `tools/make_art.py` generates it.
 
 ### Corner Build Anything specifics
