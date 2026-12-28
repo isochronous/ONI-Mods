@@ -55,7 +55,9 @@
 - [x] In-game tests — unit 04: `Invoke-OniTests.ps1 -Mods Bitshifter -Filter "*Any/All?Detector*"`, "13 passed, 0 failed, 0 errors, 0 timeouts, 0 skipped; 59.2 s", Stock, TestRunner + Bitshifter only. Orientation screenshots (units/04-AnimPerOrientation-*.jpg) show ≥1 and & upright at all four turns: the inferred direction is right. Manager checked all_1 and SideScreens-all.
 - [x] Review unit 05 → units/05-review-report.md: ready, 0 critical / 0 moderate, 7 minor. m1 (mod.yaml "steps aside" reads as whole mod), m2 (README: copy settings for the detector; README compatibility had the same whole-mod claim), m7 (ko "임의" reads as random → "하나라도") fixed by the manager in f50abfc; translations checker ALL CHECKS PASSED (it also rewrote 5 other mods' .pot line endings, restored). m4 (no test on bit 31) → add with the post-ampersand test run. m3, m5, m6 not taken: m3/m5 are covered elsewhere (FanoutGate.YieldedWrapsGateOnly; CopySettings asserts the copied state), m6 is an optional refactor.
 - [x] Plainer ampersand (Jeremy 2026-12-28: 3GuB's & — Graystroke's own glyph — too stylized) — unit 06: 115e845, Roboto Bold & at 12 px stroke in 3GuB's flat green (137,252,76) / red (255,0,0), painted into the two ampersand cells by make_art's REPAINT table from `anim-original/any-all_detector/ampersand_replacement.png`; 0 pixels differ outside those cells; --check passes. Renders units/06-{candidates,chosen,orientations}.png (manager checked candidates and chosen).
-- [ ] Unit 07: add the bit-31 test (review m4) and re-run all detector tests after the swap (Jeremy's go stands) ← IN PROGRESS
+- [x] Unit 07: `AnyAllDetector.TopBit` (review m4), ced4bd4; re-run "Session done: 14 passed, 0 failed, 0 errors, 0 timeouts, 0 skipped; 60.2 s" (run-20261228-162622); new & upright at all four turns (units/07-AnimPerOrientation-*.jpg)
+- [ ] Unit 08: review of f50abfc, 115e845, ced4bd4 ← IN PROGRESS
+- [ ] Unit 09: store records for the detector ← IN PROGRESS
 - [ ] Review, retro, PR
 
 ## Open Questions / Blockers
