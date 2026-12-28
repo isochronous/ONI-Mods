@@ -76,6 +76,33 @@ namespace Bitshifter.Tests
 			t.Assert.Eq(1, rig.DetectorPart.OutputValue, "an unwatched bit on as well: still on");
 		}
 
+		[OniTest("Bitshifter: Any/All Detector honours bit 31, the top of the mask", Timeout = 90), Layer(1)]
+		public static IEnumerator TopBit(TestContext t)
+		{
+			const int top = 1 << 30;
+			DetectorRig rig = null;
+			yield return DetectorRig.Build(t, t.Rect(DetectorRig.Width, DetectorRig.Height), true, x => rig = x);
+			rig.DetectorPart.SetBits(top);
+			rig.DetectorPart.SetMode(Detector.Mode.All);
+			t.Assert.Eq(top, rig.DetectorPart.Bits, "bit 31 is picked, and kept");
+
+			rig.Feed(top);
+			yield return t.WaitGameSeconds(0.5);
+			t.Assert.Eq(Detector.Mode.All, rig.DetectorPart.CurrentMode, "All mode");
+			t.Assert.Eq(1, rig.DetectorPart.OutputValue, "All, only bit 31 picked, bit 31 on: on");
+			t.Assert.True(rig.AlarmInput > 0, "the alarm sees it");
+
+			rig.Feed(top - 1);
+			yield return t.WaitGameSeconds(0.5);
+			t.Assert.Eq(0, rig.DetectorPart.OutputValue, "every other bit on but bit 31 off: off");
+			t.Assert.Eq(0, rig.AlarmInput, "the alarm goes quiet");
+
+			rig.DetectorPart.SetMode(Detector.Mode.Any);
+			rig.Feed(top);
+			yield return t.WaitGameSeconds(0.5);
+			t.Assert.Eq(1, rig.DetectorPart.OutputValue, "Any, bit 31 on: on");
+		}
+
 		[OniTest("Bitshifter: Any/All Detector with no bits picked is on in All mode and off in Any mode", Timeout = 90), Layer(1)]
 		public static IEnumerator NoBitsPicked(TestContext t)
 		{
