@@ -50,11 +50,13 @@
 - [x] Investigate — units/01-explore-report.md (see handoff)
 - [x] Correct stale Bitshifter store records — unit 02 (bc96822) + manager ("Where things are", friction entry)
 - [x] Jeremy: unwired behaviour and glyph-rotation method (see ## Decisions)
-- [ ] Implement the detector (code, art build, strings and translations, docs, tests written) — unit 03 ← IN PROGRESS
-- [ ] In-game tests (ask Jeremy before taking the desktop)
+- [x] Implement the detector — unit 03: d0a2674 (art build, 16 baked anims, texture byte-identical), 1880aa5 (building, PLib mode screen with the game's pink/blue button styles, `IPickedBits` shared by gate and detector), 848bbe8 (11 tests in AnyAllDetector.cs + 2 in OverlayLayer.cs, built not run), cfdc645 (README, CHANGELOG, Workshop, mod.yaml), abf19cd (report, renders). Manager re-checked: `make_art.py --check` "the committed kanims match a fresh build"; mod build 0 errors; tree clean. Renders (units/03-render-sheet.png) read upright at all four turns under the inferred direction.
+- [ ] In-game tests: `pwsh common/tools/TestRunner/Invoke-OniTests.ps1 -Mods Bitshifter -Filter "*Any/All?Detector*"` (or `*AnyAll*`) ← WAITING for Jeremy's go
 - [ ] Review, retro, PR
 
 ## Open Questions / Blockers
+- Pre-existing, found by unit 03, asked of Jeremy: Workshop description has no translations line; its Compatibility paragraph says the whole mod stands down (only the Reader/Writer patches do; the toolkit stays); README install link points at github.com/isochronous/bitshifter.
+- Store records to update at close (unit 03 report): entities Key Code Paths (detector, IPickedBits), art build (16 baked anims), business rules (overlay tag, unwired rule, All with no bits on); naming blk-3e9cd9430502 (`anyall_detector_kanim`); code-style blk-7a89bf1fb99c (the detector's PLib screen); overview toolkit list.
 
 ## Constraints
 - New art from the artist goes in `anim-original/` and is rebuilt by `make_art.py`; never edit `anim/assets` by hand.
