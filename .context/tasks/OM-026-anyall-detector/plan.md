@@ -54,6 +54,8 @@
 - [x] Workshop compatibility + translations lines, README release link (Jeremy: yes) — e6ddec5 (manager)
 - [x] In-game tests — unit 04: `Invoke-OniTests.ps1 -Mods Bitshifter -Filter "*Any/All?Detector*"`, "13 passed, 0 failed, 0 errors, 0 timeouts, 0 skipped; 59.2 s", Stock, TestRunner + Bitshifter only. Orientation screenshots (units/04-AnimPerOrientation-*.jpg) show ≥1 and & upright at all four turns: the inferred direction is right. Manager checked all_1 and SideScreens-all.
 - [ ] Review unit 05 over main..HEAD ← IN PROGRESS
+- [ ] Plainer ampersand (Jeremy 2026-12-28: 3GuB's & is too stylized to read out of context; "you can handle swapping an ampersand") — unit 06: make_art paints a ≥1-matched & into the ampersand's texture cells (the one deliberate exception to byte-identical), source PNG kept under anim-original ← IN PROGRESS
+- [ ] Re-run the orientation/anim tests after the swap (Jeremy's go for this task's runs stands)
 - [ ] Review, retro, PR
 
 ## Open Questions / Blockers
