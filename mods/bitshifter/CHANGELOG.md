@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Any/All Detector: watches the bits picked in its side screen on a ribbon and sends a Green Signal while any of them is on, or all of them. Art by 3GuB.
+
 ## 1.4.0 - 2026-12-22
 
 - Fan-out Gate: while its input is on, sends the bits picked in its side screen on a ribbon.
