@@ -160,7 +160,7 @@ msgstr "<link=\"ANYALLDETECTOR\">하나라도/전체 감지기</link>"
 #. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE
 msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE"
 msgid "Sends a <b><style=\"logic_on\">Green Signal</style></b> while any chosen bit (Any) or every chosen bit (All) carries a <b><style=\"logic_on\">Green Signal</style></b>"
-msgstr "고른 비트 중 하나라도(하나라도) 또는 모두(전체) <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다"
+msgstr "하나라도 모드에서는 고른 비트 중 하나라도, 전체 모드에서는 모두 <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다"
 
 #. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE
 msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE"
