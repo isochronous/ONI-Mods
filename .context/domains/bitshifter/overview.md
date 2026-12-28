@@ -21,8 +21,8 @@ Bitshifter is an Oxygen Not Included mod that lets the Automation Ribbon Reader 
 Top-level folders and key files:
 
 - `src/Bitshifter/`: the mod. `Mod.cs` (entry point and compatibility checks), `Patches.cs` (bit depth, building defs, visuals, display and NOT gate patches), `SideScreen.cs` (the 31-bit selector), `OverlayLabelGuard.cs` (keeps Better Automation Overlay labels working), `ModStrings.cs` (the strings tree), `translations/` (`Bitshifter.pot` and the `ko`, `ru`, `zh` `.po` files), `anim/` (the built kanims), `mod.yaml`, `mod_info.yaml`.
-- `src/Bitshifter/Toolkit/`: the ribbon toolkit buildings that stay available when the mod yields. `Toolkit.cs` (the building table: menu spot, tech), `ToolkitPatches.cs` (registration and the shared bit-selector patches), `FanoutGate.cs` and `FanoutGateConfig.cs`, `RibbonDiagnosticPanel.cs`, `RibbonDiagnosticPanelConfig.cs` and `RibbonDiagnosticPanelSideScreen.cs`.
-- `src/Bitshifter.Tests/`: in-game tests for compatibility, the diagnostic panel and its look, the fan-out gate, gates, overlay layer, readout, settings, side screen and signals; rigs in `Rig.cs`.
+- `src/Bitshifter/Toolkit/`: the ribbon toolkit buildings that stay available when the mod yields. `Toolkit.cs` (the building table: menu spot, tech), `ToolkitPatches.cs` (registration and the shared bit-selector patches), `IPickedBits.cs` (the interface those patches key on), `FanoutGate.cs` and `FanoutGateConfig.cs`, `AnyAllDetector.cs`, `AnyAllDetectorConfig.cs` and `AnyAllDetectorSideScreen.cs`, `RibbonDiagnosticPanel.cs`, `RibbonDiagnosticPanelConfig.cs` and `RibbonDiagnosticPanelSideScreen.cs`.
+- `src/Bitshifter.Tests/`: in-game tests for compatibility, the diagnostic panel and its look, the fan-out gate, the any/all detector, gates, overlay layer, readout, settings, side screen and signals; rigs in `Rig.cs`.
 - `anim-original/`: the artist's exports for the toolkit buildings, one folder per building.
 - `tools/make_art.py`: builds the reader and writer kanims from the game's own and the toolkit kanims from `anim-original/`.
 - `README.md`: what the mod does, compatibility, installing and how it works.
