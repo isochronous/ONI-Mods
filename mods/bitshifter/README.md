@@ -28,7 +28,7 @@ So whichever mod widens the reader and writer, this one yields to it rather than
 
 As a local mod:
 
-1. Download `Bitshifter-<version>.zip` from the [latest release](https://github.com/isochronous/bitshifter/releases/latest).
+1. Download `Bitshifter-<version>.zip` from the [latest Bitshifter release](https://github.com/isochronous/ONI-Mods/releases?q=bitshifter).
 2. Extract it into a new folder named `Bitshifter` inside the game's local mods folder, so that `mod.yaml` ends up directly inside it (create `local` if it does not exist):
    - Windows: `Documents\Klei\OxygenNotIncluded\mods\local\Bitshifter`
    - Linux: `~/.config/unity3d/Klei/Oxygen Not Included/mods/local/Bitshifter`
