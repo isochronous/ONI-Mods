@@ -44,7 +44,13 @@ and its frame bounds are computed as the panel's.
 
 The Any/All Detector's kanim (anyall_detector, by 3GuB) is read the same way from
 anim-original/any-all_detector (files logic_anyall_detector_*) and written to
-src/Bitshifter/anim/assets/anyall_detector, texture copied as it is. The artist's off, 0
+src/Bitshifter/anim/assets/anyall_detector. Its texture is the export's with one change: the
+ampersand's two cells are repainted with a plainer ampersand, ours, from
+anim-original/any-all_detector/ampersand_replacement.png (an 88x88 white glyph whose alpha is
+the ink, 176 anim units at the texture's 0.5 pixels per unit, drawn from Roboto Bold with a
+12 pixel stroke). Each cell keeps its rect, so every UV stays; the glyph is cropped to the cell
+from its centre and takes the colour of the artist's glyph in that cell (green, red). Every
+other pixel stays as exported. The artist's off, 0
 (output off), 1 (output on), place and ui stay, and 16 anims are added before the bounds are
 set: {any,all}_{0,1}_r{0..3}, one per mode, output state and orientation. Each is the artist's
 0 or 1 with the other mode's glyph dropped (any shows greaterequal_one, all shows ampersand) and
@@ -88,6 +94,8 @@ DETECTOR_ORIGINAL = os.path.join(ROOT, "anim-original", "any-all_detector")
 DETECTOR_EXPORT = "logic_anyall_detector"
 # The detector's modes and the glyph each shows on the screen: >=1 for Any, & for All.
 DETECTOR_GLYPHS = {"any": "greaterequal_one", "all": "ampersand"}
+# Glyphs of ours painted over an export's cells: {kanim: {symbol: source PNG}}.
+REPAINT = {DETECTOR: {"ampersand": os.path.join(DETECTOR_ORIGINAL, "ampersand_replacement.png")}}
 # The building's orientations: k turns it 90 degrees clockwise k times (OrientVisualizer).
 ORIENTATIONS = range(4)
 
@@ -401,8 +409,8 @@ def baked_detector_anims(anim, built):
     """The Any/All Detector's anims: the artist's off, 0, 1, place and ui as they are, plus
     {any,all}_{0,1}_r{0..3}, one per mode, output state and orientation. Each is the artist's 0
     or 1 with the other mode's glyph dropped and the kept glyph turned to cancel the building's
-    rotation (turned_glyph), so the code only plays one anim by name and the texture stays as
-    the artist drew it."""
+    rotation (turned_glyph), so the code only plays one anim by name and every cell keeps
+    its place in the texture."""
     by_name = {a[0]: a for a in anim.anims}
     hashes = list(anim.hashes)
     anims = [list(a) for a in anim.anims]
@@ -426,16 +434,47 @@ def baked_detector_anims(anim, built):
 REWORK = {DETECTOR: baked_detector_anims}
 
 
+def repainted(texture, build_bytes, glyphs):
+    """The texture with each named symbol's cells cleared and painted with a glyph of ours
+    (symbol: path of a white PNG whose alpha is the ink, at the cells' full symbol size), in the
+    colour of the most common opaque pixel of the artist's glyph in that cell. A cell the export
+    trimmed gets the glyph cropped from its centre, as the export trims."""
+    image = Image.open(texture).convert("RGBA")
+    tw, th = image.size
+    pixels = np.array(image)
+    raw = read_build_file(build_bytes)
+    names = dict(raw.hashes)
+    for symbol_hash, _, _, _, frames in raw.symbols:
+        if names.get(symbol_hash) not in glyphs:
+            continue
+        ink = np.array(Image.open(glyphs[names[symbol_hash]]).convert("RGBA"))[:, :, 3]
+        for frame in frames:
+            u1, v1, u2, v2 = frame[7:11]
+            x1, y1, x2, y2 = round(u1 * tw), round(v1 * th), round(u2 * tw), round(v2 * th)
+            cell = pixels[y1:y2, x1:x2]
+            opaque = cell[cell[:, :, 3] == 255][:, :3]
+            colours, counts = np.unique(opaque, axis=0, return_counts=True)
+            ox, oy = (ink.shape[1] - (x2 - x1)) // 2, (ink.shape[0] - (y2 - y1)) // 2
+            cell[:, :, :3] = colours[counts.argmax()]
+            cell[:, :, 3] = ink[oy:oy + y2 - y1, ox:ox + x2 - x1]
+    return Image.fromarray(pixels)
+
+
 def build_export(out_root, name, original, base):
     """An artist's kanim from anim-original as it is (texture copied byte for byte, so the
-    sprites keep the export's own UVs), with each anim frame's bounds, which the export leaves
-    NaN, set to the box around its sprites. The files are named after the kanim; the build file
-    is copied as it is when its name already matches, else written back with the name changed."""
+    sprites keep the export's own UVs, unless REPAINT paints glyphs of ours over some cells),
+    with each anim frame's bounds, which the export leaves NaN, set to the box around its
+    sprites. The files are named after the kanim; the build file is copied as it is when its
+    name already matches, else written back with the name changed."""
     folder = os.path.join(out_root, name)
     os.makedirs(folder, exist_ok=True)
-    shutil.copyfile(os.path.join(original, base + "_0.png"), os.path.join(folder, name + "_0.png"))
+    texture = os.path.join(original, base + "_0.png")
     with open(os.path.join(original, base + "_build.bytes"), "rb") as f:
         build_bytes = f.read()
+    if name in REPAINT:
+        repainted(texture, build_bytes, REPAINT[name]).save(os.path.join(folder, name + "_0.png"))
+    else:
+        shutil.copyfile(texture, os.path.join(folder, name + "_0.png"))
     raw = read_build_file(build_bytes)
     if raw.name != name:
         build_bytes = write_build_file(raw._replace(name=name))
