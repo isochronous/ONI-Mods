@@ -51,7 +51,9 @@
 - [x] Correct stale Bitshifter store records — unit 02 (bc96822) + manager ("Where things are", friction entry)
 - [x] Jeremy: unwired behaviour and glyph-rotation method (see ## Decisions)
 - [x] Implement the detector — unit 03: d0a2674 (art build, 16 baked anims, texture byte-identical), 1880aa5 (building, PLib mode screen with the game's pink/blue button styles, `IPickedBits` shared by gate and detector), 848bbe8 (11 tests in AnyAllDetector.cs + 2 in OverlayLayer.cs, built not run), cfdc645 (README, CHANGELOG, Workshop, mod.yaml), abf19cd (report, renders). Manager re-checked: `make_art.py --check` "the committed kanims match a fresh build"; mod build 0 errors; tree clean. Renders (units/03-render-sheet.png) read upright at all four turns under the inferred direction.
-- [ ] In-game tests: `pwsh common/tools/TestRunner/Invoke-OniTests.ps1 -Mods Bitshifter -Filter "*Any/All?Detector*"` (or `*AnyAll*`) ← WAITING for Jeremy's go
+- [x] Workshop compatibility + translations lines, README release link (Jeremy: yes) — e6ddec5 (manager)
+- [x] In-game tests — unit 04: `Invoke-OniTests.ps1 -Mods Bitshifter -Filter "*Any/All?Detector*"`, "13 passed, 0 failed, 0 errors, 0 timeouts, 0 skipped; 59.2 s", Stock, TestRunner + Bitshifter only. Orientation screenshots (units/04-AnimPerOrientation-*.jpg) show ≥1 and & upright at all four turns: the inferred direction is right. Manager checked all_1 and SideScreens-all.
+- [ ] Review unit 05 over main..HEAD ← IN PROGRESS
 - [ ] Review, retro, PR
 
 ## Open Questions / Blockers
