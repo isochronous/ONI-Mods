@@ -5,10 +5,10 @@
 
 ## Phase State
 - **Phase plan**: investigation → implementation → testing → completion
-- **Completed**: investigation
-- **Current**: implementation   (status: in-progress)
-- **Next**: testing
-- **Loaded skill**: task-plan-phase-implementation
+- **Completed**: investigation, implementation, testing, completion
+- **Current**: completion   (status: done)
+- **Next**: none
+- **Loaded skill**: task-plan-phase-completion
 - **Branch**: OM-026-anyall-detector
 - **Attempts (current phase)**: 1
 
@@ -46,6 +46,22 @@
 **Key files delta**: see ## Key Files.
 **What the next phase needs**: one implement unit following report §9 with the decisions above. It builds and runs `make_art.py --check` and the translations checker, writes the tests but does not run them (in-game runs need Jeremy's go).
 
+### Handoff: implementation → testing
+**Sub-agent outputs**: unit 03 (detector, art build, strings, docs, tests: d0a2674, 1880aa5, 848bbe8, cfdc645), unit 06 (plainer ampersand via REPAINT: 115e845); manager: e6ddec5, f50abfc, 9acaefd.
+**Reviewer findings**: unit 05 ready (7 minor, 4 fixed); unit 08 ready (2 minor, 1 fixed).
+**Verification evidence**: mod build 0 errors; `make_art.py --check` "the committed kanims match a fresh build"; `translations.py bitshifter` ko/ru/zh 50/50, ALL CHECKS PASSED.
+**What the next phase needs**: run the detector's in-game tests.
+
+### Handoff: testing → completion
+**Verification evidence**: unit 04 "13 passed, 0 failed … 59.2 s"; unit 07 (after the ampersand and TopBit) "Session done: 14 passed, 0 failed, 0 errors, 0 timeouts, 0 skipped; 60.2 s real time"; orientation screenshots upright at all four turns (units/07-AnimPerOrientation-*.jpg).
+**What the next phase needs**: store records, retro, PR.
+
+### Handoff: completion
+**Reviewer findings**: see ## Review Checkpoint.
+**Verification evidence**: `ks check --store . --strict` exit 0 after the retro and store writes.
+**Retro** (landed): Avoid — proposing an art technique before measuring the export and checking what the kanim runtime can select; running translations.py without a mod name. Repeat — baked anims that turn a glyph against the building's rotation; REPAINT for a single glyph; asking edge-case semantics before implementing. Updated — Bitshifter entities/overview/glossary, naming and code-style blocks, friction entry.
+**Follow-ups**: other mods' README release links point at archived per-mod repos (told Jeremy, not in scope). Release of Bitshifter with the detector is Jeremy's call (release-mods skill).
+
 ## Progress
 - [x] Investigate — units/01-explore-report.md (see handoff)
 - [x] Correct stale Bitshifter store records — unit 02 (bc96822) + manager ("Where things are", friction entry)
@@ -56,13 +72,16 @@
 - [x] Review unit 05 → units/05-review-report.md: ready, 0 critical / 0 moderate, 7 minor. m1 (mod.yaml "steps aside" reads as whole mod), m2 (README: copy settings for the detector; README compatibility had the same whole-mod claim), m7 (ko "임의" reads as random → "하나라도") fixed by the manager in f50abfc; translations checker ALL CHECKS PASSED (it also rewrote 5 other mods' .pot line endings, restored). m4 (no test on bit 31) → add with the post-ampersand test run. m3, m5, m6 not taken: m3/m5 are covered elsewhere (FanoutGate.YieldedWrapsGateOnly; CopySettings asserts the copied state), m6 is an optional refactor.
 - [x] Plainer ampersand (Jeremy 2026-12-28: 3GuB's & — Graystroke's own glyph — too stylized) — unit 06: 115e845, Roboto Bold & at 12 px stroke in 3GuB's flat green (137,252,76) / red (255,0,0), painted into the two ampersand cells by make_art's REPAINT table from `anim-original/any-all_detector/ampersand_replacement.png`; 0 pixels differ outside those cells; --check passes. Renders units/06-{candidates,chosen,orientations}.png (manager checked candidates and chosen).
 - [x] Unit 07: `AnyAllDetector.TopBit` (review m4), ced4bd4; re-run "Session done: 14 passed, 0 failed, 0 errors, 0 timeouts, 0 skipped; 60.2 s" (run-20261228-162622); new & upright at all four turns (units/07-AnimPerOrientation-*.jpg)
-- [ ] Unit 08: review of f50abfc, 115e845, ced4bd4 ← IN PROGRESS
-- [ ] Unit 09: store records for the detector ← IN PROGRESS
-- [ ] Review, retro, PR
+- [x] Unit 08: review of f50abfc, 115e845, ced4bd4 → ready; make_art --check passes, 0 pixels outside the ampersand cells; minor: ko tooltip doubled "하나라도" (fixed by the manager, 9acaefd; checker ALL CHECKS PASSED), TopBit lacks Any-with-bit-31-off (not taken: All-mode case already fails if bit 31 is masked out)
+- [x] Unit 09: store records for the detector — ecfedd0 (entities, overview, glossary, naming and code-style Bitshifter blocks); check 0 block
+- [x] Retro (retrospectives/icon.md "OM-026: Bitshifter Any/All Detector"), PR
+
+## Review Checkpoint
+- Unit 05 reviewed main..635f9df (ready, 7 minor; m1/m2/m4/m7 fixed). Unit 08 reviewed everything after it that touched code or art (f50abfc, 115e845, ced4bd4: ready). After unit 08 only 9acaefd (one Korean string, checker passes) and store/task files changed.
 
 ## Open Questions / Blockers
-- Pre-existing, found by unit 03, asked of Jeremy: Workshop description has no translations line; its Compatibility paragraph says the whole mod stands down (only the Reader/Writer patches do; the toolkit stays); README install link points at github.com/isochronous/bitshifter.
-- Store records to update at close (unit 03 report): entities Key Code Paths (detector, IPickedBits), art build (16 baked anims), business rules (overlay tag, unwired rule, All with no bits on); naming blk-3e9cd9430502 (`anyall_detector_kanim`); code-style blk-7a89bf1fb99c (the detector's PLib screen); overview toolkit list.
+- RESOLVED (e6ddec5): Workshop translations line, Compatibility paragraph, README release link. Every other mod's README still links its archived per-mod repo's releases/latest (outside this task; told Jeremy).
+- RESOLVED (ecfedd0): store records for the detector.
 
 ## Constraints
 - New art from the artist goes in `anim-original/` and is rebuilt by `make_art.py`; never edit `anim/assets` by hand.
