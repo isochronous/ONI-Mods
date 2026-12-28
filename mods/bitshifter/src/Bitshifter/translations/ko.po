@@ -7,6 +7,36 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL"
+msgid "All"
+msgstr "전체"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL_TOOLTIP
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL_TOOLTIP"
+msgid "Send a <b><style=\"logic_on\">Green Signal</style></b> while every chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>, and always when no bits are chosen"
+msgstr "고른 비트가 모두 <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안, 그리고 고른 비트가 없을 때는 항상 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY"
+msgid "Any"
+msgstr "임의"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY_TOOLTIP
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY_TOOLTIP"
+msgid "Send a <b><style=\"logic_on\">Green Signal</style></b> while at least one chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>"
+msgstr "고른 비트 중 하나라도 <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.MODE_TITLE
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.MODE_TITLE"
+msgid "Detect"
+msgstr "감지 방식"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.SIDE_SCREEN_TITLE
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.SIDE_SCREEN_TITLE"
+msgid "Bits to watch"
+msgstr "감시할 비트"
+
 #. STRINGS.BITSHIFTER.DIAGNOSTICPANEL.ALL_OFF
 msgctxt "STRINGS.BITSHIFTER.DIAGNOSTICPANEL.ALL_OFF"
 msgid "All off"
@@ -91,6 +121,51 @@ msgstr "사이드 화면에서 켠 비트입니다. 출력은 이 비트들과 �
 msgctxt "STRINGS.BITSHIFTER.FANOUTGATE.SIDE_SCREEN_TITLE"
 msgid "Bits to send"
 msgstr "보낼 비트"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.DESC"
+msgid "One wire can tell whether a group of bits on a ribbon is on."
+msgstr "전선 하나로 리본의 비트 묶음이 켜져 있는지 알 수 있습니다."
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.EFFECT"
+msgid "Watches the bits chosen in its side screen on an <link=\"LOGICRIBBON\">Automation Ribbon</link>.\n\nIn Any mode it sends a <b><style=\"logic_on\">Green Signal</style></b> while at least one chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>. In All mode it sends a <b><style=\"logic_on\">Green Signal</style></b> while every chosen bit does. Otherwise it sends a <b><style=\"logic_off\">Red Signal</style></b>."
+msgstr "사이드 화면에서 고른 <link=\"LOGICRIBBON\">자동화 리본</link>의 비트를 감시합니다.\n\n임의 모드에서는 고른 비트 중 하나라도 <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다. 전체 모드에서는 고른 비트가 모두 <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다. 그 외에는 <b><style=\"logic_off\">적색 신호</style></b>를 보냅니다."
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT"
+msgid "Ribbon Input"
+msgstr "리본 입력"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_ACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_ACTIVE"
+msgid "Reads the chosen bits of an <link=\"LOGICRIBBON\">Automation Ribbon</link>"
+msgstr "<link=\"LOGICRIBBON\">자동화 리본</link>에서 고른 비트를 읽습니다"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_INACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_INACTIVE"
+msgid "While this port is unwired, the output sends a <b><style=\"logic_off\">Red Signal</style></b>"
+msgstr "이 포트가 연결되지 않은 동안에는 출력이 <b><style=\"logic_off\">적색 신호</style></b>를 보냅니다"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_OUTPUT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_OUTPUT"
+msgid "Output"
+msgstr "출력"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.NAME"
+msgid "<link=\"ANYALLDETECTOR\">Any/All Detector</link>"
+msgstr "<link=\"ANYALLDETECTOR\">임의/전체 감지기</link>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE"
+msgid "Sends a <b><style=\"logic_on\">Green Signal</style></b> while any chosen bit (Any) or every chosen bit (All) carries a <b><style=\"logic_on\">Green Signal</style></b>"
+msgstr "고른 비트 중 하나라도(임의) 또는 모두(전체) <b><style=\"logic_on\">녹색 신호</style></b>를 전달하는 동안 <b><style=\"logic_on\">녹색 신호</style></b>를 보냅니다"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE"
+msgid "Otherwise, sends a <b><style=\"logic_off\">Red Signal</style></b>"
+msgstr "그 외에는 <b><style=\"logic_off\">적색 신호</style></b>를 보냅니다"
 
 #. STRINGS.BUILDINGS.PREFABS.FANOUTGATE.DESC
 msgctxt "STRINGS.BUILDINGS.PREFABS.FANOUTGATE.DESC"

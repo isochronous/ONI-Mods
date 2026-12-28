@@ -7,6 +7,36 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL"
+msgid "All"
+msgstr "Все"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL_TOOLTIP
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ALL_TOOLTIP"
+msgid "Send a <b><style=\"logic_on\">Green Signal</style></b> while every chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>, and always when no bits are chosen"
+msgstr "Подавать <b><style=\"logic_on\">Зеленый сигнал</style></b>, пока каждый выбранный бит несёт <b><style=\"logic_on\">Зеленый сигнал</style></b>, и всегда, когда не выбрано ни одного бита"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY"
+msgid "Any"
+msgstr "Любой"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY_TOOLTIP
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.ANY_TOOLTIP"
+msgid "Send a <b><style=\"logic_on\">Green Signal</style></b> while at least one chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>"
+msgstr "Подавать <b><style=\"logic_on\">Зеленый сигнал</style></b>, пока хотя бы один выбранный бит несёт <b><style=\"logic_on\">Зеленый сигнал</style></b>"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.MODE_TITLE
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.MODE_TITLE"
+msgid "Detect"
+msgstr "Обнаруживать"
+
+#. STRINGS.BITSHIFTER.ANYALLDETECTOR.SIDE_SCREEN_TITLE
+msgctxt "STRINGS.BITSHIFTER.ANYALLDETECTOR.SIDE_SCREEN_TITLE"
+msgid "Bits to watch"
+msgstr "Отслеживаемые биты"
+
 #. STRINGS.BITSHIFTER.DIAGNOSTICPANEL.ALL_OFF
 msgctxt "STRINGS.BITSHIFTER.DIAGNOSTICPANEL.ALL_OFF"
 msgid "All off"
@@ -91,6 +121,51 @@ msgstr "Биты, включённые на боковой панели. Вых�
 msgctxt "STRINGS.BITSHIFTER.FANOUTGATE.SIDE_SCREEN_TITLE"
 msgid "Bits to send"
 msgstr "Биты для отправки"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.DESC"
+msgid "One wire can tell whether a group of bits on a ribbon is on."
+msgstr "Один провод может сообщить, включена ли группа битов ленты."
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.EFFECT"
+msgid "Watches the bits chosen in its side screen on an <link=\"LOGICRIBBON\">Automation Ribbon</link>.\n\nIn Any mode it sends a <b><style=\"logic_on\">Green Signal</style></b> while at least one chosen bit carries a <b><style=\"logic_on\">Green Signal</style></b>. In All mode it sends a <b><style=\"logic_on\">Green Signal</style></b> while every chosen bit does. Otherwise it sends a <b><style=\"logic_off\">Red Signal</style></b>."
+msgstr "Следит за битами <link=\"LOGICRIBBON\">автоматической ленты</link>, выбранными на боковой панели.\n\nВ режиме «Любой» подаёт <b><style=\"logic_on\">Зеленый сигнал</style></b>, пока хотя бы один выбранный бит несёт <b><style=\"logic_on\">Зеленый сигнал</style></b>. В режиме «Все» подаёт <b><style=\"logic_on\">Зеленый сигнал</style></b>, пока его несёт каждый выбранный бит. Иначе подаёт <b><style=\"logic_off\">Красный сигнал</style></b>."
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT"
+msgid "Ribbon Input"
+msgstr "Вход ленты"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_ACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_ACTIVE"
+msgid "Reads the chosen bits of an <link=\"LOGICRIBBON\">Automation Ribbon</link>"
+msgstr "Читает выбранные биты <link=\"LOGICRIBBON\">автоматической ленты</link>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_INACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_INACTIVE"
+msgid "While this port is unwired, the output sends a <b><style=\"logic_off\">Red Signal</style></b>"
+msgstr "Пока этот порт не подключён, выход подаёт <b><style=\"logic_off\">Красный сигнал</style></b>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_OUTPUT
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.LOGIC_PORT_OUTPUT"
+msgid "Output"
+msgstr "Выход"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.NAME"
+msgid "<link=\"ANYALLDETECTOR\">Any/All Detector</link>"
+msgstr "<link=\"ANYALLDETECTOR\">Детектор «Любой/Все»</link>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_ACTIVE"
+msgid "Sends a <b><style=\"logic_on\">Green Signal</style></b> while any chosen bit (Any) or every chosen bit (All) carries a <b><style=\"logic_on\">Green Signal</style></b>"
+msgstr "Подаёт <b><style=\"logic_on\">Зеленый сигнал</style></b>, пока любой выбранный бит («Любой») или каждый выбранный бит («Все») несёт <b><style=\"logic_on\">Зеленый сигнал</style></b>"
+
+#. STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE
+msgctxt "STRINGS.BUILDINGS.PREFABS.ANYALLDETECTOR.OUTPUT_PORT_INACTIVE"
+msgid "Otherwise, sends a <b><style=\"logic_off\">Red Signal</style></b>"
+msgstr "Иначе подаёт <b><style=\"logic_off\">Красный сигнал</style></b>"
 
 #. STRINGS.BUILDINGS.PREFABS.FANOUTGATE.DESC
 msgctxt "STRINGS.BUILDINGS.PREFABS.FANOUTGATE.DESC"

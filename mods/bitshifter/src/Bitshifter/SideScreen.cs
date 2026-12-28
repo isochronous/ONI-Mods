@@ -15,7 +15,7 @@ namespace Bitshifter
 	/// This patch wraps the screen for every target, and stands down with the Reader and Writer
 	/// patches when the mod yields to another mod. Then
 	/// ToolkitPatches.LogicBitSelectorSideScreen_SetTarget_GatePatch wraps it
-	/// (<see cref="WrapRows"/>) only while a Fan-out Gate is shown and unwraps it
+	/// (<see cref="WrapRows"/>) only while a Fan-out Gate or an Any/All Detector is shown and unwraps it
 	/// (<see cref="UnwrapRows"/>) for any other target, so the other mod's Reader and Writer get
 	/// the screen as it would be without Bitshifter.
 	/// </summary>

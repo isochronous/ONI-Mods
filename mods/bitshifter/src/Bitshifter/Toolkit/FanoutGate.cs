@@ -20,7 +20,7 @@ namespace Bitshifter
 	/// Ribbon Diagnostic Panel does.
 	/// </summary>
 	[SerializationConfig(MemberSerialization.OptIn)]
-	public sealed class FanoutGate : KMonoBehaviour, ILogicRibbonBitSelector, IRender200ms
+	public sealed class FanoutGate : KMonoBehaviour, ILogicRibbonBitSelector, IRender200ms, IPickedBits
 	{
 		public static readonly HashedString InputPort = new HashedString("FanoutGateInput");
 		public static readonly HashedString OutputPort = new HashedString("FanoutGateOutput");
