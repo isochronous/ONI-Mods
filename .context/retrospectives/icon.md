@@ -4,6 +4,14 @@ Newest first. Each entry is a `### ` block naming the task it came from, appende
 path — `learned:` on the change-set that produced the lesson, never a closing ceremony.
 
 
+### OM-027: 3GuB's updated Any/All Detector art
+**Id:** blk-9576fbafce94
+
+- **Avoid**: Nothing went wrong. One near miss: the artist's update changed the glyphs' size and scale (176x176 at 0.55 to 96x96 / 80x96 at 1.0), and a baked-anim step with a hard-coded scale would have drawn them wrong. Check `kanim.py list` and `dump` on every new export before rebuilding, and keep build steps reading each element's own matrix and pivot.
+- **Repeat**: `turned_glyph` took the matrix and sprite centre from the element itself, so the new glyph geometry needed no code change. Rendering all 16 anims turned as the game turns the building (a 4x4 sheet) checked the rebuild without taking Jeremy's desktop.
+- **Updated**: domains/bitshifter/entities.md Key Code Paths (no REPAINT; every export's texture copied byte for byte).
+
+
 ### OM-026: Bitshifter Any/All Detector
 **Id:** blk-7341fc4db177
 
@@ -74,11 +82,3 @@ path — `learned:` on the change-set that produced the lesson, never a closing 
 - **Avoid**: Passing the /release-mods argument (comma-separated) straight to release_mods.py: it was read as one folder and refused as "not a mod repo". And reading a Workshop k_EResultNotLoggedOn as a sign-in problem: Steam was signed in but its client was disconnected (connection_log "Logged Off"); it only needed to go online.
 - **Repeat**: For state carried by an object the game does not save (Jumper Bridges' BridgeEndNode), save it on the owning building ([Serialize] fields filled in [OnSerializing]) and hand it back when the node is recreated; prove it with TestKit SaveFile.Capture/Restore of both bridges rather than a whole-colony save. Retrying only the Workshop and Discord steps with a script that imports release.py kept the change note and description check identical to a full release.
 - **Updated**: workflows/ci-cd.md (5. Release: names as separate arguments, unpublished/retired markers; Retry a Workshop update: real path, JPEG preview, import-release.py retry; Common Failures: k_EResultNotLoggedOn, unpublished, comma list); workflows/branching.md (Task Work: merge order, gitlink conflicts, squash vs merge commits); domains/tooling-friction.md (ks merge submodule refusal); mods/jumper-bridges/.context/domains/entities.md (saved links); mods/bitshifter/.context/domains/entities.md (one-lamp gate art)
-
-
-### OM-015: Fast Wireless Automation+ second-load fix
-**Id:** blk-d4b1d39342e6
-
-- **Avoid**: Trusting a unit's claim about the harness: unit 02 said TestRunner cannot load a second save, and Jeremy had to point at FridgeThresholdsExtended's FreshSave round trip. Launching OniMoono.exe --game by hand outside the runner: it started Moono's window and the stock game through Steam (Steam asked Jeremy to approve the custom launch), with his full mod list; I then misdescribed the two windows as one game and twice said OniMoono processes were running from a stale listing. A test whose setup runs in a cleanup step passes vacuously, because the harness only notes cleanup errors (review M1).
-- **Repeat**: Reproducing a second-load bug with a WriteSave / LoadAgain pair (FreshSave = true), asserting the setup in the test body plus a marker the reload checks, then proving the test with a fix-off run (patches commented out, Mod.cs restored from bytes in a finally): it failed with the exact NRE from Jeremy's Player-prev.log. Patching another Workshop mod by reflecting its method in OnAllModsLoaded (OM-011 pattern). Splitting submodule changes by the branch whose code they fix (the -Runtime fix on common's OM-014 branch, load capture on a branch from main's 5078e10).
-- **Updated**: testing/integration-testing.md (new: Second-load bugs); domains/tooling-friction.md (brief duplication again); common/tools/TestRunner/.context/domains/entities.md (TestContext gains LoadErrors, separate change-set in the common store).

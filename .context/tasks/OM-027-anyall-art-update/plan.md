@@ -5,10 +5,10 @@
 
 ## Phase State
 - **Phase plan**: implementation → testing → completion
-- **Completed**: (none)
-- **Current**: implementation   (status: in-progress)
-- **Next**: testing
-- **Loaded skill**: task-plan-phase-implementation
+- **Completed**: implementation, testing, completion
+- **Current**: completion   (status: done)
+- **Next**: none
+- **Loaded skill**: task-plan-phase-completion
 - **Branch**: OM-027-anyall-art-update
 - **Attempts (current phase)**: 1
 
@@ -24,10 +24,15 @@
 
 ## Phase Handoff Log
 
+### Handoff: completion
+**Verification evidence**: make_art --check passes; texture cmp identical; render sheet checked by the manager; `ks check --store . --strict` exit 0.
+**Review**: the code change only deletes the repaint path (−41 lines, no new logic); the manager reviewed the diff and the renders.
+**Retro** (landed): Avoid — check every new export's symbol sizes and scales before rebuilding. Repeat — build steps that read each element's own matrix; a render sheet instead of a game run for art-only changes.
+
 ## Progress
-- [ ] make_art: drop REPAINT, derive the baked anims' turn from the element's own matrix and centre; rebuild; --check; renders of both glyphs at all four turns — unit 01 ← IN PROGRESS
-- [ ] Look at the renders; in-game run of the orientation/anim tests if Jeremy wants it
-- [ ] Store (entities "Art build" mentions REPAINT), CHANGELOG if needed, retro, PR
+- [x] make_art: REPAINT and ampersand_replacement.png removed (manager; `turned_glyph` already reads each element's matrix and sprite centre, so the new geometry needed no code) — c605f59. `make_art.py --check`: "the committed kanims match a fresh build"; detector texture byte-identical to 3GuB's export (cmp); other kanims unchanged.
+- [x] Renders: all 16 anims turned as the game turns the building (units/01-orientations.png): ≥1 and & upright and centred in green and red. No in-game run: art-only change, anim names and code unchanged, and the OM-026 orientation test already confirmed the turn direction.
+- [x] Store: entities Key Code Paths no longer describes REPAINT; CHANGELOG unchanged (the detector is still Unreleased and credits 3GuB); retro; PR
 
 ## Open Questions / Blockers
 
